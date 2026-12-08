@@ -1,15 +1,17 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ka">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Active Licenses | Georgian Paragliding Federation</title>
+    <title>პილოტების ლიცენზიები | Georgian Paragliding Federation</title>
 
     <link rel="stylesheet" href="style.css">
 
     <style>
+        /* ACTIVE LICENSES PAGE */
+
         .licenses-page {
             max-width: 1200px;
             margin: 0 auto;
@@ -23,7 +25,7 @@
         }
 
         .licenses-header h1 {
-            font-size: 38px;
+            font-size: 36px;
             margin-bottom: 15px;
             color: #172b43;
             letter-spacing: 1px;
@@ -89,7 +91,7 @@
         .licenses-table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 650px;
+            min-width: 700px;
         }
 
         .licenses-table th {
@@ -100,7 +102,6 @@
             font-size: 13px;
             font-weight: 600;
             letter-spacing: 0.5px;
-            text-transform: uppercase;
         }
 
         .licenses-table td {
@@ -126,11 +127,6 @@
             color: #21834a;
             font-size: 12px;
             font-weight: 600;
-        }
-
-        .license-status.expired {
-            background: #fdeaea;
-            color: #bd3333;
         }
 
         .view-license {
@@ -161,6 +157,7 @@
         }
 
         @media (max-width: 600px) {
+
             .licenses-page {
                 padding: 45px 15px 70px;
             }
@@ -188,85 +185,129 @@
 
 <body>
 
-    <!-- HEADER -->
-    <header>
-        <nav>
-            <div class="logo">
-                <a href="index.html">
-                    Georgian Paragliding Federation
-                </a>
-            </div>
+    <!-- HEADER - EXISTING WEBSITE MENU -->
 
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About Us</a></li>
-                <li><a href="gallery.html">Gallery</a></li>
-                <li><a href="document.html">Documents</a></li>
-                <li><a href="active-licenses.html">Active Licenses</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
+    <header>
+        <div class="header-container">
+
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                aria-label="მენიუს გახსნა"
+                aria-expanded="false"
+                aria-controls="main-menu"
+            >
+                მენიუ ☰
+            </button>
+
+            <nav
+                class="main-menu"
+                id="main-menu"
+                aria-label="მთავარი მენიუ"
+            >
+                <a href="index.html">მთავარი</a>
+
+                <a href="about.html">ჩვენ შესახებ</a>
+
+                <a href="gallery.html">გალერეა</a>
+
+                <a href="document.html">დოკუმენტები</a>
+
+                <a href="news.html">სიახლეები</a>
+
+                <a href="Needtoknow.html">საჭირო ინფორმაცია</a>
+
+                <a href="airspaces.html">საჰაერო სივრცეები</a>
+
+                <a href="active-licenses.html" aria-current="page">
+                    პილოტების ლიცენზიები
+                </a>
+
+                <a href="pilots.html" id="pilots-nav-link">
+                    გაიცანი ჩვენი პილოტები
+                </a>
+
+                <a href="contact.html">კონტაქტი</a>
+
+                <a
+                    href="BookYourFlight.html"
+                    id="adventure-nav-link"
+                >
+                    დაგეგმე შენი თავგადასავალი ↗
+                </a>
+
+            </nav>
+        </div>
     </header>
 
 
-    <!-- ACTIVE LICENSES -->
+    <!-- ACTIVE LICENSES CONTENT -->
+
     <main class="licenses-page">
 
         <div class="licenses-header">
-            <h1>ACTIVE PILOT LICENSES</h1>
+
+            <h1>პილოტების მოქმედი ლიცენზიები</h1>
 
             <p>
                 Official Pilot License Registry
                 <br>
                 Georgian Paragliding Federation
             </p>
+
         </div>
 
 
         <!-- SEARCH -->
+
         <div class="licenses-search">
 
             <input
                 type="text"
                 id="licenseSearch"
-                placeholder="Search by pilot name or license number..."
+                placeholder="მოძებნე პილოტის სახელი ან ლიცენზიის ნომერი..."
                 autocomplete="off"
             >
 
-            <button onclick="searchLicenses()">
-                Search
+            <button
+                type="button"
+                id="searchButton"
+            >
+                ძებნა
             </button>
 
         </div>
 
 
-        <!-- RESULTS INFO -->
+        <!-- RESULTS INFORMATION -->
+
         <div class="licenses-info">
 
             <span id="licenseCount">
-                Loading licenses...
+                იტვირთება ლიცენზიები...
             </span>
 
             <span>
-                Official License Registry
+                Georgian Paragliding Federation
             </span>
 
         </div>
 
 
-        <!-- TABLE -->
+        <!-- LICENSES TABLE -->
+
         <div class="licenses-table-wrapper">
 
             <table class="licenses-table">
 
                 <thead>
                     <tr>
-                        <th>No.</th>
-                        <th>Pilot Name</th>
-                        <th>License Number</th>
-                        <th>Expiration Date</th>
-                        <th>Status</th>
-                        <th>License</th>
+                        <th>№</th>
+                        <th>პილოტი</th>
+                        <th>ლიცენზიის ნომერი</th>
+                        <th>მოქმედების ვადა</th>
+                        <th>სტატუსი</th>
+                        <th>დოკუმენტი</th>
                     </tr>
                 </thead>
 
@@ -276,23 +317,32 @@
             </table>
 
             <div class="no-results" id="noResults">
-                No matching licenses found.
+                შესაბამისი ლიცენზია ვერ მოიძებნა.
             </div>
 
         </div>
 
 
+        <!-- INFORMATION NOTICE -->
+
         <div class="licenses-note">
-            <strong>Important Notice:</strong>
-            This page provides information about pilot licenses
-            registered with the Georgian Paragliding Federation.
-            License validity is determined by the official registry.
+
+            <strong>მნიშვნელოვანი ინფორმაცია:</strong>
+
+            აღნიშნული გვერდი შეიცავს საქართველოს პარაგლაიდინგის
+            ფედერაციაში რეგისტრირებული პილოტების მოქმედი
+            ლიცენზიების შესახებ ინფორმაციას.
+
+            ლიცენზიის მოქმედების სტატუსი განისაზღვრება
+            ოფიციალური რეესტრის მონაცემების საფუძველზე.
+
         </div>
 
     </main>
 
 
     <!-- FOOTER -->
+
     <footer>
         <p>
             © Georgian Paragliding Federation.
@@ -301,18 +351,30 @@
     </footer>
 
 
-    <!-- JAVASCRIPT -->
+    <!-- EXISTING WEBSITE JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+
+    <!-- LICENSE REGISTRY JAVASCRIPT -->
+
     <script>
 
         let pilots = [];
 
         const tableBody = document.getElementById("licensesTableBody");
+
         const searchInput = document.getElementById("licenseSearch");
+
+        const searchButton = document.getElementById("searchButton");
+
         const countElement = document.getElementById("licenseCount");
+
         const noResults = document.getElementById("noResults");
 
 
         // LOAD PILOTS FROM JSON
+
         async function loadLicenses() {
 
             try {
@@ -325,85 +387,141 @@
 
                 pilots = await response.json();
 
+                if (!Array.isArray(pilots)) {
+                    throw new Error("Invalid pilots.json format");
+                }
+
                 displayLicenses(pilots);
 
             } catch (error) {
 
                 console.error(error);
 
-                countElement.textContent = "Unable to load license registry.";
+                countElement.textContent =
+                    "ლიცენზიების ჩატვირთვა ვერ მოხერხდა.";
 
                 noResults.style.display = "block";
-                noResults.textContent = "License data is currently unavailable.";
+
+                noResults.textContent =
+                    "მონაცემები დროებით მიუწვდომელია.";
 
             }
 
         }
 
 
-        // DISPLAY LICENSES
+        // CHECK LICENSE EXPIRATION
+
+        function isLicenseActive(pilot) {
+
+            if (!pilot.expirationDate) {
+                return false;
+            }
+
+            const expiry = new Date(
+                pilot.expirationDate + "T00:00:00"
+            );
+
+            if (isNaN(expiry.getTime())) {
+                return false;
+            }
+
+            const today = new Date();
+
+            today.setHours(0, 0, 0, 0);
+
+            return expiry >= today;
+
+        }
+
+
+        // DISPLAY ACTIVE LICENSES
+
         function displayLicenses(data) {
 
             tableBody.innerHTML = "";
 
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
+            const activePilots = data.filter(isLicenseActive);
 
-            let validCount = 0;
-
-            const filteredPilots = data.filter(pilot => {
-
-                const expiry = new Date(pilot.expirationDate + "T00:00:00");
-
-                return pilot.expirationDate && !isNaN(expiry) && expiry >= today;
-
-            });
-
-            filteredPilots.forEach((pilot, index) => {
-
-                validCount++;
+            activePilots.forEach((pilot, index) => {
 
                 const row = document.createElement("tr");
 
-                const status = "Active";
+                const numberCell = document.createElement("td");
 
-                row.innerHTML = `
-                    <td>${index + 1}</td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td><span class="license-status">${status}</span></td>
-                    <td></td>
-                `;
+                numberCell.textContent = index + 1;
 
-                row.children[1].textContent = pilot.name || "";
-                row.children[2].textContent = pilot.licenseNumber || "";
-                row.children[3].textContent = pilot.expirationDate || "";
+                const nameCell = document.createElement("td");
 
-                const link = document.createElement("a");
+                nameCell.textContent = pilot.name || "-";
 
-                link.className = "view-license";
-                link.textContent = "View PDF";
-                link.href = pilot.pdf;
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
+                const licenseCell = document.createElement("td");
 
-                row.children[5].appendChild(link);
+                licenseCell.textContent =
+                    pilot.licenseNumber || "-";
+
+                const expiryCell = document.createElement("td");
+
+                expiryCell.textContent =
+                    pilot.expirationDate || "-";
+
+                const statusCell = document.createElement("td");
+
+                const status = document.createElement("span");
+
+                status.className = "license-status";
+
+                status.textContent = "მოქმედი";
+
+                statusCell.appendChild(status);
+
+                const documentCell = document.createElement("td");
+
+                if (pilot.pdf) {
+
+                    const link = document.createElement("a");
+
+                    link.className = "view-license";
+
+                    link.textContent = "PDF ნახვა";
+
+                    link.href = pilot.pdf;
+
+                    link.target = "_blank";
+
+                    link.rel = "noopener noreferrer";
+
+                    documentCell.appendChild(link);
+
+                } else {
+
+                    documentCell.textContent = "არ არის ატვირთული";
+
+                }
+
+                row.appendChild(numberCell);
+                row.appendChild(nameCell);
+                row.appendChild(licenseCell);
+                row.appendChild(expiryCell);
+                row.appendChild(statusCell);
+                row.appendChild(documentCell);
 
                 tableBody.appendChild(row);
 
             });
 
 
-            noResults.style.display = validCount === 0 ? "block" : "none";
+            noResults.style.display =
+                activePilots.length === 0 ? "block" : "none";
 
             countElement.textContent =
-                "Active Licenses: " + validCount;
+                "მოქმედი ლიცენზიები: " + activePilots.length;
 
         }
 
 
-        // SEARCH BY NAME OR LICENSE NUMBER
+        // SEARCH BY PILOT NAME OR LICENSE NUMBER
+
         function searchLicenses() {
 
             const searchValue = searchInput.value
@@ -417,8 +535,10 @@
                 const licenseNumber =
                     (pilot.licenseNumber || "").toLowerCase();
 
-                return name.includes(searchValue) ||
-                       licenseNumber.includes(searchValue);
+                return (
+                    name.includes(searchValue) ||
+                    licenseNumber.includes(searchValue)
+                );
 
             });
 
@@ -428,14 +548,26 @@
 
 
         // LIVE SEARCH
-        searchInput.addEventListener("input", searchLicenses);
+
+        searchInput.addEventListener(
+            "input",
+            searchLicenses
+        );
 
 
-        // INITIALIZE
+        // SEARCH BUTTON
+
+        searchButton.addEventListener(
+            "click",
+            searchLicenses
+        );
+
+
+        // INITIALIZE PAGE
+
         loadLicenses();
 
     </script>
 
 </body>
 </html>
-
