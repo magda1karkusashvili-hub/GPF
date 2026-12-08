@@ -1,1 +1,441 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Active Licenses | Georgian Paragliding Federation</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .licenses-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 70px 25px 100px;
+            min-height: 70vh;
+        }
+
+        .licenses-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .licenses-header h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+            color: #172b43;
+            letter-spacing: 1px;
+        }
+
+        .licenses-header p {
+            color: #777;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .licenses-search {
+            max-width: 750px;
+            margin: 0 auto 35px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .licenses-search input {
+            flex: 1;
+            padding: 15px 18px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .licenses-search input:focus {
+            border-color: #173b60;
+        }
+
+        .licenses-search button {
+            padding: 15px 28px;
+            background: #173b60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .licenses-search button:hover {
+            background: #245782;
+        }
+
+        .licenses-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .licenses-table-wrapper {
+            overflow-x: auto;
+            background: white;
+            border: 1px solid #e5e5e5;
+            border-radius: 6px;
+        }
+
+        .licenses-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .licenses-table th {
+            background: #173b60;
+            color: white;
+            padding: 17px 15px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .licenses-table td {
+            padding: 17px 15px;
+            border-bottom: 1px solid #eee;
+            color: #444;
+            font-size: 14px;
+        }
+
+        .licenses-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .licenses-table tbody tr:hover {
+            background: #f7f9fb;
+        }
+
+        .license-status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #e7f5ec;
+            color: #21834a;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .license-status.expired {
+            background: #fdeaea;
+            color: #bd3333;
+        }
+
+        .view-license {
+            color: #173b60;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .view-license:hover {
+            text-decoration: underline;
+        }
+
+        .no-results {
+            display: none;
+            text-align: center;
+            padding: 35px;
+            color: #777;
+        }
+
+        .licenses-note {
+            margin-top: 25px;
+            padding: 18px 20px;
+            background: #f5f7f9;
+            border-left: 4px solid #173b60;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 600px) {
+            .licenses-page {
+                padding: 45px 15px 70px;
+            }
+
+            .licenses-header h1 {
+                font-size: 27px;
+            }
+
+            .licenses-search {
+                flex-direction: column;
+            }
+
+            .licenses-search button {
+                width: 100%;
+            }
+
+            .licenses-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html">
+                    Georgian Paragliding Federation
+                </a>
+            </div>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="document.html">Documents</a></li>
+                <li><a href="active-licenses.html">Active Licenses</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- ACTIVE LICENSES -->
+    <main class="licenses-page">
+
+        <div class="licenses-header">
+            <h1>ACTIVE PILOT LICENSES</h1>
+
+            <p>
+                Official Pilot License Registry
+                <br>
+                Georgian Paragliding Federation
+            </p>
+        </div>
+
+
+        <!-- SEARCH -->
+        <div class="licenses-search">
+
+            <input
+                type="text"
+                id="licenseSearch"
+                placeholder="Search by pilot name or license number..."
+                autocomplete="off"
+            >
+
+            <button onclick="searchLicenses()">
+                Search
+            </button>
+
+        </div>
+
+
+        <!-- RESULTS INFO -->
+        <div class="licenses-info">
+
+            <span id="licenseCount">
+                Loading licenses...
+            </span>
+
+            <span>
+                Official License Registry
+            </span>
+
+        </div>
+
+
+        <!-- TABLE -->
+        <div class="licenses-table-wrapper">
+
+            <table class="licenses-table">
+
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Pilot Name</th>
+                        <th>License Number</th>
+                        <th>Expiration Date</th>
+                        <th>Status</th>
+                        <th>License</th>
+                    </tr>
+                </thead>
+
+                <tbody id="licensesTableBody">
+                </tbody>
+
+            </table>
+
+            <div class="no-results" id="noResults">
+                No matching licenses found.
+            </div>
+
+        </div>
+
+
+        <div class="licenses-note">
+            <strong>Important Notice:</strong>
+            This page provides information about pilot licenses
+            registered with the Georgian Paragliding Federation.
+            License validity is determined by the official registry.
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            © Georgian Paragliding Federation.
+            All Rights Reserved.
+        </p>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        let pilots = [];
+
+        const tableBody = document.getElementById("licensesTableBody");
+        const searchInput = document.getElementById("licenseSearch");
+        const countElement = document.getElementById("licenseCount");
+        const noResults = document.getElementById("noResults");
+
+
+        // LOAD PILOTS FROM JSON
+        async function loadLicenses() {
+
+            try {
+
+                const response = await fetch("pilots.json");
+
+                if (!response.ok) {
+                    throw new Error("Could not load pilots.json");
+                }
+
+                pilots = await response.json();
+
+                displayLicenses(pilots);
+
+            } catch (error) {
+
+                console.error(error);
+
+                countElement.textContent = "Unable to load license registry.";
+
+                noResults.style.display = "block";
+                noResults.textContent = "License data is currently unavailable.";
+
+            }
+
+        }
+
+
+        // DISPLAY LICENSES
+        function displayLicenses(data) {
+
+            tableBody.innerHTML = "";
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            let validCount = 0;
+
+            const filteredPilots = data.filter(pilot => {
+
+                const expiry = new Date(pilot.expirationDate + "T00:00:00");
+
+                return pilot.expirationDate && !isNaN(expiry) && expiry >= today;
+
+            });
+
+            filteredPilots.forEach((pilot, index) => {
+
+                validCount++;
+
+                const row = document.createElement("tr");
+
+                const status = "Active";
+
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><span class="license-status">${status}</span></td>
+                    <td></td>
+                `;
+
+                row.children[1].textContent = pilot.name || "";
+                row.children[2].textContent = pilot.licenseNumber || "";
+                row.children[3].textContent = pilot.expirationDate || "";
+
+                const link = document.createElement("a");
+
+                link.className = "view-license";
+                link.textContent = "View PDF";
+                link.href = pilot.pdf;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+
+                row.children[5].appendChild(link);
+
+                tableBody.appendChild(row);
+
+            });
+
+
+            noResults.style.display = validCount === 0 ? "block" : "none";
+
+            countElement.textContent =
+                "Active Licenses: " + validCount;
+
+        }
+
+
+        // SEARCH BY NAME OR LICENSE NUMBER
+        function searchLicenses() {
+
+            const searchValue = searchInput.value
+                .trim()
+                .toLowerCase();
+
+            const filtered = pilots.filter(pilot => {
+
+                const name = (pilot.name || "").toLowerCase();
+
+                const licenseNumber =
+                    (pilot.licenseNumber || "").toLowerCase();
+
+                return name.includes(searchValue) ||
+                       licenseNumber.includes(searchValue);
+
+            });
+
+            displayLicenses(filtered);
+
+        }
+
+
+        // LIVE SEARCH
+        searchInput.addEventListener("input", searchLicenses);
+
+
+        // INITIALIZE
+        loadLicenses();
+
+    </script>
+
+</body>
+</html>
+
