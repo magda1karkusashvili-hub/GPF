@@ -9,6 +9,9 @@
 
     <link rel="stylesheet" href="style.css">
 
+    <!-- PDF GENERATOR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
     <style>
         .licenses-page {
             max-width: 1200px;
@@ -26,7 +29,6 @@
             font-size: 36px;
             margin-bottom: 15px;
             color: #172b43;
-            letter-spacing: 1px;
         }
 
         .licenses-header p {
@@ -51,10 +53,6 @@
             outline: none;
         }
 
-        .licenses-search input:focus {
-            border-color: #173b60;
-        }
-
         .licenses-search button {
             padding: 15px 28px;
             background: #173b60;
@@ -63,7 +61,6 @@
             border-radius: 5px;
             cursor: pointer;
             font-size: 15px;
-            transition: 0.3s;
         }
 
         .licenses-search button:hover {
@@ -73,7 +70,6 @@
         .licenses-info {
             display: flex;
             justify-content: space-between;
-            align-items: center;
             margin-bottom: 18px;
             color: #555;
             font-size: 14px;
@@ -99,8 +95,6 @@
             padding: 17px 15px;
             text-align: left;
             font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
         }
 
         .licenses-table td {
@@ -108,14 +102,6 @@
             border-bottom: 1px solid #eee;
             color: #444;
             font-size: 14px;
-        }
-
-        .licenses-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .licenses-table tbody tr:hover {
-            background: #f7f9fb;
         }
 
         .license-status {
@@ -128,21 +114,32 @@
             font-weight: 600;
         }
 
-        .view-license {
-            color: #173b60;
-            font-weight: 600;
-            text-decoration: none;
-        }
-
-        .view-license:hover {
-            text-decoration: underline;
-        }
-
         .no-results {
             display: none;
             text-align: center;
             padding: 35px;
             color: #777;
+        }
+
+        .generate-button {
+            display: none;
+            margin: 25px auto;
+            padding: 15px 28px;
+            background: #173b60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .generate-button:hover {
+            background: #245782;
+        }
+
+        .generate-button:disabled {
+            opacity: 0.6;
+            cursor: wait;
         }
 
         .licenses-note {
@@ -174,9 +171,108 @@
 
             .licenses-info {
                 flex-direction: column;
-                align-items: flex-start;
                 gap: 8px;
             }
+        }
+
+        /* PDF LICENSE DESIGN */
+
+        #licenseCertificate {
+            position: fixed;
+            left: -10000px;
+            top: 0;
+            width: 1000px;
+            min-height: 700px;
+            box-sizing: border-box;
+            padding: 45px;
+            background: white;
+            color: #172b43;
+            font-family: Arial, sans-serif;
+        }
+
+        .certificate-border {
+            border: 8px double #173b60;
+            min-height: 600px;
+            padding: 35px;
+            text-align: center;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .certificate-logo {
+            width: 115px;
+            height: 115px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+
+        .certificate-federation {
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .certificate-subtitle {
+            font-size: 15px;
+            color: #65758a;
+            margin-bottom: 35px;
+        }
+
+        .certificate-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #173b60;
+            margin: 25px 0 12px;
+        }
+
+        .certificate-description {
+            font-size: 19px;
+            margin: 15px 0 30px;
+        }
+
+        .certificate-name {
+            font-size: 32px;
+            font-weight: bold;
+            color: #173b60;
+            border-bottom: 2px solid #173b60;
+            display: inline-block;
+            min-width: 500px;
+            padding: 12px 20px;
+            margin-bottom: 30px;
+        }
+
+        .certificate-details {
+            width: 75%;
+            margin: 0 auto;
+            text-align: left;
+            font-size: 18px;
+            line-height: 2.3;
+        }
+
+        .certificate-details strong {
+            display: inline-block;
+            width: 250px;
+            color: #173b60;
+        }
+
+        .certificate-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 55px;
+            font-size: 14px;
+        }
+
+        .certificate-signature {
+            width: 270px;
+            border-top: 1px solid #173b60;
+            padding-top: 10px;
+        }
+
+        .certificate-number {
+            margin-top: 20px;
+            color: #718096;
+            font-size: 12px;
         }
     </style>
 </head>
@@ -198,11 +294,8 @@
                 მენიუ ☰
             </button>
 
-            <nav
-                class="main-menu"
-                id="main-menu"
-                aria-label="მთავარი მენიუ"
-            >
+            <nav class="main-menu" id="main-menu" aria-label="მთავარი მენიუ">
+
                 <a href="index.html">მთავარი</a>
                 <a href="about.html">ჩვენ შესახებ</a>
                 <a href="gallery.html">გალერეა</a>
@@ -221,18 +314,16 @@
 
                 <a href="contact.html">კონტაქტი</a>
 
-                <a
-                    href="BookYourFlight.html"
-                    id="adventure-nav-link"
-                >
+                <a href="BookYourFlight.html" id="adventure-nav-link">
                     დაგეგმე შენი თავგადასავალი ↗
                 </a>
+
             </nav>
         </div>
     </header>
 
 
-    <!-- LICENSE REGISTRY -->
+    <!-- MAIN CONTENT -->
 
     <main class="licenses-page">
 
@@ -260,17 +351,12 @@
                 autocomplete="off"
             >
 
-            <button
-                type="button"
-                id="searchButton"
-            >
+            <button type="button" id="searchButton">
                 ძებნა
             </button>
 
         </div>
 
-
-        <!-- SEARCH INFORMATION -->
 
         <div class="licenses-info">
 
@@ -278,9 +364,7 @@
                 შეიყვანე ლიცენზიის ნომერი პილოტის მოსაძებნად.
             </span>
 
-            <span>
-                Georgian Paragliding Federation
-            </span>
+            <span>Georgian Paragliding Federation</span>
 
         </div>
 
@@ -298,12 +382,10 @@
                         <th>ლიცენზიის ნომერი</th>
                         <th>მოქმედების ვადა</th>
                         <th>სტატუსი</th>
-                        <th>დოკუმენტი</th>
                     </tr>
                 </thead>
 
-                <tbody id="licensesTableBody">
-                </tbody>
+                <tbody id="licensesTableBody"></tbody>
 
             </table>
 
@@ -314,7 +396,16 @@
         </div>
 
 
-        <!-- INFORMATION -->
+        <!-- PDF GENERATION BUTTON -->
+
+        <button
+            type="button"
+            class="generate-button"
+            id="generateLicenseButton"
+        >
+            ლიცენზიის გენერირება და PDF ჩამოტვირთვა
+        </button>
+
 
         <div class="licenses-note">
 
@@ -329,6 +420,85 @@
         </div>
 
     </main>
+
+
+    <!-- PDF CERTIFICATE TEMPLATE -->
+
+    <div id="licenseCertificate">
+
+        <div class="certificate-border">
+
+            <img
+                src="images/logo.jpg"
+                class="certificate-logo"
+                id="certificateLogo"
+                alt="Georgian Paragliding Federation Logo"
+                crossorigin="anonymous"
+            >
+
+            <div class="certificate-federation">
+                GEORGIAN PARAGLIDING FEDERATION
+            </div>
+
+            <div class="certificate-subtitle">
+                OFFICIAL PILOT LICENSE
+            </div>
+
+            <div class="certificate-title">
+                პილოტის ლიცენზია
+            </div>
+
+            <div class="certificate-description">
+                ამ დოკუმენტით დასტურდება, რომ
+            </div>
+
+            <div class="certificate-name" id="certificateName">
+                პილოტის სახელი
+            </div>
+
+            <div class="certificate-details">
+
+                <div>
+                    <strong>ლიცენზიის ნომერი:</strong>
+                    <span id="certificateLicenseNumber"></span>
+                </div>
+
+                <div>
+                    <strong>პილოტის კატეგორია:</strong>
+                    <span id="certificateCategory"></span>
+                </div>
+
+                <div>
+                    <strong>მოქმედების ვადა:</strong>
+                    <span id="certificateExpiry"></span>
+                </div>
+
+                <div>
+                    <strong>სტატუსი:</strong>
+                    <span id="certificateStatus">მოქმედი</span>
+                </div>
+
+            </div>
+
+            <div class="certificate-footer">
+
+                <div class="certificate-signature">
+                    Authorized Federation Representative
+                </div>
+
+                <div class="certificate-signature">
+                    Georgian Paragliding Federation
+                </div>
+
+            </div>
+
+            <div class="certificate-number">
+                Official Pilot License Registry
+            </div>
+
+        </div>
+
+    </div>
 
 
     <!-- FOOTER -->
@@ -346,11 +516,12 @@
     <script src="script.js"></script>
 
 
-    <!-- LICENSE SEARCH JAVASCRIPT -->
+    <!-- LICENSE REGISTRY JAVASCRIPT -->
 
     <script>
 
         let pilots = [];
+        let selectedPilot = null;
 
         const tableBody =
             document.getElementById("licensesTableBody");
@@ -370,6 +541,9 @@
         const tableWrapper =
             document.getElementById("licensesTableWrapper");
 
+        const generateButton =
+            document.getElementById("generateLicenseButton");
+
 
         // NORMALIZE LICENSE NUMBER
 
@@ -383,7 +557,7 @@
         }
 
 
-        // LOAD PILOTS FROM JSON
+        // LOAD PILOTS
 
         async function loadLicenses() {
 
@@ -401,7 +575,6 @@
                     throw new Error("Invalid pilots.json format");
                 }
 
-                // არ გამოჩნდეს სრული სია
                 tableWrapper.style.display = "none";
 
                 countElement.textContent =
@@ -419,7 +592,7 @@
         }
 
 
-        // CHECK LICENSE STATUS
+        // LICENSE STATUS
 
         function getLicenseStatus(pilot) {
 
@@ -451,7 +624,7 @@
         }
 
 
-        // DISPLAY ONLY THE FOUND PILOT
+        // DISPLAY FOUND PILOT
 
         function displayPilot(pilot) {
 
@@ -460,39 +633,23 @@
 
             const row = document.createElement("tr");
 
+            const values = [
+                "1",
+                pilot.name || "-",
+                pilot.licenseNumber || "-",
+                pilot.expirationDate || "-"
+            ];
 
-            // NUMBER
+            values.forEach(value => {
 
-            const numberCell = document.createElement("td");
-            numberCell.textContent = "1";
-            row.appendChild(numberCell);
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
 
+            });
 
-            // PILOT NAME
-
-            const nameCell = document.createElement("td");
-            nameCell.textContent = pilot.name || "-";
-            row.appendChild(nameCell);
-
-
-            // LICENSE NUMBER
-
-            const licenseCell = document.createElement("td");
-            licenseCell.textContent = pilot.licenseNumber || "-";
-            row.appendChild(licenseCell);
-
-
-            // EXPIRATION DATE
-
-            const expiryCell = document.createElement("td");
-            expiryCell.textContent = pilot.expirationDate || "-";
-            row.appendChild(expiryCell);
-
-
-            // STATUS
 
             const statusCell = document.createElement("td");
-
             const status = document.createElement("span");
             const statusText = getLicenseStatus(pilot);
 
@@ -507,44 +664,23 @@
             statusCell.appendChild(status);
             row.appendChild(statusCell);
 
-
-            // PDF DOCUMENT
-
-            const documentCell = document.createElement("td");
-
-            if (pilot.pdf) {
-
-                const link = document.createElement("a");
-
-                link.className = "view-license";
-                link.textContent = "PDF ნახვა";
-                link.href = pilot.pdf;
-                link.target = "_blank";
-                link.rel = "noopener noreferrer";
-
-                documentCell.appendChild(link);
-
-            } else {
-
-                documentCell.textContent = "არ არის ატვირთული";
-
-            }
-
-            row.appendChild(documentCell);
-
-
-            // ADD RESULT
-
             tableBody.appendChild(row);
 
             tableWrapper.style.display = "block";
 
             countElement.textContent = "მოიძებნა 1 პილოტი";
 
+            // PDF ღილაკი გამოჩნდეს მხოლოდ მოქმედ ლიცენზიაზე
+            if (statusText === "მოქმედი") {
+                generateButton.style.display = "block";
+            } else {
+                generateButton.style.display = "none";
+            }
+
         }
 
 
-        // SEARCH BY LICENSE NUMBER ONLY
+        // SEARCH BY LICENSE NUMBER
 
         function searchLicenses() {
 
@@ -555,7 +691,9 @@
 
             tableWrapper.style.display = "none";
             noResults.style.display = "none";
+            generateButton.style.display = "none";
 
+            selectedPilot = null;
 
             if (!searchValue) {
 
@@ -566,9 +704,6 @@
 
             }
 
-
-            // EXACT LICENSE NUMBER SEARCH
-
             const foundPilot = pilots.find(pilot => {
 
                 const licenseNumber =
@@ -578,15 +713,14 @@
 
             });
 
-
             if (foundPilot) {
 
+                selectedPilot = foundPilot;
                 displayPilot(foundPilot);
 
             } else {
 
                 tableWrapper.style.display = "block";
-
                 noResults.style.display = "block";
 
                 countElement.textContent =
@@ -600,15 +734,119 @@
         }
 
 
-        // SEARCH BUTTON
+        // GENERATE PDF LICENSE
+
+        async function generateLicensePDF() {
+
+            if (!selectedPilot) {
+                return;
+            }
+
+            if (getLicenseStatus(selectedPilot) !== "მოქმედი") {
+                alert("ამ პილოტის ლიცენზია მოქმედი არ არის.");
+                return;
+            }
+
+            if (typeof html2pdf === "undefined") {
+                alert("PDF გენერირების ბიბლიოთეკა ვერ ჩაიტვირთა. შეამოწმე ინტერნეტკავშირი.");
+                return;
+            }
+
+            generateButton.disabled = true;
+            generateButton.textContent = "PDF მზადდება...";
+
+            try {
+
+                const pilot = selectedPilot;
+
+                document.getElementById("certificateName").textContent =
+                    pilot.name || "-";
+
+                document.getElementById("certificateLicenseNumber").textContent =
+                    pilot.licenseNumber || "-";
+
+                document.getElementById("certificateCategory").textContent =
+                    pilot.category || "-";
+
+                document.getElementById("certificateExpiry").textContent =
+                    pilot.expirationDate || "-";
+
+                document.getElementById("certificateStatus").textContent =
+                    getLicenseStatus(pilot);
+
+                const certificate =
+                    document.getElementById("licenseCertificate");
+
+                const logo =
+                    document.getElementById("certificateLogo");
+
+                // დაველოდოთ ლოგოს ჩატვირთვას
+                if (!logo.complete) {
+                    await new Promise((resolve, reject) => {
+                        logo.onload = resolve;
+                        logo.onerror = reject;
+                    });
+                }
+
+                if (logo.naturalWidth === 0) {
+                    throw new Error("Federation logo could not be loaded.");
+                }
+
+                const filename =
+                    "GPF-License-" +
+                    normalizeLicense(pilot.licenseNumber) +
+                    ".pdf";
+
+                const options = {
+                    margin: 0,
+                    filename: filename,
+                    image: {
+                        type: "jpeg",
+                        quality: 0.98
+                    },
+                    html2canvas: {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: "#ffffff"
+                    },
+                    jsPDF: {
+                        unit: "mm",
+                        format: "a4",
+                        orientation: "landscape"
+                    }
+                };
+
+                await html2pdf()
+                    .set(options)
+                    .from(certificate)
+                    .save();
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert(
+                    "PDF-ის შექმნა ვერ მოხერხდა. შეამოწმე ფედერაციის ლოგოს მისამართი."
+                );
+
+            } finally {
+
+                generateButton.disabled = false;
+
+                generateButton.textContent =
+                    "ლიცენზიის გენერირება და PDF ჩამოტვირთვა";
+
+            }
+
+        }
+
+
+        // EVENTS
 
         searchButton.addEventListener(
             "click",
             searchLicenses
         );
-
-
-        // ENTER KEY
 
         searchInput.addEventListener("keydown", function(event) {
 
@@ -617,6 +855,11 @@
             }
 
         });
+
+        generateButton.addEventListener(
+            "click",
+            generateLicensePDF
+        );
 
 
         // INITIALIZE
