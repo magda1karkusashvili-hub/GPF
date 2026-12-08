@@ -10,8 +10,6 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-        /* ACTIVE LICENSES PAGE */
-
         .licenses-page {
             max-width: 1200px;
             margin: 0 auto;
@@ -82,6 +80,7 @@
         }
 
         .licenses-table-wrapper {
+            display: none;
             overflow-x: auto;
             background: white;
             border: 1px solid #e5e5e5;
@@ -157,7 +156,6 @@
         }
 
         @media (max-width: 600px) {
-
             .licenses-page {
                 padding: 45px 15px 70px;
             }
@@ -185,7 +183,7 @@
 
 <body>
 
-    <!-- HEADER - EXISTING WEBSITE MENU -->
+    <!-- HEADER -->
 
     <header>
         <div class="header-container">
@@ -206,17 +204,11 @@
                 aria-label="მთავარი მენიუ"
             >
                 <a href="index.html">მთავარი</a>
-
                 <a href="about.html">ჩვენ შესახებ</a>
-
                 <a href="gallery.html">გალერეა</a>
-
                 <a href="document.html">დოკუმენტები</a>
-
                 <a href="news.html">სიახლეები</a>
-
                 <a href="Needtoknow.html">საჭირო ინფორმაცია</a>
-
                 <a href="airspaces.html">საჰაერო სივრცეები</a>
 
                 <a href="active-licenses.html" aria-current="page">
@@ -235,13 +227,12 @@
                 >
                     დაგეგმე შენი თავგადასავალი ↗
                 </a>
-
             </nav>
         </div>
     </header>
 
 
-    <!-- ACTIVE LICENSES CONTENT -->
+    <!-- LICENSE REGISTRY -->
 
     <main class="licenses-page">
 
@@ -265,7 +256,7 @@
             <input
                 type="text"
                 id="licenseSearch"
-                placeholder="მოძებნე პილოტის სახელი ან ლიცენზიის ნომერი..."
+                placeholder="შეიყვანე ლიცენზიის ნომერი (მაგ. GPF 000085)"
                 autocomplete="off"
             >
 
@@ -279,12 +270,12 @@
         </div>
 
 
-        <!-- RESULTS INFORMATION -->
+        <!-- SEARCH INFORMATION -->
 
         <div class="licenses-info">
 
             <span id="licenseCount">
-                იტვირთება ლიცენზიები...
+                შეიყვანე ლიცენზიის ნომერი პილოტის მოსაძებნად.
             </span>
 
             <span>
@@ -294,9 +285,9 @@
         </div>
 
 
-        <!-- LICENSES TABLE -->
+        <!-- SEARCH RESULT -->
 
-        <div class="licenses-table-wrapper">
+        <div class="licenses-table-wrapper" id="licensesTableWrapper">
 
             <table class="licenses-table">
 
@@ -317,24 +308,23 @@
             </table>
 
             <div class="no-results" id="noResults">
-                შესაბამისი ლიცენზია ვერ მოიძებნა.
+                ასეთი ლიცენზიის ნომერი ვერ მოიძებნა.
             </div>
 
         </div>
 
 
-        <!-- INFORMATION NOTICE -->
+        <!-- INFORMATION -->
 
         <div class="licenses-note">
 
             <strong>მნიშვნელოვანი ინფორმაცია:</strong>
 
-            აღნიშნული გვერდი შეიცავს საქართველოს პარაგლაიდინგის
-            ფედერაციაში რეგისტრირებული პილოტების მოქმედი
-            ლიცენზიების შესახებ ინფორმაციას.
+            აღნიშნული გვერდი იძლევა საქართველოს პარაგლაიდინგის
+            ფედერაციის ოფიციალურ რეესტრში რეგისტრირებული
+            პილოტის ლიცენზიის გადამოწმების შესაძლებლობას.
 
-            ლიცენზიის მოქმედების სტატუსი განისაზღვრება
-            ოფიციალური რეესტრის მონაცემების საფუძველზე.
+            ინფორმაციის მოსაძებნად შეიყვანეთ ლიცენზიის ნომერი.
 
         </div>
 
@@ -351,26 +341,46 @@
     </footer>
 
 
-    <!-- EXISTING WEBSITE JAVASCRIPT -->
+    <!-- WEBSITE JAVASCRIPT -->
 
     <script src="script.js"></script>
 
 
-    <!-- LICENSE REGISTRY JAVASCRIPT -->
+    <!-- LICENSE SEARCH JAVASCRIPT -->
 
     <script>
 
         let pilots = [];
 
-        const tableBody = document.getElementById("licensesTableBody");
+        const tableBody =
+            document.getElementById("licensesTableBody");
 
-        const searchInput = document.getElementById("licenseSearch");
+        const searchInput =
+            document.getElementById("licenseSearch");
 
-        const searchButton = document.getElementById("searchButton");
+        const searchButton =
+            document.getElementById("searchButton");
 
-        const countElement = document.getElementById("licenseCount");
+        const countElement =
+            document.getElementById("licenseCount");
 
-        const noResults = document.getElementById("noResults");
+        const noResults =
+            document.getElementById("noResults");
+
+        const tableWrapper =
+            document.getElementById("licensesTableWrapper");
+
+
+        // NORMALIZE LICENSE NUMBER
+
+        function normalizeLicense(value) {
+
+            return String(value || "")
+                .toUpperCase()
+                .replace(/[\s-]/g, "")
+                .trim();
+
+        }
 
 
         // LOAD PILOTS FROM JSON
@@ -391,7 +401,11 @@
                     throw new Error("Invalid pilots.json format");
                 }
 
-                displayLicenses(pilots);
+                // არ გამოჩნდეს სრული სია
+                tableWrapper.style.display = "none";
+
+                countElement.textContent =
+                    "შეიყვანე ლიცენზიის ნომერი პილოტის მოსაძებნად.";
 
             } catch (error) {
 
@@ -400,22 +414,21 @@
                 countElement.textContent =
                     "ლიცენზიების ჩატვირთვა ვერ მოხერხდა.";
 
-                noResults.style.display = "block";
-
-                noResults.textContent =
-                    "მონაცემები დროებით მიუწვდომელია.";
-
             }
 
         }
 
 
-        // CHECK LICENSE EXPIRATION
+        // CHECK LICENSE STATUS
 
-        function isLicenseActive(pilot) {
+        function getLicenseStatus(pilot) {
+
+            if (pilot.registryNote === "შეჩერებული") {
+                return "შეჩერებული";
+            }
 
             if (!pilot.expirationDate) {
-                return false;
+                return "ვადა უცნობია";
             }
 
             const expiry = new Date(
@@ -423,136 +436,168 @@
             );
 
             if (isNaN(expiry.getTime())) {
-                return false;
+                return "ვადა უცნობია";
             }
 
             const today = new Date();
-
             today.setHours(0, 0, 0, 0);
 
-            return expiry >= today;
+            if (expiry < today) {
+                return "ვადაგასული";
+            }
+
+            return "მოქმედი";
 
         }
 
 
-        // DISPLAY ACTIVE LICENSES
+        // DISPLAY ONLY THE FOUND PILOT
 
-        function displayLicenses(data) {
+        function displayPilot(pilot) {
 
             tableBody.innerHTML = "";
+            noResults.style.display = "none";
 
-            const activePilots = data.filter(isLicenseActive);
-
-            activePilots.forEach((pilot, index) => {
-
-                const row = document.createElement("tr");
-
-                const numberCell = document.createElement("td");
-
-                numberCell.textContent = index + 1;
-
-                const nameCell = document.createElement("td");
-
-                nameCell.textContent = pilot.name || "-";
-
-                const licenseCell = document.createElement("td");
-
-                licenseCell.textContent =
-                    pilot.licenseNumber || "-";
-
-                const expiryCell = document.createElement("td");
-
-                expiryCell.textContent =
-                    pilot.expirationDate || "-";
-
-                const statusCell = document.createElement("td");
-
-                const status = document.createElement("span");
-
-                status.className = "license-status";
-
-                status.textContent = "მოქმედი";
-
-                statusCell.appendChild(status);
-
-                const documentCell = document.createElement("td");
-
-                if (pilot.pdf) {
-
-                    const link = document.createElement("a");
-
-                    link.className = "view-license";
-
-                    link.textContent = "PDF ნახვა";
-
-                    link.href = pilot.pdf;
-
-                    link.target = "_blank";
-
-                    link.rel = "noopener noreferrer";
-
-                    documentCell.appendChild(link);
-
-                } else {
-
-                    documentCell.textContent = "არ არის ატვირთული";
-
-                }
-
-                row.appendChild(numberCell);
-                row.appendChild(nameCell);
-                row.appendChild(licenseCell);
-                row.appendChild(expiryCell);
-                row.appendChild(statusCell);
-                row.appendChild(documentCell);
-
-                tableBody.appendChild(row);
-
-            });
+            const row = document.createElement("tr");
 
 
-            noResults.style.display =
-                activePilots.length === 0 ? "block" : "none";
+            // NUMBER
 
-            countElement.textContent =
-                "მოქმედი ლიცენზიები: " + activePilots.length;
+            const numberCell = document.createElement("td");
+            numberCell.textContent = "1";
+            row.appendChild(numberCell);
+
+
+            // PILOT NAME
+
+            const nameCell = document.createElement("td");
+            nameCell.textContent = pilot.name || "-";
+            row.appendChild(nameCell);
+
+
+            // LICENSE NUMBER
+
+            const licenseCell = document.createElement("td");
+            licenseCell.textContent = pilot.licenseNumber || "-";
+            row.appendChild(licenseCell);
+
+
+            // EXPIRATION DATE
+
+            const expiryCell = document.createElement("td");
+            expiryCell.textContent = pilot.expirationDate || "-";
+            row.appendChild(expiryCell);
+
+
+            // STATUS
+
+            const statusCell = document.createElement("td");
+
+            const status = document.createElement("span");
+            const statusText = getLicenseStatus(pilot);
+
+            status.className = "license-status";
+            status.textContent = statusText;
+
+            if (statusText !== "მოქმედი") {
+                status.style.background = "#fff0e8";
+                status.style.color = "#b45309";
+            }
+
+            statusCell.appendChild(status);
+            row.appendChild(statusCell);
+
+
+            // PDF DOCUMENT
+
+            const documentCell = document.createElement("td");
+
+            if (pilot.pdf) {
+
+                const link = document.createElement("a");
+
+                link.className = "view-license";
+                link.textContent = "PDF ნახვა";
+                link.href = pilot.pdf;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+
+                documentCell.appendChild(link);
+
+            } else {
+
+                documentCell.textContent = "არ არის ატვირთული";
+
+            }
+
+            row.appendChild(documentCell);
+
+
+            // ADD RESULT
+
+            tableBody.appendChild(row);
+
+            tableWrapper.style.display = "block";
+
+            countElement.textContent = "მოიძებნა 1 პილოტი";
 
         }
 
 
-        // SEARCH BY PILOT NAME OR LICENSE NUMBER
+        // SEARCH BY LICENSE NUMBER ONLY
 
         function searchLicenses() {
 
-            const searchValue = searchInput.value
-                .trim()
-                .toLowerCase();
+            const searchValue =
+                normalizeLicense(searchInput.value);
 
-            const filtered = pilots.filter(pilot => {
+            tableBody.innerHTML = "";
 
-                const name = (pilot.name || "").toLowerCase();
+            tableWrapper.style.display = "none";
+            noResults.style.display = "none";
+
+
+            if (!searchValue) {
+
+                countElement.textContent =
+                    "გთხოვ, შეიყვანე ლიცენზიის ნომერი.";
+
+                return;
+
+            }
+
+
+            // EXACT LICENSE NUMBER SEARCH
+
+            const foundPilot = pilots.find(pilot => {
 
                 const licenseNumber =
-                    (pilot.licenseNumber || "").toLowerCase();
+                    normalizeLicense(pilot.licenseNumber);
 
-                return (
-                    name.includes(searchValue) ||
-                    licenseNumber.includes(searchValue)
-                );
+                return licenseNumber === searchValue;
 
             });
 
-            displayLicenses(filtered);
+
+            if (foundPilot) {
+
+                displayPilot(foundPilot);
+
+            } else {
+
+                tableWrapper.style.display = "block";
+
+                noResults.style.display = "block";
+
+                countElement.textContent =
+                    "შედეგი ვერ მოიძებნა.";
+
+                noResults.textContent =
+                    "ასეთი ლიცენზიის ნომერი ვერ მოიძებნა.";
+
+            }
 
         }
-
-
-        // LIVE SEARCH
-
-        searchInput.addEventListener(
-            "input",
-            searchLicenses
-        );
 
 
         // SEARCH BUTTON
@@ -563,7 +608,18 @@
         );
 
 
-        // INITIALIZE PAGE
+        // ENTER KEY
+
+        searchInput.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                searchLicenses();
+            }
+
+        });
+
+
+        // INITIALIZE
 
         loadLicenses();
 
