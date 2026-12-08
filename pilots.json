@@ -1,98 +1,96 @@
+[
+  {
+    "first_name": "გიორგი",
+    "last_name": "ნონიაშვილი",
+    "category": "RS",
+    "licence_number": "GPF000067",
+    "expiry_date": "01.11.2024",
+    "suspended": false
+  },
+  {
+    "first_name": "პაველ",
+    "last_name": "ზიაკინ",
+    "category": "RS",
+    "licence_number": "GPF000082",
+    "expiry_date": "01.11.2026",
+    "suspended": false
+  },
+  {
+    "first_name": "ლაშა",
+    "last_name": "გურგენიძე",
+    "category": "RS",
+    "licence_number": "GPF000066",
+    "expiry_date": "01.11.2026",
+    "suspended": false
+  },
+  {
+    "first_name": "ქეთევან",
+    "last_name": "ნარსავიძე",
+    "category": "RS",
+    "licence_number": "GPF000083",
+    "expiry_date": "01.11.2026",
+    "suspended": false
   },
   {
     "first_name": "გიორგი",
-    "last_name": "კობიაშვილი",
+    "last_name": "კვიჟინაძე",
     "category": "RS",
-    "licence_number": "GPF000125",
-    "expiry_date": "12.07.2029",
+    "licence_number": "GPF000065",
+    "expiry_date": "01.11.2026",
+    "suspended": false
+  },
+  {
+    "first_name": "მურმან",
+    "last_name": "ფარჯიანი",
+    "category": "RS",
+    "licence_number": "GPF000084",
+    "expiry_date": "01.11.2026",
     "suspended": false
   },
   {
     "first_name": "გიორგი",
-    "last_name": "კილაძე",
+    "last_name": "ხოსიაშვილი",
     "category": "RS",
-    "licence_number": "GPF000126",
-    "expiry_date": "12.07.2029",
+    "licence_number": "GPF000025",
+    "expiry_date": "01.09.2026",
     "suspended": false
   },
   {
-    "first_name": "ნიკა",
-    "last_name": "აბრამაშვილი",
-    "category": "RS",
-    "licence_number": "GPF000127",
-    "expiry_date": "12.07.2029",
-    "suspended": false
-  },
-  {
-    "first_name": "ზურაბ",
-    "last_name": "ლაფაჩიშვილი",
+    "first_name": "არჩილ",
+    "last_name": "ჟანგირაშვილი",
     "category": "Tandem",
-    "licence_number": "GPF000128",
-    "expiry_date": "13.10.2029",
+    "licence_number": "GPF000085",
+    "expiry_date": "29.09.2027",
     "suspended": false
   },
   {
-    "first_name": "ვიქტორ",
-    "last_name": "წიკლაური",
+    "first_name": "ირაკლი",
+    "last_name": "სეთურიძე",
     "category": "Tandem",
-    "licence_number": "GPF000129",
-    "expiry_date": "13.10.2029",
+    "licence_number": "GPF000079",
+    "expiry_date": "01.11.2027",
+    "suspended": false
+  },
+  {
+    "first_name": "ირაკლი",
+    "last_name": "ხვისტანი",
+    "category": "Tandem",
+    "licence_number": "GPF000076",
+    "expiry_date": "01.11.2027",
+    "suspended": false
+  },
+  {
+    "first_name": "თორნიკე",
+    "last_name": "ჯარიაშვილი",
+    "category": "TS",
+    "licence_number": "GPF000077",
+    "expiry_date": "01.11.2026",
     "suspended": false
   },
   {
     "first_name": "დავით",
-    "last_name": "კვიციანი",
-    "category": "Tandem",
-    "licence_number": "GPF000130",
-    "expiry_date": "12.07.2029",
-    "suspended": false
-  },
-  {
-    "first_name": "ბესო",
-    "last_name": "ჩიტაური",
-    "category": "Tandem",
-    "licence_number": "GPF000131",
-    "expiry_date": "12.07.2029",
-    "suspended": false
-  },
-  {
-    "first_name": "სოსო",
-    "last_name": "ცომაია",
-    "category": "TS",
-    "licence_number": "GPF000132",
-    "expiry_date": "13.10.2029",
-    "suspended": false
-  },
-  {
-    "first_name": "ჯონი",
-    "last_name": "აგირბაია",
-    "category": "TS",
-    "licence_number": "GPF000133",
-    "expiry_date": "13.10.2029",
-    "suspended": false
-  },
-  {
-    "first_name": "გიორგი",
-    "last_name": "აგირბაია",
-    "category": "TS",
-    "licence_number": "GPF000134",
-    "expiry_date": "13.10.2029",
-    "suspended": false
-  },
-  {
-    "first_name": "ბაბაკ",
-    "last_name": "აბასოვ",
-    "category": "TS",
-    "licence_number": "GPF000135",
-    "expiry_date": "13.10.2029",
-    "suspended": false
-  },
-  {
-    "first_name": "ნოდარ",
-    "last_name": "ივანიაშვილი",
+    "last_name": "მელაძე",
     "category": "RS",
-    "licence_number": "GPF000136",
-    "expiry_date": "13.10.2029",
+    "licence_number": "GPF000064",
+    "expiry_date": "01.11.2026",
     "suspended": false
-  }
-]
