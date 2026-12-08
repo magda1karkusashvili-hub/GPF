@@ -1,1 +1,98 @@
-
+  },
+  {
+    "first_name": "გიორგი",
+    "last_name": "კობიაშვილი",
+    "category": "RS",
+    "licence_number": "GPF000125",
+    "expiry_date": "12.07.2029",
+    "suspended": false
+  },
+  {
+    "first_name": "გიორგი",
+    "last_name": "კილაძე",
+    "category": "RS",
+    "licence_number": "GPF000126",
+    "expiry_date": "12.07.2029",
+    "suspended": false
+  },
+  {
+    "first_name": "ნიკა",
+    "last_name": "აბრამაშვილი",
+    "category": "RS",
+    "licence_number": "GPF000127",
+    "expiry_date": "12.07.2029",
+    "suspended": false
+  },
+  {
+    "first_name": "ზურაბ",
+    "last_name": "ლაფაჩიშვილი",
+    "category": "Tandem",
+    "licence_number": "GPF000128",
+    "expiry_date": "13.10.2029",
+    "suspended": false
+  },
+  {
+    "first_name": "ვიქტორ",
+    "last_name": "წიკლაური",
+    "category": "Tandem",
+    "licence_number": "GPF000129",
+    "expiry_date": "13.10.2029",
+    "suspended": false
+  },
+  {
+    "first_name": "დავით",
+    "last_name": "კვიციანი",
+    "category": "Tandem",
+    "licence_number": "GPF000130",
+    "expiry_date": "12.07.2029",
+    "suspended": false
+  },
+  {
+    "first_name": "ბესო",
+    "last_name": "ჩიტაური",
+    "category": "Tandem",
+    "licence_number": "GPF000131",
+    "expiry_date": "12.07.2029",
+    "suspended": false
+  },
+  {
+    "first_name": "სოსო",
+    "last_name": "ცომაია",
+    "category": "TS",
+    "licence_number": "GPF000132",
+    "expiry_date": "13.10.2029",
+    "suspended": false
+  },
+  {
+    "first_name": "ჯონი",
+    "last_name": "აგირბაია",
+    "category": "TS",
+    "licence_number": "GPF000133",
+    "expiry_date": "13.10.2029",
+    "suspended": false
+  },
+  {
+    "first_name": "გიორგი",
+    "last_name": "აგირბაია",
+    "category": "TS",
+    "licence_number": "GPF000134",
+    "expiry_date": "13.10.2029",
+    "suspended": false
+  },
+  {
+    "first_name": "ბაბაკ",
+    "last_name": "აბასოვ",
+    "category": "TS",
+    "licence_number": "GPF000135",
+    "expiry_date": "13.10.2029",
+    "suspended": false
+  },
+  {
+    "first_name": "ნოდარ",
+    "last_name": "ივანიაშვილი",
+    "category": "RS",
+    "licence_number": "GPF000136",
+    "expiry_date": "13.10.2029",
+    "suspended": false
+  }
+]
