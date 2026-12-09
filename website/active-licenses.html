@@ -9,8 +9,9 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <!-- PDF GENERATOR -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- PDF LIBRARIES -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <style>
         .licenses-page {
@@ -175,35 +176,38 @@
             }
         }
 
-        /* PDF LICENSE DESIGN */
+        /* PDF CERTIFICATE DESIGN */
 
         #licenseCertificate {
             position: fixed;
             left: -10000px;
             top: 0;
             width: 1000px;
+            height: 700px;
             min-height: 700px;
             box-sizing: border-box;
             padding: 45px;
             background: white;
             color: #172b43;
             font-family: Arial, sans-serif;
+            overflow: hidden;
         }
 
         .certificate-border {
             border: 8px double #173b60;
-            min-height: 600px;
-            padding: 35px;
+            height: 610px;
+            min-height: 610px;
+            padding: 30px 35px;
             text-align: center;
             box-sizing: border-box;
             position: relative;
         }
 
         .certificate-logo {
-            width: 115px;
-            height: 115px;
+            width: 105px;
+            height: 105px;
             object-fit: contain;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
         }
 
         .certificate-federation {
@@ -216,19 +220,19 @@
         .certificate-subtitle {
             font-size: 15px;
             color: #65758a;
-            margin-bottom: 35px;
+            margin-bottom: 20px;
         }
 
         .certificate-title {
             font-size: 36px;
             font-weight: bold;
             color: #173b60;
-            margin: 25px 0 12px;
+            margin: 15px 0 10px;
         }
 
         .certificate-description {
             font-size: 19px;
-            margin: 15px 0 30px;
+            margin: 12px 0 20px;
         }
 
         .certificate-name {
@@ -238,8 +242,8 @@
             border-bottom: 2px solid #173b60;
             display: inline-block;
             min-width: 500px;
-            padding: 12px 20px;
-            margin-bottom: 30px;
+            padding: 10px 20px;
+            margin-bottom: 20px;
         }
 
         .certificate-details {
@@ -247,7 +251,7 @@
             margin: 0 auto;
             text-align: left;
             font-size: 18px;
-            line-height: 2.3;
+            line-height: 2;
         }
 
         .certificate-details strong {
@@ -259,7 +263,7 @@
         .certificate-footer {
             display: flex;
             justify-content: space-between;
-            margin-top: 55px;
+            margin-top: 35px;
             font-size: 14px;
         }
 
@@ -270,7 +274,7 @@
         }
 
         .certificate-number {
-            margin-top: 20px;
+            margin-top: 15px;
             color: #718096;
             font-size: 12px;
         }
@@ -339,7 +343,6 @@
 
         </div>
 
-
         <!-- SEARCH -->
 
         <div class="licenses-search">
@@ -357,7 +360,6 @@
 
         </div>
 
-
         <div class="licenses-info">
 
             <span id="licenseCount">
@@ -367,7 +369,6 @@
             <span>Georgian Paragliding Federation</span>
 
         </div>
-
 
         <!-- SEARCH RESULT -->
 
@@ -395,8 +396,7 @@
 
         </div>
 
-
-        <!-- PDF GENERATION BUTTON -->
+        <!-- PDF BUTTON -->
 
         <button
             type="button"
@@ -405,7 +405,6 @@
         >
             ლიცენზიის გენერირება და PDF ჩამოტვირთვა
         </button>
-
 
         <div class="licenses-note">
 
@@ -433,7 +432,6 @@
                 class="certificate-logo"
                 id="certificateLogo"
                 alt="Georgian Paragliding Federation Logo"
-                crossorigin="anonymous"
             >
 
             <div class="certificate-federation">
@@ -648,7 +646,6 @@
 
             });
 
-
             const statusCell = document.createElement("td");
             const status = document.createElement("span");
             const statusText = getLicenseStatus(pilot);
@@ -670,7 +667,6 @@
 
             countElement.textContent = "მოიძებნა 1 პილოტი";
 
-            // PDF ღილაკი გამოჩნდეს მხოლოდ მოქმედ ლიცენზიაზე
             if (statusText === "მოქმედი") {
                 generateButton.style.display = "block";
             } else {
@@ -734,7 +730,7 @@
         }
 
 
-        // GENERATE PDF LICENSE
+        // GENERATE PDF LICENSE - NEW METHOD
 
         async function generateLicensePDF() {
 
@@ -747,13 +743,29 @@
                 return;
             }
 
-            if (typeof html2pdf === "undefined") {
-                alert("PDF გენერირების ბიბლიოთეკა ვერ ჩაიტვირთა. შეამოწმე ინტერნეტკავშირი.");
+            if (
+                typeof html2canvas === "undefined" ||
+                !window.jspdf ||
+                !window.jspdf.jsPDF
+            ) {
+                alert(
+                    "PDF ბიბლიოთეკები ვერ ჩაიტვირთა. შეამოწმე ინტერნეტკავშირი და განაახლე გვერდი."
+                );
                 return;
             }
 
             generateButton.disabled = true;
             generateButton.textContent = "PDF მზადდება...";
+
+            const certificate =
+                document.getElementById("licenseCertificate");
+
+            const logo =
+                document.getElementById("certificateLogo");
+
+            // ვინახავთ საწყის სტილს აღსადგენად
+
+            const originalStyle = certificate.getAttribute("style");
 
             try {
 
@@ -774,62 +786,123 @@
                 document.getElementById("certificateStatus").textContent =
                     getLicenseStatus(pilot);
 
-                const certificate =
-                    document.getElementById("licenseCertificate");
+                // ვაჩენთ სერტიფიკატს ეკრანზე PDF-ის გადასაღებად
 
-                const logo =
-                    document.getElementById("certificateLogo");
+                certificate.style.position = "fixed";
+                certificate.style.left = "0";
+                certificate.style.top = "0";
+                certificate.style.zIndex = "99999";
+                certificate.style.display = "block";
+                certificate.style.visibility = "visible";
 
-                // დაველოდოთ ლოგოს ჩატვირთვას
+                // ველოდებით ლოგოს ჩატვირთვას
+
                 if (!logo.complete) {
+
                     await new Promise((resolve, reject) => {
                         logo.onload = resolve;
                         logo.onerror = reject;
                     });
+
                 }
 
-                if (logo.naturalWidth === 0) {
+                if (!logo.naturalWidth) {
                     throw new Error("Federation logo could not be loaded.");
                 }
+
+                // ველოდებით ბრაუზერის განახლებას
+
+                await new Promise(resolve =>
+                    requestAnimationFrame(() =>
+                        requestAnimationFrame(resolve)
+                    )
+                );
+
+                // ვქმნით სურათს HTML ელემენტიდან
+
+                const canvas = await html2canvas(certificate, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: "#ffffff",
+                    logging: false,
+                    width: 1000,
+                    height: 700,
+                    windowWidth: 1200,
+                    windowHeight: 900,
+                    scrollX: 0,
+                    scrollY: 0
+                });
+
+                if (!canvas.width || !canvas.height) {
+                    throw new Error("Certificate image is empty.");
+                }
+
+                const imageData = canvas.toDataURL("image/jpeg", 0.98);
+
+                // ვქმნით A4 ჰორიზონტალურ PDF-ს
+
+                const { jsPDF } = window.jspdf;
+
+                const pdf = new jsPDF({
+                    orientation: "landscape",
+                    unit: "mm",
+                    format: "a4"
+                });
+
+                const pageWidth = pdf.internal.pageSize.getWidth();
+                const pageHeight = pdf.internal.pageSize.getHeight();
+
+                const margin = 8;
+
+                const availableWidth = pageWidth - margin * 2;
+                const availableHeight = pageHeight - margin * 2;
+
+                const imageRatio = canvas.width / canvas.height;
+
+                let imageWidth = availableWidth;
+                let imageHeight = imageWidth / imageRatio;
+
+                if (imageHeight > availableHeight) {
+                    imageHeight = availableHeight;
+                    imageWidth = imageHeight * imageRatio;
+                }
+
+                const x = (pageWidth - imageWidth) / 2;
+                const y = (pageHeight - imageHeight) / 2;
+
+                pdf.addImage(
+                    imageData,
+                    "JPEG",
+                    x,
+                    y,
+                    imageWidth,
+                    imageHeight
+                );
 
                 const filename =
                     "GPF-License-" +
                     normalizeLicense(pilot.licenseNumber) +
                     ".pdf";
 
-                const options = {
-                    margin: 0,
-                    filename: filename,
-                    image: {
-                        type: "jpeg",
-                        quality: 0.98
-                    },
-                    html2canvas: {
-                        scale: 2,
-                        useCORS: true,
-                        backgroundColor: "#ffffff"
-                    },
-                    jsPDF: {
-                        unit: "mm",
-                        format: "a4",
-                        orientation: "landscape"
-                    }
-                };
-
-                await html2pdf()
-                    .set(options)
-                    .from(certificate)
-                    .save();
+                pdf.save(filename);
 
             } catch (error) {
 
-                console.error(error);
+                console.error("PDF generation error:", error);
 
                 alert(
-                    "PDF-ის შექმნა ვერ მოხერხდა. შეამოწმე ფედერაციის ლოგოს მისამართი."
+                    "PDF-ის შექმნა ვერ მოხერხდა. შეამოწმე ლოგოს მისამართი და ბრაუზერის Console."
                 );
 
             } finally {
+
+                // ვაბრუნებთ სერტიფიკატს საწყის მდგომარეობაში
+
+                if (originalStyle === null) {
+                    certificate.removeAttribute("style");
+                } else {
+                    certificate.setAttribute("style", originalStyle);
+                }
 
                 generateButton.disabled = false;
 
