@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>პილოტების ლიცენზიები | Georgian Paragliding Federation</title>
-
     <meta name="description" content="საქართველოს პარაგლაიდინგის ფედერაციის პილოტების ლიცენზიების რეესტრი.">
     <meta name="theme-color" content="#123351">
 
@@ -236,13 +235,10 @@
             transform: translateY(-2px);
         }
 
-        .license-button.secondary {
-            background: #eaf1f6;
-            color: var(--license-navy);
-        }
-
-        .license-button.secondary:hover {
-            background: #dce8f0;
+        .license-button:disabled {
+            opacity: .6;
+            cursor: wait;
+            transform: none;
         }
 
         .search-hint {
@@ -254,6 +250,8 @@
 
         .result-area {
             margin-top: 28px;
+            display: grid;
+            gap: 18px;
         }
 
         .result-message {
@@ -607,7 +605,7 @@
             <h1 id="hero-title">პილოტების ლიცენზიების რეესტრი</h1>
             <p id="hero-description">
                 გადაამოწმეთ პილოტის ლიცენზიის ნამდვილობა და მოქმედების სტატუსი.
-                შეიყვანეთ ლიცენზიის ნომერი საძიებო ველში.
+                ძიება შესაძლებელია სახელით, გვარით ან ლიცენზიის ნომრით.
             </p>
         </div>
     </section>
@@ -618,20 +616,20 @@
             <div class="license-heading">
                 <h2 id="search-heading">ლიცენზიის გადამოწმება</h2>
                 <p id="search-description">
-                    რეესტრში ძიება შესაძლებელია ლიცენზიის უნიკალური ნომრით.
+                    მოძებნეთ პილოტი სახელით, გვარით ან ლიცენზიის უნიკალური ნომრით.
                 </p>
             </div>
 
             <div class="search-card">
                 <label for="license-number" id="search-label">
-                    ლიცენზიის ნომერი
+                    სახელი, გვარი ან ლიცენზიის ნომერი
                 </label>
 
                 <div class="search-row">
                     <input
                         type="text"
                         id="license-number"
-                        placeholder="მაგ. GPF-001"
+                        placeholder="მაგ. გიორგი ბერიძე ან GPF-001"
                         autocomplete="off"
                         aria-describedby="search-hint"
                     >
@@ -642,8 +640,8 @@
                 </div>
 
                 <p class="search-hint" id="search-hint">
-                    შეიყვანეთ ლიცენზიის ნომერი. ასოების რეგისტრს, გამოტოვებებსა
-                    და დეფისებს მნიშვნელობა არ აქვს.
+                    შეგიძლიათ შეიყვანოთ სახელი, გვარი ან ლიცენზიის ნომერი.
+                    ძიება შესაძლებელია ქართულად და ლათინური ასოებით.
                 </p>
             </div>
 
@@ -724,14 +722,14 @@
     const translations = {
         ka: {
             hero: "პილოტების ლიცენზიების რეესტრი",
-            description: "გადაამოწმეთ პილოტის ლიცენზიის ნამდვილობა და მოქმედების სტატუსი. შეიყვანეთ ლიცენზიის ნომერი საძიებო ველში.",
+            description: "გადაამოწმეთ პილოტის ლიცენზიის ნამდვილობა და მოქმედების სტატუსი. ძიება შესაძლებელია სახელით, გვარით ან ლიცენზიის ნომრით.",
             heading: "ლიცენზიის გადამოწმება",
-            searchDescription: "რეესტრში ძიება შესაძლებელია ლიცენზიის უნიკალური ნომრით.",
-            label: "ლიცენზიის ნომერი",
-            placeholder: "მაგ. GPF-001",
+            searchDescription: "მოძებნეთ პილოტი სახელით, გვარით ან ლიცენზიის უნიკალური ნომრით.",
+            label: "სახელი, გვარი ან ლიცენზიის ნომერი",
+            placeholder: "მაგ. გიორგი ბერიძე ან GPF-001",
             button: "ძებნა",
-            hint: "შეიყვანეთ ლიცენზიის ნომერი. ასოების რეგისტრს, გამოტოვებებსა და დეფისებს მნიშვნელობა არ აქვს.",
-            notFound: "მითითებული ლიცენზიის ნომერი რეესტრში ვერ მოიძებნა.",
+            hint: "შეგიძლიათ შეიყვანოთ სახელი, გვარი ან ლიცენზიის ნომერი. ძიება შესაძლებელია ქართულად და ლათინური ასოებით.",
+            notFound: "მითითებული მონაცემებით პილოტი რეესტრში ვერ მოიძებნა.",
             loading: "მონაცემები იტვირთება...",
             loadError: "რეესტრის მონაცემების ჩატვირთვა ვერ მოხერხდა. სცადეთ მოგვიანებით.",
             name: "პილოტის სახელი და გვარი",
@@ -745,24 +743,23 @@
             suspended: "შეჩერებული",
             unknown: "ვადა უცნობია",
             download: "მოწმობის PDF ჩამოტვირთვა",
-            print: "დაბეჭდვა",
             dateUnknown: "მითითებული არ არის",
-            verify: "ლიცენზიის გადამოწმება",
-            footer: "საქართველოს პარაგლაიდინგის ფედერაცია",
             noData: "მონაცემი არ არის",
             generating: "PDF მზადდება...",
-            pdfError: "PDF-ის შექმნა ვერ მოხერხდა. სცადეთ ხელახლა."
+            pdfError: "PDF-ის შექმნა ვერ მოხერხდა. სცადეთ ხელახლა.",
+            results: "მოძიებული პილოტები"
         },
+
         en: {
             hero: "Pilot License Registry",
-            description: "Verify the authenticity and validity status of a pilot license. Enter the license number below.",
+            description: "Verify the authenticity and validity status of a pilot license. Search by first name, last name or license number.",
             heading: "License Verification",
-            searchDescription: "Search the registry using the unique license number.",
-            label: "License Number",
-            placeholder: "e.g. GPF-001",
+            searchDescription: "Find a pilot by first name, last name or unique license number.",
+            label: "First name, last name or license number",
+            placeholder: "e.g. George Smith or GPF-001",
             button: "Search",
-            hint: "Enter the license number. Letter case, spaces and hyphens do not matter.",
-            notFound: "The specified license number was not found in the registry.",
+            hint: "Search using a name, surname or license number. Georgian and Latin letters are supported.",
+            notFound: "No pilot matching your search was found.",
             loading: "Loading data...",
             loadError: "Could not load registry data. Please try again later.",
             name: "Pilot Name",
@@ -776,24 +773,23 @@
             suspended: "Suspended",
             unknown: "Unknown",
             download: "Download PDF Certificate",
-            print: "Print",
             dateUnknown: "Not specified",
-            verify: "Verify License",
-            footer: "Georgian Paragliding Federation",
             noData: "Not available",
             generating: "Generating PDF...",
-            pdfError: "Could not generate PDF. Please try again."
+            pdfError: "Could not generate PDF. Please try again.",
+            results: "Matching pilots"
         },
+
         fr: {
             hero: "Registre des licences des pilotes",
-            description: "Vérifiez l'authenticité et la validité d'une licence de pilote.",
+            description: "Vérifiez l'authenticité et la validité d'une licence. Recherche par nom, prénom ou numéro.",
             heading: "Vérification de licence",
-            searchDescription: "Recherchez par numéro unique de licence.",
-            label: "Numéro de licence",
-            placeholder: "Ex. GPF-001",
+            searchDescription: "Recherchez par nom, prénom ou numéro de licence.",
+            label: "Nom, prénom ou numéro de licence",
+            placeholder: "Ex. George Smith ou GPF-001",
             button: "Rechercher",
-            hint: "La casse, les espaces et les tirets sont ignorés.",
-            notFound: "Licence introuvable dans le registre.",
+            hint: "Recherche possible en géorgien et en alphabet latin.",
+            notFound: "Aucun pilote correspondant n'a été trouvé.",
             loading: "Chargement...",
             loadError: "Impossible de charger le registre.",
             name: "Nom du pilote",
@@ -807,24 +803,23 @@
             suspended: "Suspendue",
             unknown: "Inconnue",
             download: "Télécharger le certificat PDF",
-            print: "Imprimer",
             dateUnknown: "Non indiqué",
-            verify: "Vérifier la licence",
-            footer: "Fédération géorgienne de parapente",
             noData: "Non disponible",
             generating: "Création du PDF...",
-            pdfError: "Impossible de créer le PDF."
+            pdfError: "Impossible de créer le PDF.",
+            results: "Pilotes trouvés"
         },
+
         ar: {
             hero: "سجل تراخيص الطيارين",
-            description: "تحقق من صحة وترخيص الطيار. أدخل رقم الترخيص.",
+            description: "تحقق من صحة الترخيص وحالته. ابحث بالاسم أو اللقب أو رقم الترخيص.",
             heading: "التحقق من الترخيص",
-            searchDescription: "ابحث باستخدام رقم الترخيص الفريد.",
-            label: "رقم الترخيص",
+            searchDescription: "ابحث عن الطيار بالاسم أو اللقب أو رقم الترخيص.",
+            label: "الاسم أو اللقب أو رقم الترخيص",
             placeholder: "مثال GPF-001",
             button: "بحث",
-            hint: "لا تؤثر المسافات أو الشرطات أو حالة الأحرف.",
-            notFound: "لم يتم العثور على الترخيص.",
+            hint: "يمكن البحث بالأحرف الجورجية واللاتينية.",
+            notFound: "لم يتم العثور على الطيار.",
             loading: "جار التحميل...",
             loadError: "تعذر تحميل السجل.",
             name: "اسم الطيار",
@@ -838,24 +833,23 @@
             suspended: "موقوف",
             unknown: "غير معروف",
             download: "تحميل شهادة PDF",
-            print: "طباعة",
             dateUnknown: "غير محدد",
-            verify: "تحقق من الترخيص",
-            footer: "اتحاد جورجيا للطيران الشراعي",
             noData: "غير متوفر",
             generating: "إنشاء PDF...",
-            pdfError: "تعذر إنشاء PDF."
+            pdfError: "تعذر إنشاء PDF.",
+            results: "الطيارون الذين تم العثور عليهم"
         },
+
         zh: {
             hero: "飞行员执照登记册",
-            description: "验证飞行员执照的真实性和有效状态。请输入执照编号。",
+            description: "验证飞行员执照的真实性和有效状态。可通过名字、姓氏或执照编号搜索。",
             heading: "执照验证",
-            searchDescription: "使用唯一执照编号查询登记册。",
-            label: "执照编号",
+            searchDescription: "通过名字、姓氏或执照编号查找飞行员。",
+            label: "名字、姓氏或执照编号",
             placeholder: "例如 GPF-001",
             button: "搜索",
-            hint: "字母大小写、空格和连字符不会影响搜索。",
-            notFound: "登记册中未找到该执照编号。",
+            hint: "支持格鲁吉亚字母和拉丁字母搜索。",
+            notFound: "未找到符合条件的飞行员。",
             loading: "正在加载...",
             loadError: "无法加载登记册数据。",
             name: "飞行员姓名",
@@ -869,13 +863,11 @@
             suspended: "已暂停",
             unknown: "未知",
             download: "下载 PDF 证书",
-            print: "打印",
             dateUnknown: "未提供",
-            verify: "验证执照",
-            footer: "格鲁吉亚滑翔伞联合会",
             noData: "暂无数据",
             generating: "正在生成 PDF...",
-            pdfError: "无法生成 PDF。"
+            pdfError: "无法生成 PDF。",
+            results: "搜索结果"
         }
     };
 
@@ -900,18 +892,25 @@
     const resultArea = document.getElementById("result-area");
 
     let pilots = [];
-    let currentPilot = null;
     let currentLanguage = "ka";
 
-    const t = key => translations[currentLanguage]?.[key] || translations.ka[key] || key;
+    const t = key =>
+        translations[currentLanguage]?.[key] ||
+        translations.ka[key] ||
+        key;
 
     function getLanguage() {
-        return (document.documentElement.lang || "ka").split("-")[0];
+        const language = (document.documentElement.lang || "ka")
+            .split("-")[0]
+            .toLowerCase();
+
+        return translations[language] ? language : "ka";
     }
 
     function updateLanguage() {
         currentLanguage = getLanguage();
-        const text = translations[currentLanguage] || translations.ka;
+
+        const text = translations[currentLanguage];
 
         document.getElementById("language-flag").innerHTML =
             flags[currentLanguage] || flags.ka;
@@ -923,71 +922,218 @@
         document.getElementById("search-label").textContent = text.label;
         document.getElementById("search-button").textContent = text.button;
         document.getElementById("search-hint").textContent = text.hint;
+
         input.placeholder = text.placeholder;
 
         const nav = languageNames[currentLanguage] || languageNames.ka;
+
         document.getElementById("adventure-nav-link").textContent = nav[0];
         document.getElementById("pilots-nav-link").textContent = nav[1];
 
-        if (currentPilot) renderPilot(currentPilot);
+        // თუ უკვე მოძებნილია პილოტი, შედეგი ახალ ენაზეც გამოჩნდება.
+        if (input.value.trim()) {
+            searchPilot();
+        }
     }
 
+    // ლიცენზიის ნომრის ნორმალიზაცია
     function normalizeLicense(value) {
         return String(value || "")
             .toUpperCase()
             .replace(/[\s-]+/g, "");
     }
 
+    // სახელისა და გვარის ნორმალიზაცია
+    function normalizeName(value) {
+        return String(value || "")
+            .toLocaleLowerCase()
+            .normalize("NFC")
+            .replace(/[.,;:_/\\\-]+/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+
+    // მონაცემების ამოღება სხვადასხვა შესაძლო JSON ველიდან
     function getField(pilot, keys) {
         for (const key of keys) {
-            if (pilot[key] !== undefined && pilot[key] !== null && String(pilot[key]).trim() !== "") {
-                return String(pilot[key]).trim();
+            const value = pilot?.[key];
+
+            if (
+                value !== undefined &&
+                value !== null &&
+                String(value).trim() !== ""
+            ) {
+                return String(value).trim();
             }
         }
+
         return "";
     }
 
-    function getPilotName(pilot) {
+    // სახელის ველების მხარდაჭერა
+    function getFirstName(pilot) {
         return getField(pilot, [
-            "nameEn", "englishName", "nameLatin", "latinName",
-            "name", "fullName", "pilotName"
-        ]) || t("noData");
+            "firstName",
+            "firstNameKa",
+            "firstNameEn",
+            "givenName",
+            "firstname",
+            "სახელი"
+        ]);
+    }
+
+    function getLastName(pilot) {
+        return getField(pilot, [
+            "lastName",
+            "lastNameKa",
+            "lastNameEn",
+            "surname",
+            "familyName",
+            "lastname",
+            "გვარი"
+        ]);
+    }
+
+    function getPilotName(pilot) {
+        const fullName = getField(pilot, [
+            "nameEn",
+            "englishName",
+            "nameLatin",
+            "latinName",
+            "fullNameEn",
+            "fullName",
+            "pilotName",
+            "name",
+            "სახელი და გვარი"
+        ]);
+
+        if (fullName) return fullName;
+
+        const first = getFirstName(pilot);
+        const last = getLastName(pilot);
+
+        return [first, last].filter(Boolean).join(" ") || t("noData");
     }
 
     function getGeorgianName(pilot) {
-        return getField(pilot, [
-            "nameKa", "georgianName", "nameGeorgian",
-            "fullNameKa", "name"
-        ]) || getPilotName(pilot);
+        const georgianName = getField(pilot, [
+            "nameKa",
+            "georgianName",
+            "nameGeorgian",
+            "fullNameKa",
+            "ქართული სახელი",
+            "სახელი და გვარი"
+        ]);
+
+        if (georgianName) return georgianName;
+
+        const first = getField(pilot, [
+            "firstNameKa",
+            "firstName",
+            "სახელი"
+        ]);
+
+        const last = getField(pilot, [
+            "lastNameKa",
+            "lastName",
+            "გვარი"
+        ]);
+
+        return [first, last].filter(Boolean).join(" ") || getPilotName(pilot);
     }
 
     function getLicense(pilot) {
         return getField(pilot, [
-            "licenseNumber", "license", "number", "licenseNo", "id"
+            "licenseNumber",
+            "license",
+            "number",
+            "licenseNo",
+            "licenseId",
+            "id"
         ]);
     }
 
     function getCategory(pilot) {
         return getField(pilot, [
-            "category", "licenseCategory", "rank", "level"
+            "category",
+            "licenseCategory",
+            "rank",
+            "level"
         ]) || t("noData");
     }
 
     function getIssueDate(pilot) {
         return getField(pilot, [
-            "issueDate", "dateIssued", "issued", "startDate"
-        ]) || t("dateUnknown");
+            "issueDate",
+            "dateIssued",
+            "issued",
+            "startDate"
+        ]);
     }
 
     function getExpirationDate(pilot) {
         return getField(pilot, [
-            "expirationDate", "expiryDate", "validUntil", "validTo", "expiration"
+            "expirationDate",
+            "expiryDate",
+            "validUntil",
+            "validTo",
+            "expiration"
         ]);
+    }
+
+    // ყველა სახელისა და გვარის ველის ერთობლიობა ძიებისთვის
+    function getSearchableNames(pilot) {
+        const fields = [
+            "name",
+            "fullName",
+            "pilotName",
+            "nameKa",
+            "georgianName",
+            "nameGeorgian",
+            "fullNameKa",
+            "nameEn",
+            "englishName",
+            "nameLatin",
+            "latinName",
+            "fullNameEn",
+            "firstName",
+            "firstNameKa",
+            "firstNameEn",
+            "givenName",
+            "firstname",
+            "lastName",
+            "lastNameKa",
+            "lastNameEn",
+            "surname",
+            "familyName",
+            "lastname",
+            "სახელი",
+            "გვარი",
+            "სახელი და გვარი"
+        ];
+
+        const values = fields
+            .map(key => pilot?.[key])
+            .filter(value =>
+                value !== undefined &&
+                value !== null &&
+                String(value).trim() !== ""
+            )
+            .map(value => String(value));
+
+        // ცალკე სახელისა და გვარის ველებიც გაერთიანდეს.
+        values.push(getPilotName(pilot));
+        values.push(getGeorgianName(pilot));
+        values.push([getFirstName(pilot), getLastName(pilot)].filter(Boolean).join(" "));
+
+        return [...new Set(values.map(normalizeName).filter(Boolean))];
     }
 
     function getStatus(pilot) {
         const registryNote = getField(pilot, [
-            "registryNote", "status", "licenseStatus"
+            "registryNote",
+            "status",
+            "licenseStatus"
         ]).toLowerCase();
 
         if (
@@ -1001,11 +1147,24 @@
 
         if (!expiration) return "unknown";
 
-        const date = new Date(expiration);
+        // YYYY-MM-DD ფორმატის უსაფრთხო დამუშავება
+        const dateMatch = expiration.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+
+        let date;
+
+        if (dateMatch) {
+            date = new Date(
+                Number(dateMatch[1]),
+                Number(dateMatch[2]) - 1,
+                Number(dateMatch[3]),
+                23, 59, 59, 999
+            );
+        } else {
+            date = new Date(expiration);
+            date.setHours(23, 59, 59, 999);
+        }
 
         if (Number.isNaN(date.getTime())) return "unknown";
-
-        date.setHours(23, 59, 59, 999);
 
         return date >= new Date() ? "active" : "expired";
     }
@@ -1013,34 +1172,50 @@
     function formatDate(value) {
         if (!value) return t("dateUnknown");
 
-        const date = new Date(value);
+        const dateMatch = String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+
+        const date = dateMatch
+            ? new Date(
+                Number(dateMatch[1]),
+                Number(dateMatch[2]) - 1,
+                Number(dateMatch[3])
+            )
+            : new Date(value);
 
         if (Number.isNaN(date.getTime())) return value;
 
-        return date.toLocaleDateString(
+        const locale =
             currentLanguage === "en" ? "en-GB" :
             currentLanguage === "fr" ? "fr-FR" :
             currentLanguage === "zh" ? "zh-CN" :
-            currentLanguage === "ar" ? "ar" : "ka-GE"
-        );
+            currentLanguage === "ar" ? "ar" : "ka-GE";
+
+        return date.toLocaleDateString(locale);
     }
 
     function createElement(tag, className, text) {
         const element = document.createElement(tag);
+
         if (className) element.className = className;
         if (text !== undefined) element.textContent = text;
+
         return element;
     }
 
+    // ერთი პილოტის შედეგის შექმნა
     function renderPilot(pilot) {
-        currentPilot = pilot;
-
         const status = getStatus(pilot);
         const result = createElement("article", "pilot-result");
 
         const top = createElement("div", "result-top");
+
         const name = createElement("h3", "", getPilotName(pilot));
-        const statusBadge = createElement("span", "status " + status, t(status));
+
+        const statusBadge = createElement(
+            "span",
+            "status " + status,
+            t(status)
+        );
 
         top.append(name, statusBadge);
 
@@ -1048,7 +1223,7 @@
 
         const items = [
             [t("name"), getPilotName(pilot)],
-            [t("number"), getLicense(pilot)],
+            [t("number"), getLicense(pilot) || t("noData")],
             [t("category"), getCategory(pilot)],
             [t("issue"), formatDate(getIssueDate(pilot))],
             [t("expiration"), formatDate(getExpirationDate(pilot))],
@@ -1057,10 +1232,12 @@
 
         items.forEach(([label, value]) => {
             const item = createElement("div", "detail-item");
+
             item.append(
                 createElement("span", "", label),
                 createElement("strong", "", value || t("noData"))
             );
+
             details.appendChild(item);
         });
 
@@ -1073,37 +1250,84 @@
         );
 
         downloadButton.type = "button";
-        downloadButton.addEventListener("click", generatePDF);
+
+        downloadButton.addEventListener("click", () => {
+            generatePDF(pilot, downloadButton);
+        });
 
         actions.appendChild(downloadButton);
 
         result.append(top, details, actions);
-        resultArea.replaceChildren(result);
+
+        resultArea.appendChild(result);
     }
 
+    // მთავარი ძიების ფუნქცია: სახელი, გვარი ან ლიცენზია
     function searchPilot() {
-        const value = normalizeLicense(input.value);
+        const rawValue = input.value.trim();
 
-        if (!value) {
-            resultArea.replaceChildren(
+        resultArea.replaceChildren();
+
+        if (!rawValue) {
+            resultArea.appendChild(
                 createElement("div", "result-message", t("hint"))
             );
             return;
         }
 
-        const pilot = pilots.find(
-            item => normalizeLicense(getLicense(item)) === value
-        );
+        const licenseQuery = normalizeLicense(rawValue);
+        const nameQuery = normalizeName(rawValue);
 
-        if (!pilot) {
-            currentPilot = null;
-            resultArea.replaceChildren(
+        // პირველ რიგში ვამოწმებთ ლიცენზიის ნომერს.
+        const licenseMatches = pilots.filter(pilot => {
+            const license = normalizeLicense(getLicense(pilot));
+
+            return license && license === licenseQuery;
+        });
+
+        let matches = licenseMatches;
+
+        // თუ ლიცენზიით ვერ მოიძებნა, ვეძებთ სახელითა და გვარით.
+        if (matches.length === 0) {
+            const queryWords = nameQuery
+                .split(" ")
+                .filter(Boolean);
+
+            matches = pilots.filter(pilot => {
+                const searchableNames = getSearchableNames(pilot);
+
+                return searchableNames.some(fullName => {
+                    // ყველა შეყვანილი სიტყვა უნდა მოიძებნოს სახელში ან გვარში.
+                    return queryWords.every(word =>
+                        fullName.includes(word)
+                    );
+                });
+            });
+        }
+
+        if (matches.length === 0) {
+            resultArea.appendChild(
                 createElement("div", "result-message", t("notFound"))
             );
             return;
         }
 
-        renderPilot(pilot);
+        // თუ ერთნაირი სახელის რამდენიმე პილოტია, ყველა გამოჩნდება.
+        if (matches.length > 1) {
+            const heading = createElement(
+                "p",
+                "search-hint",
+                t("results") + ": " + matches.length
+            );
+
+            heading.style.fontWeight = "700";
+            heading.style.fontSize = "15px";
+            heading.style.color = "#123351";
+
+            resultArea.appendChild(heading);
+        }
+
+        matches.forEach(pilot => renderPilot(pilot));
     }
 
     async function loadPilots() {
@@ -1116,7 +1340,9 @@
                 cache: "no-store"
             });
 
-            if (!response.ok) throw new Error("Registry unavailable");
+            if (!response.ok) {
+                throw new Error("Registry unavailable");
+            }
 
             const data = await response.json();
 
@@ -1126,8 +1352,13 @@
                     ? data.pilots
                     : [];
 
+            if (!pilots.length) {
+                throw new Error("No pilot records found");
+            }
+
             resultArea.replaceChildren();
 
+            // QR კოდით გახსნისას ლიცენზიის ნომერი ავტომატურად იძებნება.
             const params = new URLSearchParams(window.location.search);
             const qrLicense = params.get("license");
 
@@ -1135,18 +1366,20 @@
                 input.value = qrLicense;
                 searchPilot();
             }
+
         } catch (error) {
             console.error(error);
+
             resultArea.replaceChildren(
                 createElement("div", "result-message", t("loadError"))
             );
         }
     }
 
-    async function generatePDF() {
-        if (!currentPilot) return;
+    // PDF მოწმობის გენერირება კონკრეტული პილოტისთვის
+    async function generatePDF(pilot, button) {
+        if (!pilot) return;
 
-        const button = document.querySelector(".result-actions button");
         const oldText = button.textContent;
 
         button.disabled = true;
@@ -1160,24 +1393,25 @@
             const certificate = document.getElementById("certificate");
 
             document.getElementById("cert-name").textContent =
-                getPilotName(currentPilot) + " / " + getGeorgianName(currentPilot);
+                getPilotName(pilot) + " / " + getGeorgianName(pilot);
 
             document.getElementById("cert-number").textContent =
-                getLicense(currentPilot);
+                getLicense(pilot) || t("noData");
 
             document.getElementById("cert-category").textContent =
-                getCategory(currentPilot);
+                getCategory(pilot);
 
             document.getElementById("cert-issue").textContent =
-                formatDate(getIssueDate(currentPilot));
+                formatDate(getIssueDate(pilot));
 
             document.getElementById("cert-expiration").textContent =
-                formatDate(getExpirationDate(currentPilot));
+                formatDate(getExpirationDate(pilot));
 
             document.getElementById("cert-status").textContent =
-                "Status: " + t(getStatus(currentPilot));
+                "Status: " + t(getStatus(pilot));
 
             const qrElement = document.getElementById("certificate-qr");
+
             qrElement.replaceChildren();
 
             const verifyURL = new URL(
@@ -1187,7 +1421,7 @@
 
             verifyURL.searchParams.set(
                 "license",
-                getLicense(currentPilot)
+                getLicense(pilot)
             );
 
             new QRCode(qrElement, {
@@ -1197,7 +1431,17 @@
                 correctLevel: QRCode.CorrectLevel.H
             });
 
-            await new Promise(resolve => setTimeout(resolve, 250));
+            // ველოდებით QR კოდისა და ლოგოს ჩატვირთვას.
+            await new Promise(resolve => setTimeout(resolve, 500));
+
+            const logo = certificate.querySelector(".certificate-logo");
+
+            if (logo && !logo.complete) {
+                await new Promise(resolve => {
+                    logo.onload = resolve;
+                    logo.onerror = resolve;
+                });
+            }
 
             const canvas = await html2canvas(certificate, {
                 scale: 2,
@@ -1223,7 +1467,7 @@
             );
 
             const filename = (
-                "GPF-License-" + getLicense(currentPilot)
+                "GPF-License-" + getLicense(pilot)
             ).replace(/[^a-zA-Z0-9_-]/g, "_");
 
             pdf.save(filename + ".pdf");
@@ -1240,23 +1484,27 @@
     searchButton.addEventListener("click", searchPilot);
 
     input.addEventListener("keydown", event => {
-        if (event.key === "Enter") searchPilot();
-    });
-
-    document.addEventListener("DOMContentLoaded", () => {
-        updateLanguage();
-        loadPilots();
-    });
-
-    new MutationObserver(updateLanguage).observe(
-        document.documentElement,
-        {
-            attributes: true,
-            attributeFilter: ["lang"]
+        if (event.key === "Enter") {
+            searchPilot();
         }
-    );
+    });
+
+    // ენის ცვლილების მოსმენა
+    const languageObserver = new MutationObserver(() => {
+        const newLanguage = getLanguage();
+
+        if (newLanguage !== currentLanguage) {
+            updateLanguage();
+        }
+    });
+
+    languageObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["lang"]
+    });
 
     updateLanguage();
+    loadPilots();
 
 })();
 </script>
