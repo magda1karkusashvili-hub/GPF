@@ -1,6 +1,8 @@
+
 /* GPF — Animated Paragliding Landscape */
 
 (() => {
+
     "use strict";
 
     if (document.querySelector(".gpf-world")) return;
@@ -26,6 +28,7 @@
     ];
 
     const flyingPilots = pilots.map((pilot, index) => {
+
         const [
             x, y, scale, brand, color,
             flight, duration, delay, tandem, vario
@@ -33,6 +36,7 @@
 
         return `
             <g transform="translate(${x} ${y}) scale(${scale})">
+
                 <g
                     class="flying-wing"
                     ${vario ? 'data-vario="true"' : ""}
@@ -44,26 +48,37 @@
                         color:${color};
                     "
                 >
+
                     <use href="#${tandem ? "flight-tandem" : "flight-paraglider"}"/>
-                    <text class="gpf-wing-brand" x="0" y="-20">${brand}</text>
+
+                    <text class="gpf-wing-brand" x="0" y="-20">
+                        ${brand}
+                    </text>
+
                 </g>
+
             </g>
         `;
+
     }).join("");
 
     world.innerHTML = `
+
         <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 1600 1000"
             preserveAspectRatio="xMidYMid slice"
             focusable="false"
         >
+
             <defs>
 
                 <linearGradient id="flight-sky" x2="0" y2="1">
+
                     <stop offset="0%" stop-color="#527fae"/>
                     <stop offset="55%" stop-color="#a9cce4"/>
                     <stop offset="100%" stop-color="#f1dfcd"/>
+
                 </linearGradient>
 
                 <!-- Paraglider canopy -->
@@ -154,9 +169,15 @@
                         stroke-width="1.2"
                     />
 
-                    <use href="#flight-seat" transform="translate(-9 2)"/>
+                    <use
+                        href="#flight-seat"
+                        transform="translate(-9 2)"
+                    />
 
-                    <use href="#flight-seat" transform="translate(9 10)"/>
+                    <use
+                        href="#flight-seat"
+                        transform="translate(9 10)"
+                    />
 
                     <path
                         d="M-8 124 Q7 130 21 137"
@@ -194,6 +215,7 @@
                     />
 
                     <g class="gpf-run-leg">
+
                         <path
                             d="M-3 5 L-8 19 L-15 27"
                             fill="none"
@@ -201,9 +223,11 @@
                             stroke-width="4"
                             stroke-linecap="round"
                         />
+
                     </g>
 
                     <g class="gpf-run-leg gpf-run-leg-alt">
+
                         <path
                             d="M4 5 L10 19 L17 25"
                             fill="none"
@@ -211,6 +235,7 @@
                             stroke-width="4"
                             stroke-linecap="round"
                         />
+
                     </g>
 
                 </g>
@@ -226,7 +251,7 @@
             />
 
             <image
-                href="/images/gpf-caucasus.webp"
+                href="/images/gpf-mountains.jpg"
                 x="0"
                 y="0"
                 width="1600"
@@ -329,9 +354,11 @@
             </g>
 
         </svg>
+
     `;
 
     document.body.classList.add("gpf-world-enabled");
+
     document.body.prepend(world);
 
 })();
