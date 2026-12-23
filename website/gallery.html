@@ -1,224 +1,214 @@
+
 <!DOCTYPE html>
 <html lang="ka" dir="ltr">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>გალერეა | საქართველოს პარაგლაიდინგის ფედერაცია</title>
 
-    <meta
-        name="description"
-        content="საქართველოს პარაგლაიდინგის ფედერაციის გალერეა — ტანდემური და სოლო ფრენები, სწავლება, სპორტული ღონისძიებები, საფრენი ლოკაციები და ჩვენი პილოტები."
-    >
+    <meta name="description" content="საქართველოს პარაგლაიდინგის ფედერაციის გალერეა — ტანდემური და სოლო ფრენები, სწავლება, სპორტული ღონისძიებები და საფრენი ლოკაციები.">
 
-    <meta name="theme-color" content="#123351">
+    <meta name="theme-color" content="#101e30">
 
     <link rel="canonical" href="https://paraglidingfederation.ge/gallery.html">
-    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/gpf-world.css">
+
+    <script src="/gpf-layout.js" defer></script>
     <script src="/languages.js" defer></script>
     <script src="/script.js" defer></script>
 
     <style>
-        .site-header {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            padding-top: 48px;
-        }
 
-        .site-header .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
+        /* Gallery design */
 
-        .site-header .brand-symbol {
-            flex: 0 0 43px;
-        }
-
-        .site-header .brand-name {
-            display: block;
-            white-space: nowrap;
-            font-size: 14px;
-            font-weight: 700;
-            line-height: 1.4;
-        }
-
-        .header-tools {
-            position: absolute;
-            top: 7px;
-            right: 18px;
-            left: auto;
-            z-index: 60;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            direction: ltr;
-        }
-
-        .site-header .header-tools .gpf-language-bar {
-            position: static !important;
-            inset: auto !important;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            width: auto;
+        body {
             margin: 0;
-            padding: 0;
-            border: 0;
-            background: transparent;
-            direction: ltr;
+            background: #101e30;
+            color: #f4f8fc;
         }
 
-        .language-flag {
-            display: block;
-            width: 25px;
-            height: 17px;
-            flex: 0 0 25px;
-            overflow: hidden;
-            border-radius: 2px;
-            box-shadow: 0 0 0 1px rgba(255,255,255,.25);
+        #main {
+            position: relative;
+            z-index: 1;
         }
 
-        .gpf-language-bar select {
-            width: auto;
-            min-width: 100px;
-            min-height: 32px;
-            padding: 4px 7px;
-            border: 1px solid rgba(255,255,255,.25);
-            border-radius: 7px;
-            background: #102c46;
-            color: #ffffff;
-            font: inherit;
-            font-size: 12px;
-            direction: ltr;
+        .gpf-gallery-section {
+            min-height: 75vh;
+            padding: 65px 0 90px;
+
+            background: rgba(10,25,44,.65);
+
+            border-top: 1px solid rgba(255,255,255,.10);
         }
 
-        .header-social {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        .gallery-heading {
+            margin-bottom: 35px;
         }
 
-        .header-social a,
-        .header-social button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 30px;
-            height: 30px;
+        .gallery-heading h1 {
             margin: 0;
-            padding: 5px;
-            border: 0;
-            border-radius: 6px;
-            background: transparent;
+
             color: #ffffff;
-            text-decoration: none;
-            transition: background 180ms ease, transform 180ms ease;
+            font-size: clamp(2.5rem,5vw,4.8rem);
         }
 
-        .header-social a:hover {
-            background: rgba(255,255,255,.12);
-            transform: translateY(-2px);
-        }
-
-        .header-social svg {
-            display: block;
-            width: 19px;
-            height: 19px;
-        }
-
-        .header-social button:disabled {
-            opacity: .4;
-            cursor: not-allowed;
-        }
-
-        .header-social a:focus-visible,
-        .gpf-language-bar select:focus-visible,
-        .album-filter:focus-visible,
-        .album-photo:focus-visible,
-        .album-viewer button:focus-visible {
-            outline: 2px solid #9dd7ff;
-            outline-offset: 4px;
-        }
-
-        .motion-control {
-            display: none !important;
-        }
-
-        /* ალბომების ღილაკები */
+        /* Album filters */
 
         .album-filters {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
-            margin: 0 0 28px;
+
+            margin: 0 0 35px;
         }
 
         .album-filter {
             display: inline-flex;
+
             align-items: center;
             justify-content: center;
+
             min-height: 44px;
             padding: 11px 17px;
+
             border: 1px solid rgba(159,193,221,.3);
-            border-radius: 8px;
-            background: #182d44;
+            border-radius: 10px;
+
+            background: rgba(20,40,62,.86);
             color: #dceaf5;
+
             font: inherit;
             font-size: 14px;
             line-height: 1.5;
-            text-align: center;
-            transition: background 180ms ease, border-color 180ms ease;
+
+            cursor: pointer;
+
+            transition: .25s;
         }
 
         .album-filter:hover {
-            background: #24435f;
             border-color: #86bde4;
+            background: #24435f;
+
+            transform: translateY(-2px);
         }
 
         .album-filter.is-active {
-            background: #b5dcf6;
-            border-color: #b5dcf6;
             color: #10263a;
+
+            background: linear-gradient(
+                135deg,
+                #d0ecff,
+                #90c9ee
+            );
+
+            border-color: #b5dcf6;
         }
 
-        /* ფოტოების ბადე */
+        /* Photo grid */
 
         .gpf-album-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 20px;
+
+            grid-template-columns: repeat(3,minmax(0,1fr));
+
+            gap: 22px;
         }
 
         .album-photo {
             position: relative;
+
             display: block;
+
             width: 100%;
             min-width: 0;
+
             aspect-ratio: 4 / 3;
-            margin: 0;
+
             padding: 0;
+            margin: 0;
+
             overflow: hidden;
-            border: 1px solid rgba(159,193,221,.2);
-            border-radius: 12px;
+
+            border: 1px solid rgba(159,193,221,.25);
+            border-radius: 17px;
+
             background: #182d44;
-            color: #ffffff;
+
+            cursor: zoom-in;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,.15);
+
+            transition: .3s;
         }
 
         .album-photo img {
             display: block;
+
             width: 100%;
             height: 100%;
+
             object-fit: cover;
-            transition: transform 350ms ease;
+
+            transition: transform .5s ease;
+        }
+
+        .album-photo:hover {
+            transform: translateY(-4px);
+
+            border-color: rgba(169,215,243,.7);
+
+            box-shadow: 0 18px 35px rgba(0,0,0,.3);
         }
 
         .album-photo:hover img {
-            transform: scale(1.05);
+            transform: scale(1.06);
+        }
+
+        .album-photo::after {
+            content: "↗";
+
+            position: absolute;
+
+            bottom: 14px;
+            right: 14px;
+
+            display: grid;
+            place-items: center;
+
+            width: 37px;
+            height: 37px;
+
+            color: white;
+
+            background: rgba(12,26,45,.75);
+
+            border-radius: 50%;
+
+            backdrop-filter: blur(10px);
+
+            opacity: 0;
+
+            transition: .2s;
+        }
+
+        .album-photo:hover::after,
+        .album-photo:focus-visible::after {
+            opacity: 1;
+        }
+
+        .album-photo:focus-visible,
+        .album-filter:focus-visible,
+        .album-viewer button:focus-visible {
+            outline: 3px solid #b5dcf6;
+            outline-offset: 3px;
         }
 
         .album-photo[hidden],
@@ -227,31 +217,38 @@
         }
 
         .album-empty {
-            margin: 0;
             padding: 35px 24px;
+
             border: 1px solid rgba(159,193,221,.25);
-            border-radius: 12px;
-            background: #182d44;
+            border-radius: 16px;
+
+            background: rgba(20,40,62,.85);
+
             color: #d4e2ef;
             text-align: center;
-            line-height: 1.8;
         }
 
-        /* ფოტოს გახსნა იმავე გვერდზე */
+        /* Full-screen image viewer */
 
         .album-viewer {
             position: fixed;
             inset: 0;
+
             width: 100vw;
+            height: 100dvh;
+
             max-width: none;
-            height: 100%;
             max-height: none;
-            margin: 0;
+
             padding: 0;
+            margin: 0;
+
             overflow: auto;
+
             border: 0;
+
             background: rgba(5,14,24,.98);
-            color: #ffffff;
+            color: white;
         }
 
         .album-viewer:not([open]) {
@@ -264,70 +261,91 @@
         }
 
         .album-viewer::backdrop {
-            background: rgba(0,0,0,.85);
+            background: rgba(0,0,0,.9);
         }
 
         .album-viewer-toolbar {
             display: flex;
-            flex: 0 0 auto;
-            align-items: center;
+
             justify-content: space-between;
+            align-items: center;
+
             gap: 20px;
+
             padding: 18px 24px;
+
             direction: ltr;
         }
 
         .album-viewer-counter {
             color: #d4e2ef;
+
             font-size: 14px;
-            font-variant-numeric: tabular-nums;
         }
 
         .album-viewer-close,
         .album-viewer-arrow {
             display: inline-flex;
+
             align-items: center;
             justify-content: center;
-            margin: 0;
-            border: 1px solid rgba(255,255,255,.3);
+
             background: #19334b;
-            color: #ffffff;
-            font: inherit;
+            color: white;
+
+            border: 1px solid rgba(255,255,255,.3);
+
+            cursor: pointer;
+
+            transition: .2s;
         }
 
         .album-viewer-close {
             min-height: 44px;
             padding: 8px 16px;
-            border-radius: 8px;
+
+            border-radius: 10px;
         }
 
         .album-viewer-body {
             display: grid;
+
             flex: 1 1 auto;
-            grid-template-columns: 50px minmax(0, 1fr) 50px;
+
+            grid-template-columns: 50px minmax(0,1fr) 50px;
+
             align-items: center;
             gap: 16px;
+
             min-height: 0;
             padding: 0 24px;
+
             direction: ltr;
         }
 
         .album-viewer-image {
             display: block;
+
             width: 100%;
             height: 100%;
-            max-height: 78vh;
+
+            max-height: 78dvh;
             min-height: 0;
+
             object-fit: contain;
+
             touch-action: pan-y pinch-zoom;
         }
 
         .album-viewer-arrow {
             width: 48px;
             height: 48px;
+
             padding: 0;
+
             border-radius: 50%;
-            font-size: 38px;
+
+            font-size: 36px;
             line-height: 1;
         }
 
@@ -338,67 +356,44 @@
 
         .album-viewer-arrow:disabled {
             opacity: .35;
+            cursor: default;
         }
 
         .album-viewer-help {
-            flex: 0 0 auto;
             margin: 0;
+
             padding: 18px 24px;
+
             color: #b8cddd;
+
             font-size: 13px;
-            line-height: 1.7;
             text-align: center;
         }
 
-        /* პარაპლანის კურსორი */
+        .site-footer {
+            position: relative;
+            z-index: 1;
 
-        @media (hover: hover) and (pointer: fine) {
-            :root {
-                --paraglider-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M2 12C4 1 28 1 30 12L25 14L20 12L16 14L12 12L7 14Z' fill='%232b93d1' stroke='%230d304d' stroke-width='1.2'/%3E%3Cpath d='M7 6L7 14M12 4L12 12M20 4L20 12M25 6L25 14' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3Cpath d='M3 12L15 24M29 12L17 24M9 13L15 24M23 13L17 24' fill='none' stroke='%230d304d' stroke-width='1'/%3E%3Ccircle cx='16' cy='23' r='2' fill='%23f4a340' stroke='%230d304d' stroke-width='1'/%3E%3Cpath d='M16 25L14 29L19 29' fill='none' stroke='%230d304d' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 16 3;
-            }
-
-            html, body,
-            body a, body button, body select,
-            body summary, body label,
-            body input[type="checkbox"],
-            body input[type="radio"] {
-                cursor: var(--paraglider-cursor), auto;
-            }
-
-            body input:not([type="checkbox"]):not([type="radio"]),
-            body textarea,
-            body [contenteditable="true"] {
-                cursor: text;
-            }
-
-            body button:disabled,
-            body select:disabled {
-                cursor: not-allowed;
-            }
+            background: rgba(9,23,39,.92) !important;
         }
+
+        /* Tablet */
 
         @media (max-width: 900px) {
+
             .gpf-album-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-columns: repeat(2,minmax(0,1fr));
+                gap: 15px;
             }
+
         }
 
+        /* Mobile */
+
         @media (max-width: 640px) {
-            .site-header .brand {
-                gap: 7px;
-            }
 
-            .site-header .brand-name {
-                font-size: 11px;
-            }
-
-            .header-tools {
-                right: 10px;
-                gap: 9px;
-            }
-
-            .header-social {
-                gap: 6px;
+            .gpf-gallery-section {
+                padding: 40px 0 60px;
             }
 
             .album-filters {
@@ -410,8 +405,8 @@
                 font-size: 12px;
             }
 
-            .gpf-album-grid {
-                gap: 12px;
+            .album-photo {
+                border-radius: 12px;
             }
 
             .album-viewer-toolbar {
@@ -419,7 +414,8 @@
             }
 
             .album-viewer-body {
-                grid-template-columns: 36px minmax(0, 1fr) 36px;
+                grid-template-columns: 36px minmax(0,1fr) 36px;
+
                 gap: 5px;
                 padding: 0 8px;
             }
@@ -427,6 +423,7 @@
             .album-viewer-arrow {
                 width: 36px;
                 height: 44px;
+
                 font-size: 30px;
             }
 
@@ -434,264 +431,201 @@
                 padding: 14px;
                 font-size: 12px;
             }
+
         }
 
         @media (max-width: 420px) {
+
             .gpf-album-grid {
                 grid-template-columns: 1fr;
             }
+
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .album-photo img {
+
+            .album-photo,
+            .album-photo img,
+            .album-filter {
                 transition: none;
             }
 
-            .album-photo:hover img {
+            .album-photo:hover,
+            .album-photo:hover img,
+            .album-filter:hover {
                 transform: none;
             }
+
         }
+
     </style>
 
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "საქართველოს პარაგლაიდინგის ფედერაცია",
-        "alternateName": "Georgian Paragliding Federation",
-        "url": "https://paraglidingfederation.ge/",
-        "logo": "https://paraglidingfederation.ge/images/logo.jpg",
-        "sameAs": [
-            "https://www.facebook.com/GeorgianParaglidingFederation/",
-            "https://www.instagram.com/georgian_paragliding_fed/"
-        ]
+        "@type": "ImageGallery",
+        "name": "საქართველოს პარაგლაიდინგის ფედერაციის გალერეა",
+        "url": "https://paraglidingfederation.ge/gallery.html",
+        "inLanguage": "ka",
+        "publisher": {
+            "@type": "Organization",
+            "name": "Georgian Paragliding Federation",
+            "url": "https://paraglidingfederation.ge/"
+        }
     }
     </script>
+
 </head>
 
 <body>
-    <a class="skip-link" href="#main">შიგთავსზე გადასვლა</a>
+
+    <a class="skip-link" href="#main">
+        შიგთავსზე გადასვლა
+    </a>
+
+    <!-- საერთო მენიუს ავტომატურად დაამატებს gpf-layout.js -->
 
     <header class="site-header">
-        <div class="header-tools">
-            <div class="gpf-language-bar">
-                <svg
-                    class="language-flag"
-                    id="language-flag"
-                    viewBox="0 0 30 20"
-                    aria-hidden="true"
-                    focusable="false"
-                >
-                    <rect width="30" height="20" fill="#ffffff"/>
-                    <path
-                        d="M0 10H30 M15 0V20"
-                        stroke="#e52332"
-                        stroke-width="4"
-                    />
-                    <path
-                        d="M5 5H9 M7 3V7 M21 5H25 M23 3V7 M5 15H9 M7 13V17 M21 15H25 M23 13V17"
-                        stroke="#e52332"
-                        stroke-width="1.5"
-                    />
-                </svg>
 
-                <select id="gpf-language" aria-label="აირჩიეთ ენა" dir="ltr">
+        <div class="container header-content">
+
+            <a class="brand" href="/index.html">
+
+                <img
+                    class="brand-symbol"
+                    src="/images/logo.jpg"
+                    alt="საქართველოს პარაგლაიდინგის ფედერაცია"
+                    width="52"
+                    height="52"
+                >
+
+                <span class="brand-name">
+                    საქართველოს პარაგლაიდინგის ფედერაცია
+                </span>
+
+            </a>
+
+            <div class="gpf-language-bar">
+
+                <select id="gpf-language" aria-label="აირჩიეთ ენა">
+
                     <option value="ka">ქართული</option>
                     <option value="en">English</option>
                     <option value="fr">Français</option>
                     <option value="ar">العربية</option>
                     <option value="zh">中文</option>
+
                 </select>
+
             </div>
 
-            <div class="header-social" aria-label="სოციალური ქსელები">
-                <a
-                    href="https://www.facebook.com/GeorgianParaglidingFederation/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Facebook"
-                    title="Facebook"
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path
-                            fill="currentColor"
-                            d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.6v8H14z"
-                        />
-                    </svg>
-                </a>
-
-                <a
-                    href="https://www.instagram.com/georgian_paragliding_fed/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Instagram"
-                    title="Instagram"
-                >
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        aria-hidden="true"
-                    >
-                        <rect x="3" y="3" width="18" height="18" rx="5"/>
-                        <circle cx="12" cy="12" r="4"/>
-                        <circle
-                            cx="17.5"
-                            cy="6.5"
-                            r="1"
-                            fill="currentColor"
-                            stroke="none"
-                        />
-                    </svg>
-                </a>
-
-                <button
-                    type="button"
-                    disabled
-                    aria-label="TikTok — ბმული დასამატებელია"
-                    title="TikTok — ბმული დასამატებელია"
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path
-                            fill="currentColor"
-                            d="M15.6 2h-3.1v13.3a2.7 2.7 0 1 1-2.3-2.7V9.4a5.9 5.9 0 1 0 5.4 5.9V8.5a8 8 0 0 0 4.7 1.5V6.8c-2.5-.2-4.4-2.2-4.7-4.8z"
-                        />
-                    </svg>
-                </button>
-            </div>
         </div>
 
-        <div class="container header-content">
-            <a class="brand" href="index.html" aria-label="მთავარი">
-                <img
-                    class="brand-symbol"
-                    src="/images/logo.jpg"
-                    alt="საქართველოს პარაგლაიდინგის ფედერაციის ლოგო"
-                    width="43"
-                    height="43"
-                >
-                <span class="brand-name">საქართველოს პარაგლაიდინგის ფედერაცია</span>
-            </a>
-
-            <button
-                class="menu-toggle"
-                id="menu-toggle"
-                type="button"
-                aria-controls="main-menu"
-                aria-expanded="false"
-            >
-                                მენიუ ☰
-            </button>
-
-            <nav
-                class="main-menu"
-                id="main-menu"
-                aria-label="მთავარი მენიუ"
-            >
-                <a href="index.html">მთავარი</a>
-                <a href="about.html">ჩვენ შესახებ</a>
-                <a href="gallery.html">გალერეა</a>
-                <a href="document.html">დოკუმენტები</a>
-                <a href="news.html">სიახლეები</a>
-                <a href="Needtoknow.html">საჭირო ინფორმაცია</a>
-                <a href="airspaces.html">საჰაერო სივრცეები</a>
-                <a href="active-licenses.html">პილოტების ლიცენზიები</a>
-                <a href="pilots.html" id="pilots-nav-link">
-                    გაიცანი ჩვენი პილოტები
-                </a>
-
-                <a href="contact.html">კონტაქტი</a>
-
-                <a
-                    href="BookYourFlight.html"
-                    id="adventure-nav-link"
-                    aria-current="page"
-                >
-                    დაგეგმე შენი თავგადასავალი ↗
-                </a>
-            </nav>
-        </div>
     </header>
 
+    <!-- Gallery -->
+
     <main id="main">
-        <section class="section">
+
+        <section class="section gpf-gallery-section">
+
             <div class="container">
-                <div class="section-heading">
+
+                <div class="gallery-heading">
+
                     <h1>გალერეა</h1>
+
                 </div>
+
+                <!-- Album categories -->
 
                 <div
                     class="album-filters"
                     id="album-filters"
                     role="group"
                     aria-label="გალერეის კატეგორიები"
+                    data-no-translate
                 >
-                    <button class="album-filter is-active" type="button"
-                        data-album="all" aria-pressed="true">
+
+                    <button
+                        class="album-filter is-active"
+                        type="button"
+                        data-album="all"
+                        aria-pressed="true"
+                    >
                         ყველა ფოტო
                     </button>
 
-                    <button class="album-filter" type="button"
-                        data-album="tandem" aria-pressed="false">
+                    <button
+                        class="album-filter"
+                        type="button"
+                        data-album="tandem"
+                        aria-pressed="false"
+                    >
                         ტანდემური ფრენები
                     </button>
 
-                    <button class="album-filter" type="button"
-                        data-album="solo" aria-pressed="false">
+                    <button
+                        class="album-filter"
+                        type="button"
+                        data-album="solo"
+                        aria-pressed="false"
+                    >
                         სოლო ფრენები
                     </button>
 
-                    <button class="album-filter" type="button"
-                        data-album="training" aria-pressed="false">
+                    <button
+                        class="album-filter"
+                        type="button"
+                        data-album="training"
+                        aria-pressed="false"
+                    >
                         სწავლება და მომზადება
                     </button>
 
-                    <button class="album-filter" type="button"
-                        data-album="events" aria-pressed="false">
+                    <button
+                        class="album-filter"
+                        type="button"
+                        data-album="events"
+                        aria-pressed="false"
+                    >
                         სპორტული ღონისძიებები
                     </button>
 
-                    <button class="album-filter" type="button"
-                        data-album="locations" aria-pressed="false">
+                    <button
+                        class="album-filter"
+                        type="button"
+                        data-album="locations"
+                        aria-pressed="false"
+                    >
                         საფრენი ლოკაციები
                     </button>
 
-                    <button class="album-filter" type="button"
-                        data-album="pilots" aria-pressed="false">
+                    <button
+                        class="album-filter"
+                        type="button"
+                        data-album="pilots"
+                        aria-pressed="false"
+                    >
                         ჩვენი პილოტები
                     </button>
+
                 </div>
 
-                <!--
-                    ფოტოების განაწილება:
-
-                    tandem    — ტანდემური ფრენები
-                    solo      — სოლო ფრენები
-                    training  — სწავლება და მომზადება
-                    events    — სპორტული ღონისძიებები
-                    locations — საფრენი ლოკაციები
-                    pilots    — ჩვენი პილოტები
-
-                    მაგალითად:
-                    data-albums="tandem locations"
-
-                    ერთი ფოტო შეიძლება რამდენიმე კატეგორიაში იყოს.
-                    ცარიელი data-albums ნიშნავს, რომ ფოტო მხოლოდ
-                    „ყველა ფოტოში“ გამოჩნდება.
-                -->
+                <!-- Photographs -->
 
                 <div class="gpf-album-grid" id="gpf-album-grid">
+
                     <button class="album-photo" type="button" data-albums="">
-                        <img src="/images/para1.jpg" alt="პარაგლაიდინგის ფოტო 1" loading="lazy" decoding="async">
+                        <img src="/images/para1.jpg" alt="პარაგლაიდინგის ფოტო 1" loading="eager" decoding="async">
                     </button>
 
                     <button class="album-photo" type="button" data-albums="">
-                        <img src="/images/para2.jpg" alt="პარაგლაიდინგის ფოტო 2" loading="lazy" decoding="async">
+                        <img src="/images/para2.jpg" alt="პარაგლაიდინგის ფოტო 2" loading="eager" decoding="async">
                     </button>
 
                     <button class="album-photo" type="button" data-albums="">
-                        <img src="/images/para3.jpg" alt="პარაგლაიდინგის ფოტო 3" loading="lazy" decoding="async">
+                        <img src="/images/para3.jpg" alt="პარაგლაიდინგის ფოტო 3" loading="eager" decoding="async">
                     </button>
 
                     <button class="album-photo" type="button" data-albums="">
@@ -767,445 +701,572 @@
                     </button>
 
                     <button class="album-photo" type="button" data-albums="">
-                        <img
-                            src="/images/para22.jpg"
-                            alt="საქართველოს პარაგლაიდინგის ფედერაციის ოფიციალური განცხადება"
-                            loading="lazy"
-                            decoding="async"
-                        >
+                        <img src="/images/para22.jpg" alt="საქართველოს პარაგლაიდინგის ფედერაციის ოფიციალური განცხადება" loading="lazy" decoding="async">
                     </button>
+
                 </div>
 
-                <p class="album-empty" id="album-empty" role="status" hidden>
+                <p
+                    class="album-empty"
+                    id="album-empty"
+                    role="status"
+                    data-no-translate
+                    hidden
+                >
                     ამ კატეგორიაში ფოტოები ჯერ არ არის დამატებული.
                 </p>
+
             </div>
+
         </section>
+
     </main>
 
+    <!-- Footer -->
+
     <footer class="site-footer">
+
         <div class="container">
-            <strong>საქართველოს პარაგლაიდინგის ფედერაცია</strong>
+
+            <strong>
+                საქართველოს პარაგლაიდინგის ფედერაცია
+            </strong>
 
             <div class="footer-bottom">
+
                 <p>
                     © <span id="year">2026</span>
-                    <span>ყველა უფლება დაცულია.</span>
+                    ყველა უფლება დაცულია.
                 </p>
-                <a href="contact.html">დაგვიკავშირდით ↗</a>
+
+                <a href="/contact.html">
+                    დაგვიკავშირდით ↗
+                </a>
+
             </div>
+
         </div>
+
     </footer>
+
+    <!-- Fullscreen viewer -->
 
     <dialog
         class="album-viewer"
         id="album-viewer"
         aria-label="ფოტოს ნახვა"
+        data-no-translate
     >
-        <div class="album-viewer-toolbar">
-            <span class="album-viewer-counter" id="album-viewer-counter"
-                aria-live="polite"></span>
 
-            <button class="album-viewer-close" id="album-viewer-close"
-                type="button" autofocus>
+        <div class="album-viewer-toolbar">
+
+            <span
+                class="album-viewer-counter"
+                id="album-viewer-counter"
+                aria-live="polite"
+            ></span>
+
+            <button
+                class="album-viewer-close"
+                id="album-viewer-close"
+                type="button"
+                autofocus
+            >
                 დახურვა ×
             </button>
+
         </div>
 
         <div class="album-viewer-body">
-            <button class="album-viewer-arrow" id="album-viewer-prev"
-                type="button" aria-label="წინა ფოტო">
+
+            <button
+                class="album-viewer-arrow"
+                id="album-viewer-prev"
+                type="button"
+                aria-label="წინა ფოტო"
+            >
                 ‹
             </button>
 
-            <img class="album-viewer-image" id="album-viewer-image" alt="">
+            <img
+                class="album-viewer-image"
+                id="album-viewer-image"
+                alt=""
+            >
 
-            <button class="album-viewer-arrow" id="album-viewer-next"
-                type="button" aria-label="შემდეგი ფოტო">
+            <button
+                class="album-viewer-arrow"
+                id="album-viewer-next"
+                type="button"
+                aria-label="შემდეგი ფოტო"
+            >
                 ›
             </button>
+
         </div>
 
-        <p class="album-viewer-help" id="album-viewer-help">
-            შემდეგ ფოტოზე გადასასვლელად გამოიყენეთ ისრები.
-            დასახურად დააჭირეთ ×-ს ან Escape-ს.
+        <p
+            class="album-viewer-help"
+            id="album-viewer-help"
+        >
+            ფოტოების გადასართავად გამოიყენეთ ისრები.
         </p>
+
     </dialog>
 
     <script>
-    (() => {
-        "use strict";
 
-        const grid = document.getElementById("gpf-album-grid");
-        const filters = document.getElementById("album-filters");
-        const buttons = Array.from(filters.querySelectorAll("[data-album]"));
-        const photos = Array.from(grid.querySelectorAll(".album-photo"));
-        const empty = document.getElementById("album-empty");
+        (() => {
 
-        const viewer = document.getElementById("album-viewer");
-        const image = document.getElementById("album-viewer-image");
-        const counter = document.getElementById("album-viewer-counter");
-        const closeButton = document.getElementById("album-viewer-close");
-        const previousButton = document.getElementById("album-viewer-prev");
-        const nextButton = document.getElementById("album-viewer-next");
-        const help = document.getElementById("album-viewer-help");
+            "use strict";
 
-        let visiblePhotos = photos.slice();
-        let currentIndex = 0;
-        let opener = null;
-        let previousOverflow = "";
-        let touchStart = null;
+            const grid = document.getElementById("gpf-album-grid");
 
-        const labels = {
-            ka: {
-                categories: [
-                    "ყველა ფოტო", "ტანდემური ფრენები", "სოლო ფრენები",
-                    "სწავლება და მომზადება", "სპორტული ღონისძიებები",
-                    "საფრენი ლოკაციები", "ჩვენი პილოტები"
-                ],
-                empty: "ამ კატეგორიაში ფოტოები ჯერ არ არის დამატებული.",
-                close: "დახურვა ×",
-                previous: "წინა ფოტო",
-                next: "შემდეგი ფოტო",
-                view: "ფოტოს ნახვა",
-                help: "ფოტოების გადასართავად გამოიყენეთ ისრები. დასახურად დააჭირეთ ×-ს ან Escape-ს."
-            },
-            en: {
-                categories: [
-                    "All Photos", "Tandem Flights", "Solo Flights",
-                    "Training and Preparation", "Sporting Events",
-                    "Flying Locations", "Our Pilots"
-                ],
-                empty: "No photos have been added to this category yet.",
-                close: "Close ×",
-                previous: "Previous photo",
-                next: "Next photo",
-                view: "View photo",
-                help: "Use the arrows or swipe to browse. Press × or Escape to close."
-            },
-            fr: {
-                categories: [
-                    "Toutes les photos", "Vols en tandem", "Vols en solo",
-                    "Formation et préparation", "Événements sportifs",
-                    "Sites de vol", "Nos pilotes"
-                ],
-                empty: "Aucune photo n’a encore été ajoutée à cette catégorie.",
-                close: "Fermer ×",
-                previous: "Photo précédente",
-                next: "Photo suivante",
-                view: "Voir la photo",
-                help: "Utilisez les flèches ou balayez pour naviguer. Appuyez sur × ou Échap pour fermer."
-            },
-            ar: {
-                categories: [
-                    "جميع الصور", "رحلات ثنائية", "رحلات فردية",
-                    "التدريب والاستعداد", "الفعاليات الرياضية",
-                    "مواقع الطيران", "طيارونا"
-                ],
-                empty: "لم تتم إضافة صور إلى هذه الفئة بعد.",
-                close: "إغلاق ×",
-                previous: "الصورة السابقة",
-                next: "الصورة التالية",
-                view: "عرض الصورة",
-                help: "استخدم الأسهم أو اسحب للتنقل. اضغط على × أو Escape للإغلاق."
-            },
-            zh: {
-                categories: [
-                    "全部照片", "双人飞行", "单人飞行",
-                    "培训与准备", "体育赛事", "飞行地点", "我们的飞行员"
-                ],
-                empty: "此类别暂未添加照片。",
-                close: "关闭 ×",
-                previous: "上一张照片",
-                next: "下一张照片",
-                view: "查看照片",
-                help: "使用箭头或滑动浏览。按 × 或 Escape 关闭。"
+            const filters = document.getElementById("album-filters");
+
+            const buttons = [
+                ...filters.querySelectorAll("[data-album]")
+            ];
+
+            const photos = [
+                ...grid.querySelectorAll(".album-photo")
+            ];
+
+            const empty = document.getElementById("album-empty");
+
+            const viewer = document.getElementById("album-viewer");
+
+            const image = document.getElementById("album-viewer-image");
+
+            const counter = document.getElementById("album-viewer-counter");
+
+            const close = document.getElementById("album-viewer-close");
+
+            const previous = document.getElementById("album-viewer-prev");
+
+            const next = document.getElementById("album-viewer-next");
+
+            const help = document.getElementById("album-viewer-help");
+
+            let visiblePhotos = photos.slice();
+
+            let currentIndex = 0;
+
+            let opener = null;
+
+            let previousOverflow = "";
+
+            let touchStart = null;
+
+            /* Gallery translations */
+
+            const translations = {
+
+                ka: {
+                    categories: [
+                        "ყველა ფოტო",
+                        "ტანდემური ფრენები",
+                        "სოლო ფრენები",
+                        "სწავლება და მომზადება",
+                        "სპორტული ღონისძიებები",
+                        "საფრენი ლოკაციები",
+                        "ჩვენი პილოტები"
+                    ],
+                    empty: "ამ კატეგორიაში ფოტოები ჯერ არ არის დამატებული.",
+                    close: "დახურვა ×",
+                    previous: "წინა ფოტო",
+                    next: "შემდეგი ფოტო",
+                    view: "ფოტოს ნახვა",
+                    help: "ფოტოების გადასართავად გამოიყენეთ ისრები. დასახურად დააჭირეთ ×-ს ან Escape-ს."
+                },
+
+                en: {
+                    categories: [
+                        "All Photos",
+                        "Tandem Flights",
+                        "Solo Flights",
+                        "Training and Preparation",
+                        "Sporting Events",
+                        "Flying Locations",
+                        "Our Pilots"
+                    ],
+                    empty: "No photos have been added to this category yet.",
+                    close: "Close ×",
+                    previous: "Previous photo",
+                    next: "Next photo",
+                    view: "View photo",
+                    help: "Use the arrows or swipe to browse. Press × or Escape to close."
+                },
+
+                fr: {
+                    categories: [
+                        "Toutes les photos",
+                        "Vols en tandem",
+                        "Vols en solo",
+                        "Formation et préparation",
+                        "Événements sportifs",
+                        "Sites de vol",
+                        "Nos pilotes"
+                    ],
+                    empty: "Aucune photo n’a encore été ajoutée à cette catégorie.",
+                    close: "Fermer ×",
+                    previous: "Photo précédente",
+                    next: "Photo suivante",
+                    view: "Voir la photo",
+                    help: "Utilisez les flèches ou balayez pour naviguer. Appuyez sur × ou Échap pour fermer."
+                },
+
+                ar: {
+                    categories: [
+                        "جميع الصور",
+                        "رحلات ثنائية",
+                        "رحلات فردية",
+                        "التدريب والاستعداد",
+                        "الفعاليات الرياضية",
+                        "مواقع الطيران",
+                        "طيارونا"
+                    ],
+                    empty: "لم تتم إضافة صور إلى هذه الفئة بعد.",
+                    close: "إغلاق ×",
+                    previous: "الصورة السابقة",
+                    next: "الصورة التالية",
+                    view: "عرض الصورة",
+                    help: "استخدم الأسهم أو اسحب للتنقل."
+                },
+
+                zh: {
+                    categories: [
+                        "全部照片",
+                        "双人飞行",
+                        "单人飞行",
+                        "培训与准备",
+                        "体育赛事",
+                        "飞行地点",
+                        "我们的飞行员"
+                    ],
+                    empty: "此类别暂未添加照片。",
+                    close: "关闭 ×",
+                    previous: "上一张照片",
+                    next: "下一张照片",
+                    view: "查看照片",
+                    help: "使用箭头或滑动浏览。按 × 或 Escape 关闭。"
+                }
+
+            };
+
+            /* Filters */
+
+            function applyFilter(category) {
+
+                buttons.forEach(button => {
+
+                    const active =
+                        button.dataset.album === category;
+
+                    button.classList.toggle(
+                        "is-active",
+                        active
+                    );
+
+                    button.setAttribute(
+                        "aria-pressed",
+                        String(active)
+                    );
+
+                });
+
+                photos.forEach(photo => {
+
+                    const categories =
+                        (photo.dataset.albums || "")
+                        .split(/\s+/)
+                        .filter(Boolean);
+
+                    photo.hidden =
+                        category !== "all" &&
+                        !categories.includes(category);
+
+                });
+
+                visiblePhotos = photos.filter(photo => !photo.hidden);
+
+                empty.hidden = visiblePhotos.length > 0;
+
             }
-        };
 
-        function getLanguage() {
-            const language = document.documentElement.lang.split("-")[0];
-            return labels[language] ? language : "ka";
-        }
+            filters.addEventListener("click", event => {
 
-        function applyFilter(category) {
-            const allowed = buttons.some(button =>
-                button.dataset.album === category
+                const button = event.target.closest("[data-album]");
+
+                if (!button) return;
+
+                applyFilter(button.dataset.album);
+
+            });
+
+            /* Image viewer */
+
+            function showPhoto(index) {
+
+                if (!visiblePhotos.length) return;
+
+                currentIndex =
+                    (index + visiblePhotos.length) %
+                    visiblePhotos.length;
+
+                const source =
+                    visiblePhotos[currentIndex].querySelector("img");
+
+                image.src = source.src;
+
+                image.alt = source.alt;
+
+                counter.textContent =
+                    `${currentIndex + 1} / ${visiblePhotos.length}`;
+
+                previous.disabled = visiblePhotos.length < 2;
+
+                next.disabled = visiblePhotos.length < 2;
+
+            }
+
+            function openPhoto(photo) {
+
+                const index = visiblePhotos.indexOf(photo);
+
+                if (index < 0) return;
+
+                opener = photo;
+
+                showPhoto(index);
+
+                if (!viewer.open) {
+
+                    previousOverflow =
+                        document.documentElement.style.overflow;
+
+                    viewer.showModal();
+
+                    document.documentElement.style.overflow =
+                        "hidden";
+
+                }
+
+            }
+
+            function closeViewer() {
+
+                if (viewer.open) {
+
+                    viewer.close();
+
+                }
+
+            }
+
+            grid.addEventListener("click", event => {
+
+                const photo = event.target.closest(".album-photo");
+
+                if (photo) {
+
+                    openPhoto(photo);
+
+                }
+
+            });
+
+            close.addEventListener("click", closeViewer);
+
+            previous.addEventListener("click", () => {
+
+                showPhoto(currentIndex - 1);
+
+            });
+
+            next.addEventListener("click", () => {
+
+                showPhoto(currentIndex + 1);
+
+            });
+
+            viewer.addEventListener("close", () => {
+
+                document.documentElement.style.overflow =
+                    previousOverflow;
+
+                image.removeAttribute("src");
+
+                touchStart = null;
+
+                if (opener && !opener.hidden) {
+
+                    opener.focus({ preventScroll: true });
+
+                }
+
+            });
+
+            viewer.addEventListener("keydown", event => {
+
+                if (event.key === "ArrowLeft") {
+
+                    event.preventDefault();
+
+                    showPhoto(currentIndex - 1);
+
+                }
+
+                if (event.key === "ArrowRight") {
+
+                    event.preventDefault();
+
+                    showPhoto(currentIndex + 1);
+
+                }
+
+            });
+
+            viewer.addEventListener("click", event => {
+
+                if (event.target === viewer) {
+
+                    closeViewer();
+
+                }
+
+            });
+
+            /* Mobile swipe */
+
+            image.addEventListener("touchstart", event => {
+
+                if (event.touches.length !== 1) {
+
+                    touchStart = null;
+
+                    return;
+
+                }
+
+                touchStart = {
+                    x: event.touches[0].clientX,
+                    y: event.touches[0].clientY
+                };
+
+            }, { passive: true });
+
+            image.addEventListener("touchend", event => {
+
+                if (!touchStart || !event.changedTouches.length) return;
+
+                const dx =
+                    event.changedTouches[0].clientX - touchStart.x;
+
+                const dy =
+                    event.changedTouches[0].clientY - touchStart.y;
+
+                if (
+                    Math.abs(dx) > 55 &&
+                    Math.abs(dx) > Math.abs(dy)
+                ) {
+
+                    showPhoto(
+                        currentIndex + (dx < 0 ? 1 : -1)
+                    );
+
+                }
+
+                touchStart = null;
+
+            }, { passive: true });
+
+            image.addEventListener("touchcancel", () => {
+
+                touchStart = null;
+
+            });
+
+            /* Language update */
+
+            function updateLanguage() {
+
+                const language =
+                    document.documentElement.lang.split("-")[0];
+
+                const text =
+                    translations[language] || translations.ka;
+
+                buttons.forEach((button, index) => {
+
+                    button.textContent = text.categories[index];
+
+                });
+
+                empty.textContent = text.empty;
+
+                close.textContent = text.close;
+
+                help.textContent = text.help;
+
+                previous.setAttribute(
+                    "aria-label",
+                    text.previous
+                );
+
+                next.setAttribute(
+                    "aria-label",
+                    text.next
+                );
+
+                viewer.setAttribute(
+                    "aria-label",
+                    text.view
+                );
+
+            }
+
+            photos.forEach(photo => {
+
+                photo.setAttribute(
+                    "aria-haspopup",
+                    "dialog"
+                );
+
+                photo.setAttribute(
+                    "aria-controls",
+                    "album-viewer"
+                );
+
+            });
+
+            new MutationObserver(updateLanguage).observe(
+
+                document.documentElement,
+
+                {
+                    attributes: true,
+                    attributeFilter: ["lang"]
+                }
+
             );
 
-            const selected = allowed ? category : "all";
+            document.addEventListener(
+                "gpf:languagechange",
+                updateLanguage
+            );
 
-            buttons.forEach(button => {
-                const active = button.dataset.album === selected;
-                button.classList.toggle("is-active", active);
-                button.setAttribute("aria-pressed", String(active));
-            });
+            document.getElementById("year").textContent =
+                new Date().getFullYear();
 
-            photos.forEach(photo => {
-                const categories = (photo.dataset.albums || "")
-                    .split(/\s+/)
-                    .filter(Boolean);
+            applyFilter("all");
 
-                photo.hidden =
-                    selected !== "all" && !categories.includes(selected);
-            });
+            updateLanguage();
 
-            visiblePhotos = photos.filter(photo => !photo.hidden);
-            empty.hidden = visiblePhotos.length > 0;
-        }
+        })();
 
-        function showPhoto(index) {
-            if (!visiblePhotos.length) return;
-
-            currentIndex =
-                (index + visiblePhotos.length) % visiblePhotos.length;
-
-            const source = visiblePhotos[currentIndex].querySelector("img");
-
-            image.src = source.getAttribute("src");
-            image.alt = source.alt;
-            counter.textContent =
-                `${currentIndex + 1} / ${visiblePhotos.length}`;
-
-            previousButton.disabled = visiblePhotos.length < 2;
-            nextButton.disabled = visiblePhotos.length < 2;
-        }
-
-        function openPhoto(photo) {
-            const index = visiblePhotos.indexOf(photo);
-            if (index < 0) return;
-
-            opener = photo;
-            showPhoto(index);
-
-            if (!viewer.open) {
-                previousOverflow = document.documentElement.style.overflow;
-                viewer.showModal();
-                document.documentElement.style.overflow = "hidden";
-            }
-        }
-
-        function closePhoto() {
-            if (viewer.open) viewer.close();
-        }
-
-        filters.addEventListener("click", event => {
-            const button = event.target.closest("[data-album]");
-            if (!button || !filters.contains(button)) return;
-            applyFilter(button.dataset.album);
-        });
-
-        grid.addEventListener("click", event => {
-            const photo = event.target.closest(".album-photo");
-            if (!photo || !grid.contains(photo)) return;
-
-            event.preventDefault();
-            openPhoto(photo);
-        });
-
-        closeButton.addEventListener("click", closePhoto);
-        previousButton.addEventListener("click", () =>
-            showPhoto(currentIndex - 1)
-        );
-        nextButton.addEventListener("click", () =>
-            showPhoto(currentIndex + 1)
-        );
-
-        viewer.addEventListener("close", () => {
-            document.documentElement.style.overflow = previousOverflow;
-            image.removeAttribute("src");
-            touchStart = null;
-
-            if (opener && opener.isConnected && !opener.hidden) {
-                opener.focus({ preventScroll: true });
-            }
-        });
-
-        viewer.addEventListener("click", event => {
-            if (event.target === viewer) closePhoto();
-        });
-
-        viewer.addEventListener("keydown", event => {
-            if (event.key === "ArrowLeft") {
-                event.preventDefault();
-                showPhoto(currentIndex - 1);
-            }
-
-            if (event.key === "ArrowRight") {
-                event.preventDefault();
-                showPhoto(currentIndex + 1);
-            }
-        });
-
-        image.addEventListener("touchstart", event => {
-            if (event.touches.length !== 1) {
-                touchStart = null;
-                return;
-            }
-
-            touchStart = {
-                x: event.touches[0].clientX,
-                y: event.touches[0].clientY
-            };
-        }, { passive: true });
-
-        image.addEventListener("touchend", event => {
-            if (!touchStart || !event.changedTouches.length) return;
-
-            const dx = event.changedTouches[0].clientX - touchStart.x;
-            const dy = event.changedTouches[0].clientY - touchStart.y;
-
-            if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) {
-                showPhoto(currentIndex + (dx < 0 ? 1 : -1));
-            }
-
-            touchStart = null;
-        }, { passive: true });
-
-        image.addEventListener("touchcancel", () => {
-            touchStart = null;
-        });
-
-        function updateGalleryLanguage() {
-            const text = labels[getLanguage()];
-
-            buttons.forEach((button, index) => {
-                button.textContent = text.categories[index];
-            });
-
-            empty.textContent = text.empty;
-            closeButton.textContent = text.close;
-            previousButton.setAttribute("aria-label", text.previous);
-            nextButton.setAttribute("aria-label", text.next);
-            viewer.setAttribute("aria-label", text.view);
-            help.textContent = text.help;
-
-            photos.forEach(photo => {
-                photo.setAttribute("aria-haspopup", "dialog");
-                photo.setAttribute("aria-controls", "album-viewer");
-            });
-        }
-
-        new MutationObserver(updateGalleryLanguage).observe(
-            document.documentElement,
-            { attributes: true, attributeFilter: ["lang"] }
-        );
-
-        document.addEventListener(
-            "DOMContentLoaded",
-            updateGalleryLanguage
-        );
-
-        applyFilter("all");
-        updateGalleryLanguage();
-    })();
     </script>
 
-    <script>
-    (() => {
-        "use strict";
-
-        const flags = {
-            ka: `
-                <rect width="30" height="20" fill="#fff"/>
-                <path d="M0 10H30 M15 0V20"
-                    stroke="#e52332" stroke-width="4"/>
-                <path d="M5 5H9 M7 3V7 M21 5H25 M23 3V7
-                         M5 15H9 M7 13V17 M21 15H25 M23 13V17"
-                    stroke="#e52332" stroke-width="1.5"/>
-            `,
-            en: `
-                <rect width="30" height="20" fill="#16316d"/>
-                <path d="M0 0L30 20 M30 0L0 20"
-                    stroke="#fff" stroke-width="5"/>
-                <path d="M0 0L30 20 M30 0L0 20"
-                    stroke="#c8102e" stroke-width="2"/>
-                <path d="M15 0V20 M0 10H30"
-                    stroke="#fff" stroke-width="7"/>
-                <path d="M15 0V20 M0 10H30"
-                    stroke="#c8102e" stroke-width="4"/>
-            `,
-            fr: `
-                <rect width="10" height="20" fill="#002654"/>
-                <rect x="10" width="10" height="20" fill="#fff"/>
-                <rect x="20" width="10" height="20" fill="#ed2939"/>
-            `,
-            ar: `
-                <rect width="30" height="20" fill="#fff"/>
-                <rect width="30" height="6.67" fill="#009739"/>
-                <rect y="13.33" width="30" height="6.67" fill="#000"/>
-                <rect width="8" height="20" fill="#ef3340"/>
-            `,
-            zh: `
-                <rect width="30" height="20" fill="#de2910"/>
-                <g fill="#ffde00">
-                    <path d="M6 2L6.9 4.7L9.8 4.7L7.5 6.4
-                             L8.4 9.1L6 7.4L3.6 9.1L4.5 6.4
-                             L2.2 4.7L5.1 4.7Z"/>
-                    <path d="M12 2L12.3 2.7L13 2.7L12.4 3.2
-                             L12.6 4L12 3.5L11.4 4L11.6 3.2
-                             L11 2.7L11.7 2.7Z"/>
-                    <path d="M14 5L14.3 5.7L15 5.7L14.4 6.2
-                             L14.6 7L14 6.5L13.4 7L13.6 6.2
-                             L13 5.7L13.7 5.7Z"/>
-                    <path d="M14 8L14.3 8.7L15 8.7L14.4 9.2
-                             L14.6 10L14 9.5L13.4 10L13.6 9.2
-                             L13 8.7L13.7 8.7Z"/>
-                    <path d="M12 11L12.3 11.7L13 11.7L12.4 12.2
-                             L12.6 13L12 12.5L11.4 13L11.6 12.2
-                             L11 11.7L11.7 11.7Z"/>
-                </g>
-            `
-        };
-
-        const headerTexts = {
-            ka: [
-                "დაგეგმე შენი თავგადასავალი ↗",
-                "გაიცანი ჩვენი პილოტები"
-            ],
-            en: [
-                "Plan Your Adventure ↗",
-                "Meet Our Pilots"
-            ],
-            fr: [
-                "Préparez votre aventure ↗",
-                "Rencontrez nos pilotes"
-            ],
-            ar: [
-                "خطط لمغامرتك ↗",
-                "تعرّف على طيارينا"
-            ],
-            zh: [
-                "规划你的冒险 ↗",
-                "认识我们的飞行员"
-            ]
-        };
-
-        function updateHeader() {
-            const language =
-                document.documentElement.lang.split("-")[0];
-
-            const text = headerTexts[language] || headerTexts.ka;
-            const flag = document.getElementById("language-flag");
-            const bookingLink =
-                document.getElementById("adventure-nav-link");
-            const pilotsLink =
-                document.getElementById("pilots-nav-link");
-
-            if (flag) flag.innerHTML = flags[language] || flags.ka;
-            if (bookingLink) bookingLink.textContent = text[0];
-            if (pilotsLink) pilotsLink.textContent = text[1];
-        }
-
-        document.addEventListener("DOMContentLoaded", updateHeader);
-
-        new MutationObserver(updateHeader).observe(
-            document.documentElement,
-            { attributes: true, attributeFilter: ["lang"] }
-        );
-
-        updateHeader();
-    })();
-    </script>
 </body>
+
 </html>
