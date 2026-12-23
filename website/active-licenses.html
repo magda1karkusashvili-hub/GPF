@@ -1,1707 +1,1905 @@
 <!DOCTYPE html>
 <html lang="ka">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>პილოტების ლიცენზიები | Georgian Paragliding Federation</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="style.css">
+<title>პილოტების ლიცენზიები | საქართველოს პარაგლაიდინგის ფედერაცია</title>
 
-    <style>
+<link rel="icon" href="images/favicon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="gpf-world.css?v=11">
 
-        .licenses-page {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 70px 25px 100px;
-            min-height: 70vh;
-        }
+<script src="gpf-world.js?v=11" defer></script>
+<script src="gpf-layout.js?v=11" defer></script>
+<script src="languages.js" defer></script>
+<script src="script.js" defer></script>
 
-        .licenses-header {
-            text-align: center;
-            margin-bottom: 45px;
-        }
+<style>
 
-        .licenses-header h1 {
-            font-size: 36px;
-            margin-bottom: 15px;
-            color: #172b43;
-            letter-spacing: 1px;
-        }
+/* ==============================
+   GENERAL DESIGN
+============================== */
 
-        .licenses-header p {
-            color: #777;
-            font-size: 16px;
-            line-height: 1.7;
-        }
+body {
+    background: #0b1c2e url("images/gpf-mountains.jpg")
+        center / cover fixed no-repeat;
+    color: #ffffff;
+}
 
-        .licenses-search {
-            max-width: 750px;
-            margin: 0 auto 35px;
-            display: flex;
-            gap: 10px;
-        }
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 12px 0;
+    background: rgba(9,25,43,.94);
+}
 
-        .licenses-search input {
-            flex: 1;
-            min-width: 0;
-            padding: 15px 18px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 15px;
-            outline: none;
-        }
+.site-header .header-tools {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    padding: 4px 24px;
+    direction: ltr;
+}
 
-        .licenses-search input:focus {
-            border-color: #173b60;
-        }
+.site-header .gpf-language-bar {
+    position: static !important;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
 
-        .licenses-search button {
-            padding: 15px 28px;
-            background: #173b60;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 15px;
-            transition: .3s;
-        }
+.language-flag {
+    width: 25px;
+    height: 17px;
+}
 
-        .licenses-search button:hover {
-            background: #245782;
-        }
+.header-social {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
 
-        .licenses-info {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 18px;
-            color: #555;
-            font-size: 14px;
-        }
+.header-social a {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    padding: 4px;
+    color: #ffffff;
+}
 
-        .licenses-table-wrapper {
-            overflow-x: auto;
-            background: white;
-            border: 1px solid #e5e5e5;
-            border-radius: 6px;
-        }
+.header-social svg {
+    width: 100%;
+    height: 100%;
+}
 
-        .licenses-table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 750px;
-        }
+.site-header .header-content {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 10px 16px;
+    align-items: center;
+}
 
-        .licenses-table th {
-            background: #173b60;
-            color: white;
-            padding: 17px 15px;
-            text-align: left;
-            font-size: 13px;
-            font-weight: 600;
-        }
+.site-header .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
 
-        .licenses-table td {
-            padding: 17px 15px;
-            border-bottom: 1px solid #eee;
-            color: #444;
-            font-size: 14px;
-        }
+.site-header .brand-symbol {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 9px;
+}
 
-        .licenses-table tbody tr:hover {
-            background: #f7f9fb;
-        }
+.site-header .brand-name {
+    color: #ffffff;
+    font-weight: 700;
+    white-space: normal;
+}
 
-        .license-status {
-            display: inline-block;
-            padding: 6px 11px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            white-space: nowrap;
-        }
+.site-header #menu-toggle {
+    display: none !important;
+}
 
-        .license-status.active {
-            background: #e7f5ec;
-            color: #21834a;
-        }
+.site-header #main-menu.gpf-nav {
+    grid-column: 1 / -1;
+    display: flex !important;
+    position: relative !important;
+    inset: auto !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: none;
+    flex-direction: row;
+    gap: 12px 22px;
+    padding: 8px 0;
+    margin: 0;
+    background: transparent;
+    overflow: visible;
+}
 
-        .license-status.expired {
-            background: #fdeaea;
-            color: #bd3333;
-        }
+/* ==============================
+   DROPDOWN MENU
+============================== */
 
-        .license-status.suspended {
-            background: #fff1d6;
-            color: #996000;
-        }
+.gpf-nav details {
+    position: relative;
+}
 
-        .license-status.unknown {
-            background: #eee;
-            color: #666;
-        }
+.gpf-nav summary,
+.gpf-nav > a {
+    color: #eef6ff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px 0;
+}
 
-        .view-license {
-            color: #173b60;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-            font-size: 13px;
-            margin-top: 8px;
-        }
+.gpf-nav .gpf-dropdown {
+    position: absolute;
+    top: 100%;
+    inset-inline-start: 0;
+    min-width: 230px;
+    background: #132b43;
+    padding: 8px;
+    border-radius: 10px;
+    z-index: 100;
+    box-shadow: 0 10px 28px #0005;
+}
 
-        .view-license:hover {
-            text-decoration: underline;
-        }
+.gpf-nav .gpf-dropdown a {
+    display: block;
+    padding: 10px;
+    color: #eef6ff;
+    white-space: normal;
+    text-decoration: none;
+    border-radius: 6px;
+}
 
-        .download-button {
-            display: inline-block;
-            margin-top: 5px;
-            padding: 10px 15px;
-            background: #173b60;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 12px;
-            cursor: pointer;
-        }
+.gpf-nav .gpf-dropdown a:hover {
+    color: #bce6ff;
+    background: rgba(255,255,255,.08);
+}
 
-        .download-button:hover {
-            background: #245782;
-        }
+.gpf-nav a[aria-current="page"] {
+    color: #bce6ff;
+}
 
-        .no-results {
-            display: none;
-            text-align: center;
-            padding: 35px;
-            color: #777;
-        }
+.gpf-nav #adventure-nav-link {
+    background: #bce6ff;
+    color: #102337;
+    padding: 10px 15px;
+    border-radius: 9px;
+}
 
-        .licenses-note {
-            margin-top: 25px;
-            padding: 18px 20px;
-            background: #f5f7f9;
-            border-left: 4px solid #173b60;
-            color: #666;
-            font-size: 13px;
-            line-height: 1.7;
-        }
+/* ==============================
+   LICENSE REGISTRY
+============================== */
 
-        @media (max-width: 600px) {
+.licenses-page {
+    position: relative;
+    z-index: 1;
+    width: calc(100% - 40px);
+    max-width: 1250px;
+    margin: 40px auto;
+    padding: 45px 30px 60px;
+    min-height: 65vh;
+    background: rgba(8,25,43,.78) !important;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 24px;
+    backdrop-filter: blur(3px);
+    box-sizing: border-box;
+}
 
-            .licenses-page {
-                padding: 45px 15px 70px;
-            }
+.licenses-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
 
-            .licenses-header h1 {
-                font-size: 27px;
-            }
+.licenses-header h1 {
+    color: #ffffff !important;
+    font-size: clamp(25px,4vw,38px);
+    margin-bottom: 15px;
+}
 
-            .licenses-search {
-                flex-direction: column;
-            }
+.licenses-header p {
+    color: #cfdfed !important;
+    line-height: 1.8;
+    font-size: 16px;
+}
 
-            .licenses-search button {
-                width: 100%;
-            }
+.licenses-search {
+    max-width: 850px;
+    margin: 0 auto 35px;
+    display: flex;
+    gap: 12px;
+}
 
-            .licenses-info {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 8px;
-            }
-        }
+.licenses-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 17px 20px;
+    font-size: 15px;
+    outline: none;
+    color: #ffffff;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 12px;
+}
 
-    </style>
+.licenses-search input::placeholder {
+    color: #b5c9d9;
+}
+
+.licenses-search input:focus {
+    border-color: #bce6ff;
+}
+
+.licenses-search button,
+.download-button {
+    background: linear-gradient(135deg,#c3e5fc,#87bede);
+    color: #10243a;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.licenses-search button {
+    padding: 15px 30px;
+}
+
+.download-button {
+    padding: 10px 14px;
+    font-size: 12px;
+}
+
+.licenses-search button:hover,
+.download-button:hover {
+    background: #e2f3ff;
+}
+
+.licenses-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    color: #cfdfed;
+    font-size: 14px;
+}
+
+.licenses-table-wrapper {
+    overflow-x: auto;
+    background: rgba(10,28,47,.85);
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 16px;
+}
+
+.licenses-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+.licenses-table th {
+    background: #173b60;
+    color: #ffffff;
+    padding: 18px 15px;
+    text-align: left;
+    font-size: 13px;
+}
+
+.licenses-table td {
+    color: #eef6ff;
+    padding: 18px 15px;
+    font-size: 14px;
+    border-bottom: 1px solid rgba(255,255,255,.10);
+}
+
+.licenses-table tbody tr:hover {
+    background: rgba(255,255,255,.07);
+}
+
+/* LICENCE STATUS */
+
+.license-status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.license-status.active {
+    color: #80efb1;
+    background: rgba(25,170,95,.18);
+}
+
+.license-status.expired {
+    color: #ff9b9b;
+    background: rgba(220,60,60,.18);
+}
+
+.license-status.suspended {
+    color: #ffcb7b;
+    background: rgba(220,160,45,.18);
+}
+
+.license-status.unknown {
+    color: #c5d0df;
+    background: rgba(255,255,255,.10);
+}
+
+.view-license {
+    color: #b5dfff;
+    display: block;
+    margin-top: 9px;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.view-license:hover {
+    text-decoration: underline;
+}
+
+.no-results {
+    display: none;
+    padding: 35px;
+    text-align: center;
+    color: #cfdfed;
+}
+
+.licenses-note {
+    color: #cfdfed;
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(255,255,255,.06);
+    border-left: 3px solid #e8c477;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 850px) {
+
+    .site-header #menu-toggle {
+        display: inline-flex !important;
+        grid-column: 2;
+    }
+
+    .site-header #main-menu.gpf-nav {
+        display: none !important;
+    }
+
+    .site-header #main-menu.gpf-nav.is-open {
+        display: flex !important;
+        flex-direction: column;
+        align-items: stretch;
+        max-height: 65vh;
+        overflow: auto;
+    }
+
+    .gpf-nav .gpf-dropdown {
+        position: static;
+        min-width: 0;
+        box-shadow: none;
+    }
+
+    .licenses-page {
+        width: calc(100% - 24px);
+        margin: 20px auto;
+        padding: 25px 15px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .licenses-search {
+        flex-direction: column;
+    }
+
+    .licenses-search button {
+        width: 100%;
+    }
+
+    .licenses-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+</style>
 </head>
 
 <body>
 
-    <!-- HEADER -->
+<!-- ==============================
+     HEADER
+============================== -->
 
-    <header>
-        <div class="header-container">
+<header class="site-header">
 
-            <button
-                class="menu-toggle"
-                id="menu-toggle"
-                aria-label="მენიუს გახსნა"
-                aria-expanded="false"
-                aria-controls="main-menu"
+    <div class="header-tools">
+
+        <div class="gpf-language-bar">
+
+            <svg
+                class="language-flag"
+                id="language-flag"
+                viewBox="0 0 30 20"
+                aria-hidden="true"
             >
-                მენიუ ☰
-            </button>
+                <rect width="30" height="20" fill="#ffffff"/>
 
-            <nav
-                class="main-menu"
-                id="main-menu"
-                aria-label="მთავარი მენიუ"
+                <path
+                    d="M0 10H30 M15 0V20"
+                    stroke="#e52332"
+                    stroke-width="4"
+                />
+
+                <path
+                    d="M5 5H9 M7 3V7 M21 5H25 M23 3V7 M5 15H9 M7 13V17 M21 15H25 M23 13V17"
+                    stroke="#e52332"
+                    stroke-width="1.5"
+                />
+            </svg>
+
+            <select
+                id="gpf-language"
+                aria-label="აირჩიეთ ენა"
+                dir="ltr"
             >
-
-                <a href="index.html">მთავარი</a>
-
-                <a href="about.html">ჩვენ შესახებ</a>
-
-                <a href="gallery.html">გალერეა</a>
-
-                <a href="document.html">დოკუმენტები</a>
-
-                <a href="news.html">სიახლეები</a>
-
-                <a href="Needtoknow.html">საჭირო ინფორმაცია</a>
-
-                <a href="airspaces.html">საჰაერო სივრცეები</a>
-
-                <a
-                    href="active-licenses.html"
-                    aria-current="page"
-                >
-                    პილოტების ლიცენზიები
-                </a>
-
-                <a href="pilots.html" id="pilots-nav-link">
-                    გაიცანი ჩვენი პილოტები
-                </a>
-
-                <a href="contact.html">კონტაქტი</a>
-
-                <a
-                    href="BookYourFlight.html"
-                    id="adventure-nav-link"
-                >
-                    დაგეგმე შენი თავგადასავალი ↗
-                </a>
-
-            </nav>
+                <option value="ka">ქართული</option>
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+                <option value="ar">العربية</option>
+                <option value="zh">中文</option>
+            </select>
 
         </div>
-    </header>
 
-    <!-- LICENSE REGISTRY -->
+        <div class="header-social">
 
-    <main class="licenses-page">
+            <a
+                href="https://www.facebook.com/GeorgianParaglidingFederation/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+            >
+                <svg viewBox="0 0 24 24">
+                    <path
+                        fill="currentColor"
+                        d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.6v8H14z"
+                    />
+                </svg>
+            </a>
 
-        <div class="licenses-header">
+            <a
+                href="https://www.instagram.com/georgian_paragliding_fed/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+            >
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                >
+                    <rect x="3" y="3" width="18" height="18" rx="5"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+                </svg>
+            </a>
 
-            <h1>პილოტების ლიცენზიები</h1>
+        </div>
+
+    </div>
+
+    <div class="container header-content">
+
+        <a class="brand" href="index.html">
+
+            <img
+                class="brand-symbol"
+                src="images/logo.jpg"
+                alt="GPF Logo"
+                width="48"
+                height="48"
+            >
+
+            <span class="brand-name">
+                საქართველოს პარაგლაიდინგის ფედერაცია
+            </span>
+
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="main-menu"
+        >
+            მენიუ ☰
+        </button>
+
+        <nav
+            class="main-menu gpf-nav"
+            id="main-menu"
+            aria-label="მთავარი მენიუ"
+        >
+
+            <a href="index.html" data-gpf-text="home">
+                მთავარი
+            </a>
+
+            <details>
+
+                <summary data-gpf-text="federation">
+                    ფედერაცია
+                </summary>
+
+                <div class="gpf-dropdown">
+
+                    <a href="about.html">
+                        ჩვენ შესახებ
+                    </a>
+
+                    <a href="news.html">
+                        სიახლეები
+                    </a>
+
+                    <a href="document.html">
+                        დოკუმენტები
+                    </a>
+
+                </div>
+
+            </details>
+
+            <details>
+
+                <summary data-gpf-text="flight">
+                    ფრენა საქართველოში
+                </summary>
+
+                <div class="gpf-dropdown">
+
+                    <a href="Needtoknow.html">
+                        საჭირო ინფორმაცია
+                    </a>
+
+                    <a href="airspaces.html">
+                        საჰაერო სივრცეები
+                    </a>
+
+                </div>
+
+            </details>
+
+            <details>
+
+                <summary data-gpf-text="pilots">
+                    ციფრული სერვისები
+                </summary>
+
+                <div class="gpf-dropdown">
+
+                    <a
+                        href="active-licenses.html"
+                        aria-current="page"
+                    >
+                        პილოტების ლიცენზიები
+                    </a>
+
+                    <a
+                        href="pilots.html"
+                        id="pilots-nav-link"
+                    >
+                        გაიცანი ჩვენი პილოტები
+                    </a>
+
+                </div>
+
+            </details>
+
+            <a href="gallery.html">გალერეა</a>
+
+            <a href="contact.html">კონტაქტი</a>
+
+            <a
+                href="BookYourFlight.html"
+                id="adventure-nav-link"
+            >
+                დაგეგმე შენი თავგადასავალი ↗
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+<!-- ==============================
+     LICENSE REGISTRY
+============================== -->
+
+<main class="licenses-page" id="main">
+
+    <div class="licenses-header">
+
+        <h1>პილოტების ლიცენზიები</h1>
+
+        <p>
+            Official Pilot Licence Registry
+            <br>
+            Georgian Paragliding Federation
+        </p>
+
+    </div>
+
+    <div class="licenses-search">
+
+        <input
+            type="text"
+            id="licenseSearch"
+            placeholder="მოძებნე სახელით, გვარით ან ლიცენზიის ნომრით..."
+            aria-label="ლიცენზიის ძებნა"
+            autocomplete="off"
+        >
+
+        <button id="searchButton" type="button">
+            ძებნა
+        </button>
+
+    </div>
+
+    <div class="licenses-info">
+
+        <span id="licenseCount">
+            მონაცემები იტვირთება...
+        </span>
+
+        <span>
+            Georgian Paragliding Federation
+        </span>
+
+    </div>
+
+    <div class="licenses-table-wrapper">
+
+        <table class="licenses-table">
+
+            <thead>
+                <tr>
+                    <th>№</th>
+                    <th>პილოტი</th>
+                    <th>ლიცენზიის ნომერი</th>
+                    <th>მოქმედების ვადა</th>
+                    <th>სტატუსი</th>
+                    <th>PDF ბარათი</th>
+                </tr>
+            </thead>
+
+            <tbody id="licensesTableBody"></tbody>
+
+        </table>
+
+        <div id="noResults" class="no-results">
+            შესაბამისი ლიცენზია ვერ მოიძებნა.
+        </div>
+
+    </div>
+
+    <div class="licenses-note">
+
+        <strong>მნიშვნელოვანი ინფორმაცია:</strong>
+
+        აღნიშნული გვერდი შეიცავს საქართველოს
+        პარაგლაიდინგის ფედერაციაში რეგისტრირებული
+        პილოტების ლიცენზიების შესახებ ინფორმაციას.
+
+        ლიცენზიის მოქმედების სტატუსი განისაზღვრება
+        ოფიციალური რეესტრის მონაცემების საფუძველზე.
+
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+    <div class="container">
+
+        <strong>
+            საქართველოს პარაგლაიდინგის ფედერაცია
+        </strong>
+
+        <div class="footer-bottom">
 
             <p>
-                Official Pilot Licence Registry
-                <br>
-                Georgian Paragliding Federation
+                © <span id="year">2026</span>
+                ყველა უფლება დაცულია.
             </p>
 
-        </div>
-
-        <!-- SEARCH -->
-
-        <div class="licenses-search">
-
-            <input
-                type="text"
-                id="licenseSearch"
-                placeholder="მოძებნე სახელით, გვარით ან ლიცენზიის ნომრით..."
-                aria-label="ლიცენზიის ძებნა"
-                autocomplete="off"
-            >
-
-            <button type="button" id="searchButton">
-                ძებნა
-            </button>
+            <a href="mailto:info@paragliding.ge">
+                info@paragliding.ge
+            </a>
 
         </div>
 
-        <div class="licenses-info">
+    </div>
 
-            <span id="licenseCount">
-                შეიყვანე საძიებო სიტყვა.
-            </span>
+</footer>
 
-            <span>
-                Georgian Paragliding Federation
-            </span>
+<!-- PDF AND QR CODE LIBRARIES -->
 
-        </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
-        <!-- RESULTS TABLE -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
-        <div class="licenses-table-wrapper">
+<script>
 
-            <table class="licenses-table">
+(() => {
 
-                <thead>
-                    <tr>
-                        <th>№</th>
-                        <th>პილოტი</th>
-                        <th>ლიცენზიის ნომერი</th>
-                        <th>მოქმედების ვადა</th>
-                        <th>სტატუსი</th>
-                        <th>ბარათი</th>
-                    </tr>
-                </thead>
+    "use strict";
 
-                <tbody id="licensesTableBody"></tbody>
+    let pilots = [];
 
-            </table>
+    const searchInput =
+        document.getElementById("licenseSearch");
 
-            <div class="no-results" id="noResults">
-                შესაბამისი ლიცენზია ვერ მოიძებნა.
-            </div>
+    const searchButton =
+        document.getElementById("searchButton");
 
-        </div>
+    const tableBody =
+        document.getElementById("licensesTableBody");
 
-        <div class="licenses-note">
+    const countElement =
+        document.getElementById("licenseCount");
 
-            <strong>მნიშვნელოვანი ინფორმაცია:</strong>
+    const noResults =
+        document.getElementById("noResults");
 
-            აღნიშნული გვერდი შეიცავს საქართველოს
-            პარაგლაიდინგის ფედერაციაში რეგისტრირებული
-            პილოტების ლიცენზიების შესახებ ინფორმაციას.
+    // ==============================
+    // GEORGIAN TRANSLITERATION
+    // ==============================
 
-            ლიცენზიის მოქმედების სტატუსი განისაზღვრება
-            ოფიციალური რეესტრის მონაცემების საფუძველზე.
+    function transliterateGeorgian(value) {
 
-        </div>
+        const map = {
+            "ა":"a","ბ":"b","გ":"g","დ":"d",
+            "ე":"e","ვ":"v","ზ":"z","თ":"t",
+            "ი":"i","კ":"k","ლ":"l","მ":"m",
+            "ნ":"n","ო":"o","პ":"p","ჟ":"zh",
+            "რ":"r","ს":"s","ტ":"t","უ":"u",
+            "ფ":"p","ქ":"k","ღ":"gh","ყ":"q",
+            "შ":"sh","ჩ":"ch","ც":"ts","ძ":"dz",
+            "წ":"ts","ჭ":"ch","ხ":"kh","ჯ":"j",
+            "ჰ":"h"
+        };
 
-    </main>
+        return String(value || "")
+            .split("")
+            .map(letter => map[letter] || letter)
+            .join("");
+    }
 
-    <!-- FOOTER -->
+    function normalizeText(value) {
 
-    <footer class="site-footer">
+        return String(value || "")
+            .toLocaleLowerCase()
+            .normalize("NFC")
+            .replace(/[^\p{L}\p{N}\s]/gu, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
 
-        <div class="container">
+    function normalizeLicense(value) {
 
-            <strong>
-                საქართველოს პარაგლაიდინგის ფედერაცია
-            </strong>
+        return String(value || "")
+            .toUpperCase()
+            .replace(/[\s-]/g, "");
+    }
 
-            <div class="footer-bottom">
+    // ==============================
+    // PILOT DATA
+    // ==============================
 
-                <p>
-                    © <span id="year">2026</span>
-                    ყველა უფლება დაცულია.
-                </p>
+    function getPilotName(pilot) {
 
-                <a href="mailto:info@paragliding.ge">
-                    info@paragliding.ge
-                </a>
+        return String(
+            pilot.name ||
+            pilot.full_name ||
+            pilot.fullName ||
+            ""
+        ).trim();
+    }
 
-            </div>
+    function getLicense(pilot) {
 
-        </div>
+        return String(
+            pilot.licenseNumber ||
+            pilot.licence_number ||
+            pilot.license_number ||
+            pilot.licenceNumber ||
+            pilot.license ||
+            ""
+        ).trim();
+    }
 
-    </footer>
+    function getCategory(pilot) {
 
-    <!-- PDF AND QR LIBRARIES -->
+        return pilot.category ||
+            pilot.level ||
+            "—";
+    }
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    function getExpirationDate(pilot) {
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+        return pilot.expirationDate ||
+            pilot.expiration_date ||
+            pilot.expiry_date ||
+            pilot.expiryDate ||
+            "";
+    }
 
-    <!-- EXISTING WEBSITE SCRIPTS -->
+    // ==============================
+    // DATE AND STATUS
+    // ==============================
 
-    <script src="languages.js" defer></script>
-    <script src="script.js" defer></script>
+    function parseDate(value) {
 
-    <script>
+        if (!value) return null;
 
-        "use strict";
+        const text = String(value).trim();
 
-        let pilots = [];
+        let year, month, day;
 
-        const searchInput =
-            document.getElementById("licenseSearch");
+        if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
 
-        const searchButton =
-            document.getElementById("searchButton");
+            [year,month,day] =
+                text.split("-").map(Number);
 
-        const tableBody =
-            document.getElementById("licensesTableBody");
+        } else if (
+            /^\d{2}\.\d{2}\.\d{4}$/.test(text)
+        ) {
 
-        const countElement =
-            document.getElementById("licenseCount");
+            [day,month,year] =
+                text.split(".").map(Number);
 
-        const noResults =
-            document.getElementById("noResults");
+        } else {
 
-        // =====================================
-        // GEORGIAN TO LATIN TRANSLITERATION
-        // =====================================
+            return null;
+        }
 
-        function transliterateGeorgian(value) {
+        const date =
+            new Date(year,month-1,day);
 
-            const map = {
-                "ა": "a",
-                "ბ": "b",
-                "გ": "g",
-                "დ": "d",
-                "ე": "e",
-                "ვ": "v",
-                "ზ": "z",
-                "თ": "t",
-                "ი": "i",
-                "კ": "k",
-                "ლ": "l",
-                "მ": "m",
-                "ნ": "n",
-                "ო": "o",
-                "პ": "p",
-                "ჟ": "zh",
-                "რ": "r",
-                "ს": "s",
-                "ტ": "t",
-                "უ": "u",
-                "ფ": "p",
-                "ქ": "k",
-                "ღ": "gh",
-                "ყ": "q",
-                "შ": "sh",
-                "ჩ": "ch",
-                "ც": "ts",
-                "ძ": "dz",
-                "წ": "ts",
-                "ჭ": "ch",
-                "ხ": "kh",
-                "ჯ": "j",
-                "ჰ": "h"
+        if (
+            date.getFullYear() !== year ||
+            date.getMonth() !== month-1 ||
+            date.getDate() !== day
+        ) {
+
+            return null;
+        }
+
+        date.setHours(0,0,0,0);
+
+        return date;
+    }
+
+    function formatDate(value) {
+
+        const date = parseDate(value);
+
+        return date
+            ? date.toLocaleDateString("ka-GE")
+            : value || "უცნობია";
+    }
+
+    function getStatus(pilot) {
+
+        const note =
+            normalizeText(pilot.registryNote || "");
+
+        if (
+            note.includes("შეჩერებული") ||
+            note.includes("suspended")
+        ) {
+
+            return {
+                text:"შეჩერებული",
+                className:"suspended"
             };
-
-            return String(value || "")
-                .split("")
-                .map(letter => map[letter] || letter)
-                .join("");
         }
 
-        function normalizeText(value) {
+        const expiration =
+            parseDate(getExpirationDate(pilot));
 
-            return String(value || "")
-                .toLocaleLowerCase()
-                .normalize("NFC")
-                .replace(/[^\p{L}\p{N}\s]/gu, " ")
-                .replace(/\s+/g, " ")
-                .trim();
+        if (!expiration) {
+
+            return {
+                text:"ვადა უცნობია",
+                className:"unknown"
+            };
         }
 
-        function normalizeLicense(value) {
+        const today = new Date();
 
-            return String(value || "")
-                .toUpperCase()
-                .replace(/[\s-]/g, "");
+        today.setHours(0,0,0,0);
+
+        if (expiration < today) {
+
+            return {
+                text:"ვადაგასული",
+                className:"expired"
+            };
         }
 
-        // =====================================
-        // PILOT DATA
-        // =====================================
+        return {
+            text:"მოქმედი",
+            className:"active"
+        };
+    }
 
-        function getPilotName(pilot) {
+    // ==============================
+    // LOAD PILOTS.JSON
+    // ==============================
 
-            return String(
-                pilot.name ||
-                pilot.full_name ||
-                pilot.fullName ||
-                ""
-            ).trim();
-        }
+    async function loadLicenses() {
 
-        function getLicense(pilot) {
+        try {
 
-            return String(
-                pilot.licenseNumber ||
-                pilot.licence_number ||
-                pilot.license_number ||
-                pilot.licenceNumber ||
-                pilot.license ||
-                ""
-            ).trim();
-        }
-
-        function getCategory(pilot) {
-
-            return pilot.category ||
-                pilot.level ||
-                "—";
-        }
-
-        function getExpirationDate(pilot) {
-
-            return (
-                pilot.expirationDate ||
-                pilot.expiration_date ||
-                pilot.expiry_date ||
-                pilot.expiryDate ||
-                ""
+            const response = await fetch(
+                "./pilots.json",
+                { cache:"no-store" }
             );
-        }
 
-        function getSearchableName(pilot) {
+            if (!response.ok) {
 
-            const name = getPilotName(pilot);
+                throw new Error("JSON load error");
+            }
 
-            const latinName =
-                transliterateGeorgian(name);
+            const data = await response.json();
 
-            return normalizeText(
-                name + " " + latinName
-            );
-        }
+            if (Array.isArray(data)) {
 
-        // =====================================
-        // DATE HANDLING
-        // =====================================
+                pilots = data;
 
-        function parseDate(value) {
+            } else if (Array.isArray(data.pilots)) {
 
-            if (!value) return null;
+                pilots = data.pilots;
 
-            const text = String(value).trim();
+            } else if (Array.isArray(data.data)) {
 
-            let year, month, day;
-
-            if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
-
-                [year, month, day] =
-                    text.split("-").map(Number);
-
-            } else if (/^\d{2}\.\d{2}\.\d{4}$/.test(text)) {
-
-                [day, month, year] =
-                    text.split(".").map(Number);
+                pilots = data.data;
 
             } else {
 
-                return null;
+                throw new Error("Invalid JSON format");
             }
 
-            const date =
-                new Date(year, month - 1, day);
+            countElement.textContent =
+                "რეესტრში რეგისტრირებულია " +
+                pilots.length +
+                " ჩანაწერი. ძებნისთვის შეიყვანე მონაცემები.";
 
-            if (
-                date.getFullYear() !== year ||
-                date.getMonth() !== month - 1 ||
-                date.getDate() !== day
-            ) {
-                return null;
+            tableBody.innerHTML = "";
+            noResults.style.display = "none";
+
+            const params =
+                new URLSearchParams(location.search);
+
+            const licence = params.get("license");
+
+            if (licence) {
+
+                searchInput.value = licence;
             }
 
-            date.setHours(0, 0, 0, 0);
+            if (searchInput.value.trim()) {
 
-            return date;
+                searchLicenses();
+            }
+
+        } catch (error) {
+
+            console.error(error);
+
+            countElement.textContent =
+                "მონაცემების ჩატვირთვა ვერ მოხერხდა.";
+
+            noResults.textContent =
+                "შეამოწმე pilots.json ფაილი.";
+
+            noResults.style.display = "block";
         }
+    }
 
-        function formatDate(value) {
+    // ==============================
+    // SEARCH ENGINE
+    // ==============================
 
-            const date = parseDate(value);
+    function searchLicenses() {
 
-            if (!date) {
-                return value || "უცნობია";
-            }
+        const query =
+            normalizeText(searchInput.value);
 
-            return date.toLocaleDateString("ka-GE");
-        }
-
-        // =====================================
-        // LICENCE STATUS
-        // =====================================
-
-        function getStatus(pilot) {
-
-            const note =
-                normalizeText(pilot.registryNote || "");
-
-            if (
-                note.includes("შეჩერებული") ||
-                note.includes("suspended")
-            ) {
-
-                return {
-                    text: "შეჩერებული",
-                    className: "suspended"
-                };
-            }
-
-            const expiration =
-                parseDate(getExpirationDate(pilot));
-
-            if (!expiration) {
-
-                return {
-                    text: "ვადა უცნობია",
-                    className: "unknown"
-                };
-            }
-
-            const today = new Date();
-
-            today.setHours(0, 0, 0, 0);
-
-            if (expiration < today) {
-
-                return {
-                    text: "ვადაგასული",
-                    className: "expired"
-                };
-            }
-
-            return {
-                text: "მოქმედი",
-                className: "active"
-            };
-        }
-
-        // =====================================
-        // LOAD PILOTS.JSON
-        // =====================================
-
-        async function loadLicenses() {
-
-            try {
-
-                const response = await fetch(
-                    "./pilots.json",
-                    { cache: "no-store" }
-                );
-
-                if (!response.ok) {
-
-                    throw new Error(
-                        "pilots.json could not be loaded"
-                    );
-                }
-
-                const data = await response.json();
-
-                if (Array.isArray(data)) {
-
-                    pilots = data;
-
-                } else if (Array.isArray(data.pilots)) {
-
-                    pilots = data.pilots;
-
-                } else if (Array.isArray(data.data)) {
-
-                    pilots = data.data;
-
-                } else {
-
-                    throw new Error(
-                        "Invalid pilots.json format"
-                    );
-                }
-
-                countElement.textContent =
-                    "რეესტრში რეგისტრირებულია " +
-                    pilots.length +
-                    " ჩანაწერი. ძებნისთვის შეიყვანე მონაცემები.";
-
-                tableBody.innerHTML = "";
-
-                noResults.style.display = "none";
-
-                const params =
-                    new URLSearchParams(window.location.search);
-
-                const licenseFromURL =
-                    params.get("license");
-
-                if (licenseFromURL) {
-
-                    searchInput.value = licenseFromURL;
-                }
-
-                if (searchInput.value.trim()) {
-                    searchLicenses();
-                }
-
-            } catch (error) {
-
-                console.error(error);
-
-                countElement.textContent =
-                    "ლიცენზიების ჩატვირთვა ვერ მოხერხდა.";
-
-                noResults.style.display = "block";
-
-                noResults.textContent =
-                    "შეამოწმე pilots.json ფაილი.";
-            }
-        }
-
-        // =====================================
-        // SEARCH
-        // =====================================
-
-        function searchLicenses() {
-
-            const query =
-                normalizeText(searchInput.value);
-
-            if (!query) {
-
-                tableBody.innerHTML = "";
-
-                countElement.textContent =
-                    "შეიყვანე სახელი, გვარი ან ლიცენზიის ნომერი.";
-
-                noResults.style.display = "none";
-
-                return;
-            }
-
-            const queryWords =
-                query.split(" ").filter(Boolean);
-
-            const licenseQuery =
-                normalizeLicense(searchInput.value);
-
-            const results = pilots.filter(pilot => {
-
-                const name =
-                    getSearchableName(pilot);
-
-                const license =
-                    normalizeLicense(getLicense(pilot));
-
-                const searchable = normalizeText(
-                    name + " " +
-                    getCategory(pilot) + " " +
-                    getLicense(pilot)
-                );
-
-                const wordsMatch =
-                    queryWords.every(word =>
-                        searchable.includes(word)
-                    );
-
-                const licenseMatch =
-                    licenseQuery.length > 0 &&
-                    license.includes(licenseQuery);
-
-                return wordsMatch || licenseMatch;
-            });
-
-            displayLicenses(results);
-        }
-
-        // =====================================
-        // DISPLAY SEARCH RESULTS
-        // =====================================
-
-        function displayLicenses(data) {
+        if (!query) {
 
             tableBody.innerHTML = "";
 
-            noResults.textContent =
-                "შესაბამისი ლიცენზია ვერ მოიძებნა.";
-
-            noResults.style.display =
-                data.length === 0 ? "block" : "none";
-
-            if (data.length === 0) {
-
-                countElement.textContent = "შედეგები: 0";
-
-                return;
-            }
-
-            data.forEach((pilot, index) => {
-
-                const row =
-                    document.createElement("tr");
-
-                const status = getStatus(pilot);
-
-                const cells = [
-                    index + 1,
-                    getPilotName(pilot) || "—",
-                    getLicense(pilot) || "—",
-                    formatDate(getExpirationDate(pilot))
-                ];
-
-                cells.forEach(value => {
-
-                    const cell =
-                        document.createElement("td");
-
-                    cell.textContent = value;
-
-                    row.appendChild(cell);
-                });
-
-                const statusCell =
-                    document.createElement("td");
-
-                const statusBadge =
-                    document.createElement("span");
-
-                statusBadge.className =
-                    "license-status " + status.className;
-
-                statusBadge.textContent = status.text;
-
-                statusCell.appendChild(statusBadge);
-
-                row.appendChild(statusCell);
-
-                const documentCell =
-                    document.createElement("td");
-
-                const downloadButton =
-                    document.createElement("button");
-
-                downloadButton.type = "button";
-
-                downloadButton.className =
-                    "download-button";
-
-                downloadButton.textContent =
-                    "↓ PDF ბარათი";
-
-                downloadButton.addEventListener(
-                    "click",
-                    () => downloadLicenseCard(pilot)
-                );
-
-                documentCell.appendChild(downloadButton);
-
-                if (pilot.pdf) {
-
-                    const pdfLink =
-                        document.createElement("a");
-
-                    pdfLink.className = "view-license";
-
-                    pdfLink.textContent =
-                        "ორიგინალი PDF";
-
-                    pdfLink.href = pilot.pdf;
-                    pdfLink.target = "_blank";
-                    pdfLink.rel = "noopener noreferrer";
-
-                    pdfLink.style.display = "block";
-
-                    documentCell.appendChild(pdfLink);
-                }
-
-                row.appendChild(documentCell);
-
-                tableBody.appendChild(row);
-            });
+            noResults.style.display = "none";
 
             countElement.textContent =
-                "მოიძებნა ჩანაწერი: " + data.length;
+                "შეიყვანე სახელი, გვარი ან ლიცენზიის ნომერი.";
+
+            return;
         }
 
-        // =====================================
-        // ALPINE ELITE
-        // PREMIUM LICENCE CARD DESIGN
-        // =====================================
+        const words =
+            query.split(" ").filter(Boolean);
 
-        const downloadLicenseCard = (() => {
+        const licenceQuery =
+            normalizeLicense(searchInput.value);
 
-            const W = 1200;
-            const H = 757;
+        const results = pilots.filter(pilot => {
 
-            const GOLD = "#f0ce79";
+            const name = getPilotName(pilot);
 
-            const CONTACT =
-                "https://paraglidingfederation.ge/contact.html";
+            const licence =
+                normalizeLicense(getLicense(pilot));
 
-            let busy = false;
+            const searchable = normalizeText(
+                name + " " +
+                transliterateGeorgian(name) + " " +
+                getCategory(pilot) + " " +
+                getLicense(pilot)
+            );
 
-            // LOAD IMAGES
+            const nameMatch = words.every(
+                word => searchable.includes(word)
+            );
 
-            function loadImage(src) {
+            const licenceMatch =
+                licenceQuery.length > 0 &&
+                licence.includes(licenceQuery);
 
-                return new Promise((resolve, reject) => {
+            return nameMatch || licenceMatch;
+        });
 
-                    const img = new Image();
+        displayLicenses(results);
+    }
 
-                    img.onload = () => resolve(img);
+    // ==============================
+    // SEARCH RESULTS
+    // ==============================
 
-                    img.onerror = () => reject(
-                        new Error("Cannot load " + src)
-                    );
+    function displayLicenses(data) {
 
-                    img.src = src;
-                });
+        tableBody.innerHTML = "";
+
+        noResults.textContent =
+            "შესაბამისი ლიცენზია ვერ მოიძებნა.";
+
+        noResults.style.display =
+            data.length ? "none" : "block";
+
+        countElement.textContent =
+            "მოიძებნა ჩანაწერი: " + data.length;
+
+        data.forEach((pilot,index) => {
+
+            const row =
+                document.createElement("tr");
+
+            const status = getStatus(pilot);
+
+            const fields = [
+                index + 1,
+                getPilotName(pilot) || "—",
+                getLicense(pilot) || "—",
+                formatDate(getExpirationDate(pilot))
+            ];
+
+            fields.forEach(value => {
+
+                const cell =
+                    document.createElement("td");
+
+                cell.textContent = value;
+
+                row.appendChild(cell);
+            });
+
+            const statusCell =
+                document.createElement("td");
+
+            const badge =
+                document.createElement("span");
+
+            badge.className =
+                "license-status " + status.className;
+
+            badge.textContent = status.text;
+
+            statusCell.appendChild(badge);
+
+            row.appendChild(statusCell);
+
+            const pdfCell =
+                document.createElement("td");
+
+            const button =
+                document.createElement("button");
+
+            button.type = "button";
+
+            button.className = "download-button";
+
+            button.textContent = "↓ PDF ბარათი";
+
+            button.addEventListener(
+                "click",
+                () => downloadLicenseCard(pilot)
+            );
+
+            pdfCell.appendChild(button);
+
+            if (pilot.pdf) {
+
+                const link =
+                    document.createElement("a");
+
+                link.className = "view-license";
+
+                link.href = pilot.pdf;
+
+                link.target = "_blank";
+
+                link.rel = "noopener noreferrer";
+
+                link.textContent = "ორიგინალი PDF";
+
+                pdfCell.appendChild(link);
             }
 
-            // ROUNDED CORNERS
+            row.appendChild(pdfCell);
 
-            function rounded(c, x, y, w, h, r) {
+            tableBody.appendChild(row);
+        });
+    }
 
-                c.beginPath();
-                c.moveTo(x + r, y);
+    // ==============================
+    // ALPINE ELITE PDF CARD
+    // ==============================
 
-                c.arcTo(
-                    x + w, y,
-                    x + w, y + h, r
-                );
+    const W = 1200;
+    const H = 757;
 
-                c.arcTo(
-                    x + w, y + h,
-                    x, y + h, r
-                );
+    const GOLD = "#f0ce79";
 
-                c.arcTo(
-                    x, y + h,
-                    x, y, r
-                );
+    const CONTACT =
+        "https://paraglidingfederation.ge/contact.html";
 
-                c.arcTo(
-                    x, y,
-                    x + w, y, r
-                );
+    let busy = false;
 
-                c.closePath();
-            }
+    function loadImage(src) {
 
-            // AUTOMATIC TEXT SIZE
+        return new Promise((resolve,reject) => {
 
-            function label(
-                c, value, x, y,
-                size, color, max,
-                weight = 600
-            ) {
+            const img = new Image();
 
-                c.fillStyle = color;
+            img.onload = () => resolve(img);
 
-                c.font =
-                    weight + " " + size +
-                    "px Arial, sans-serif";
+            img.onerror = () => reject(
+                new Error("Cannot load " + src)
+            );
 
-                while (
-                    c.measureText(String(value)).width > max &&
-                    size > 12
-                ) {
+            img.src = src;
+        });
+    }
 
-                    size--;
+    function rounded(c,x,y,w,h,r) {
 
-                    c.font =
-                        weight + " " + size +
-                        "px Arial, sans-serif";
-                }
+        c.beginPath();
 
-                c.fillText(
-                    String(value),
-                    x, y, max
-                );
-            }
+        c.moveTo(x+r,y);
 
-            // =====================================
-            // CARD BACKGROUND
-            // =====================================
+        c.arcTo(x+w,y,x+w,y+h,r);
 
-            function createBase(mountains) {
+        c.arcTo(x+w,y+h,x,y+h,r);
 
-                const canvas =
-                    document.createElement("canvas");
+        c.arcTo(x,y+h,x,y,r);
 
-                canvas.width = W;
-                canvas.height = H;
+        c.arcTo(x,y,x+w,y,r);
 
-                const c = canvas.getContext("2d");
+        c.closePath();
+    }
 
-                const sky =
-                    c.createLinearGradient(0, 0, W, H);
+    function label(
+        c,value,x,y,size,color,max,weight=600
+    ) {
 
-                sky.addColorStop(0, "#041322");
-                sky.addColorStop(1, "#153e60");
+        c.fillStyle = color;
 
-                c.fillStyle = sky;
+        c.font =
+            weight + " " + size +
+            "px Arial, sans-serif";
 
-                c.fillRect(0, 0, W, H);
+        while (
+            c.measureText(String(value)).width > max &&
+            size > 12
+        ) {
 
-                // CAUCASUS MOUNTAINS
+            size--;
 
-                c.save();
+            c.font =
+                weight + " " + size +
+                "px Arial, sans-serif";
+        }
 
-                c.beginPath();
-                c.rect(0, 370, W, 387);
-                c.clip();
+        c.fillText(String(value),x,y,max);
+    }
 
-                const scale = Math.max(
-                    W / mountains.width,
-                    387 / mountains.height
-                );
+    // ==============================
+    // NAVY AND GOLD BACKGROUND
+    // ==============================
 
-                c.drawImage(
-                    mountains,
-                    (W - mountains.width * scale) / 2,
-                    H - mountains.height * scale,
-                    mountains.width * scale,
-                    mountains.height * scale
-                );
+    function createBase(mountains) {
 
-                c.restore();
+        const canvas =
+            document.createElement("canvas");
 
-                // GRADIENT
+        canvas.width = W;
+        canvas.height = H;
 
-                const fade =
-                    c.createLinearGradient(0, 340, 0, H);
+        const c = canvas.getContext("2d");
 
-                fade.addColorStop(0, "#071d30");
+        const sky =
+            c.createLinearGradient(0,0,W,H);
 
-                fade.addColorStop(
-                    0.4,
-                    "rgba(7,29,48,.08)"
-                );
+        sky.addColorStop(0,"#041322");
+        sky.addColorStop(1,"#153e60");
 
-                fade.addColorStop(
-                    1,
-                    "rgba(3,15,27,.66)"
-                );
+        c.fillStyle = sky;
 
-                c.fillStyle = fade;
+        c.fillRect(0,0,W,H);
 
-                c.fillRect(0, 340, W, H - 340);
+        // MOUNTAINS
 
-                // TOPOGRAPHIC LINES
+        c.save();
 
-                c.strokeStyle =
-                    "rgba(53,191,232,.35)";
+        c.beginPath();
 
-                c.lineWidth = 1.5;
+        c.rect(0,370,W,387);
 
-                for (let i = 0; i < 9; i++) {
+        c.clip();
 
-                    c.beginPath();
+        const scale = Math.max(
+            W / mountains.width,
+            387 / mountains.height
+        );
 
-                    for (
-                        let x = 750;
-                        x <= W;
-                        x += 5
-                    ) {
+        c.drawImage(
+            mountains,
+            (W - mountains.width * scale) / 2,
+            H - mountains.height * scale,
+            mountains.width * scale,
+            mountains.height * scale
+        );
 
-                        const y =
-                            i * 20 +
-                            30 * Math.sin(
-                                x / 74 + i * .31
-                            ) +
-                            .20 * (x - 900);
+        c.restore();
 
-                        if (x === 750) {
+        const fade =
+            c.createLinearGradient(0,340,0,H);
 
-                            c.moveTo(x, y);
+        fade.addColorStop(0,"#071d30");
 
-                        } else {
+        fade.addColorStop(
+            .4,"rgba(7,29,48,.08)"
+        );
 
-                            c.lineTo(x, y);
-                        }
-                    }
+        fade.addColorStop(
+            1,"rgba(3,15,27,.66)"
+        );
 
-                    c.stroke();
-                }
+        c.fillStyle = fade;
 
-                // GOLD BORDER
+        c.fillRect(0,340,W,H-340);
 
-                c.strokeStyle = GOLD;
-                c.lineWidth = 3;
+        // TOPOGRAPHIC LINES
 
-                rounded(
-                    c,
-                    13, 13,
-                    W - 26,
-                    H - 26,
-                    32
-                );
+        c.strokeStyle =
+            "rgba(53,191,232,.35)";
 
-                c.stroke();
+        c.lineWidth = 1.5;
 
-                return { canvas, c };
-            }
+        for(let i=0;i<9;i++) {
 
-            // =====================================
-            // FEDERATION ORIGINAL LOGO
-            // =====================================
+            c.beginPath();
 
-            function drawLogo(c, img, x, y, w, h) {
+            for(let x=750;x<=W;x+=5) {
 
-                rounded(c, x, y, w, h, 16);
+                const y =
+                    i*20 +
+                    30*Math.sin(x/74+i*.31) +
+                    .20*(x-900);
 
-                c.fillStyle = "#ffffff";
+                if(x===750) {
 
-                c.fill();
+                    c.moveTo(x,y);
 
-                c.drawImage(
-                    img,
-                    img.width * .21,
-                    img.height * .26,
-                    img.width * .58,
-                    img.height * .40,
-                    x + 10,
-                    y + 12,
-                    w - 20,
-                    h - 24
-                );
-            }
+                } else {
 
-            // =====================================
-            // GOLD PARAGLIDER
-            // =====================================
-
-            function drawParaglider(c) {
-
-                c.save();
-
-                c.translate(818, 207);
-
-                const gold =
-                    c.createLinearGradient(
-                        0, 0, 0, 120
-                    );
-
-                gold.addColorStop(0, "#fff1b9");
-                gold.addColorStop(.55, "#d3a13b");
-                gold.addColorStop(1, "#93631b");
-
-                c.beginPath();
-
-                c.moveTo(0, 95);
-
-                c.bezierCurveTo(
-                    30, -40,
-                    250, -40,
-                    310, 36
-                );
-
-                c.quadraticCurveTo(
-                    326, 67,
-                    303, 86
-                );
-
-                c.quadraticCurveTo(
-                    157, 17,
-                    0, 95
-                );
-
-                c.fillStyle = gold;
-
-                c.fill();
-
-                c.strokeStyle = GOLD;
-                c.lineWidth = 2;
-
-                c.stroke();
-
-                // SUSPENSION LINES
-
-                c.strokeStyle =
-                    "rgba(255,235,174,.72)";
-
-                for (let i = 0; i <= 8; i++) {
-
-                    const x = i * 38;
-
-                    const y =
-                        95 - 69 * Math.sin(
-                            Math.PI * i / 9
-                        );
-
-                    c.beginPath();
-
-                    c.moveTo(x, y);
-                    c.lineTo(150, 245);
-
-                    c.stroke();
-                }
-
-                // PILOT
-
-                c.fillStyle = GOLD;
-
-                c.beginPath();
-
-                c.arc(
-                    150, 245, 8,
-                    0, Math.PI * 2
-                );
-
-                c.fill();
-
-                c.beginPath();
-
-                c.ellipse(
-                    156, 264,
-                    10, 19,
-                    -.6, 0,
-                    Math.PI * 2
-                );
-
-                c.fill();
-
-                c.restore();
-            }
-
-            // =====================================
-            // DATA FIELDS
-            // =====================================
-
-            function drawRow(c, title, value, y) {
-
-                label(
-                    c, title,
-                    56, y, 22,
-                    GOLD, 250
-                );
-
-                label(
-                    c, value || "—",
-                    330, y, 29,
-                    "#ffffff", 435, 700
-                );
-
-                c.strokeStyle =
-                    "rgba(240,206,121,.6)";
-
-                c.lineWidth = 1;
-
-                c.beginPath();
-
-                c.moveTo(56, y + 15);
-                c.lineTo(765, y + 15);
-
-                c.stroke();
-            }
-
-            // =====================================
-            // QR CODE
-            // =====================================
-
-            async function createQR() {
-
-                const host =
-                    document.createElement("div");
-
-                host.style.cssText =
-                    "position:fixed;left:-10000px;top:0";
-
-                document.body.appendChild(host);
-
-                try {
-
-                    new QRCode(host, {
-
-                        text: CONTACT,
-
-                        width: 216,
-
-                        height: 216,
-
-                        correctLevel:
-                            QRCode.CorrectLevel.M
-                    });
-
-                    const qr =
-                        host.querySelector("canvas");
-
-                    if (!qr) {
-
-                        throw new Error(
-                            "QR unavailable"
-                        );
-                    }
-
-                    const copy =
-                        document.createElement("canvas");
-
-                    copy.width = 216;
-                    copy.height = 216;
-
-                    copy.getContext("2d")
-                        .drawImage(qr, 0, 0);
-
-                    return copy;
-
-                } finally {
-
-                    host.remove();
+                    c.lineTo(x,y);
                 }
             }
 
-            // =====================================
-            // FRONT SIDE
-            // =====================================
+            c.stroke();
+        }
 
-            function createFront(
-                pilot,
-                mountains,
-                emblem
-            ) {
+        // GOLD FRAME
 
-                const { canvas, c } =
-                    createBase(mountains);
+        c.strokeStyle = GOLD;
 
-                drawLogo(
-                    c, emblem,
-                    48, 48,
-                    192, 144
-                );
+        c.lineWidth = 3;
 
-                label(
-                    c,
-                    "PARAGLIDING",
-                    270, 92, 43,
-                    GOLD, 860, 700
-                );
+        rounded(c,13,13,W-26,H-26,32);
 
-                label(
-                    c,
-                    "PILOT LICENCE",
-                    270, 146, 43,
-                    GOLD, 860, 700
-                );
+        c.stroke();
 
-                drawParaglider(c);
+        return {canvas,c};
+    }
 
-                // PILOT NAME
+    // ==============================
+    // FEDERATION LOGO
+    // ==============================
 
-                drawRow(
-                    c,
-                    "NAME / SURNAME",
-                    getPilotName(pilot),
-                    245
-                );
+    function drawLogo(c,img,x,y,w,h) {
 
-                // LICENCE NUMBER
+        rounded(c,x,y,w,h,16);
 
-                drawRow(
-                    c,
-                    "LICENCE NO.",
-                    getLicense(pilot),
-                    305
-                );
+        c.fillStyle = "#ffffff";
 
-                // RATING
+        c.fill();
 
-                drawRow(
-                    c,
-                    "RATING",
-                    getCategory(pilot),
-                    365
-                );
+        c.drawImage(
+            img,
+            img.width*.21,
+            img.height*.26,
+            img.width*.58,
+            img.height*.40,
+            x+10,
+            y+12,
+            w-20,
+            h-24
+        );
+    }
 
-                // ISSUE DATE
+    // ==============================
+    // GOLD PARAGLIDER
+    // ==============================
 
-                const issued =
-                    pilot.issueDate ||
-                    pilot.issue_date ||
-                    pilot.issuedAt ||
-                    "";
+    function drawParaglider(c) {
 
-                drawRow(
-                    c,
-                    "ISSUED",
-                    issued ? formatDate(issued) : "—",
-                    425
-                );
+        c.save();
 
-                // VALID UNTIL
+        c.translate(818,207);
 
-                drawRow(
-                    c,
-                    "VALID UNTIL",
-                    formatDate(
-                        getExpirationDate(pilot)
-                    ),
-                    485
-                );
+        const gold =
+            c.createLinearGradient(0,0,0,120);
 
-                label(
-                    c,
-                    "GEORGIAN PARAGLIDING FEDERATION",
-                    56, 700, 24,
-                    GOLD, 1080
-                );
+        gold.addColorStop(0,"#fff1b9");
+        gold.addColorStop(.55,"#d3a13b");
+        gold.addColorStop(1,"#93631b");
 
-                return canvas;
+        c.beginPath();
+
+        c.moveTo(0,95);
+
+        c.bezierCurveTo(
+            30,-40,
+            250,-40,
+            310,36
+        );
+
+        c.quadraticCurveTo(
+            326,67,
+            303,86
+        );
+
+        c.quadraticCurveTo(
+            157,17,
+            0,95
+        );
+
+        c.fillStyle = gold;
+
+        c.fill();
+
+        c.strokeStyle = GOLD;
+
+        c.lineWidth = 2;
+
+        c.stroke();
+
+        c.strokeStyle =
+            "rgba(255,235,174,.72)";
+
+        for(let i=0;i<=8;i++) {
+
+            const x = i*38;
+
+            const y =
+                95-69*Math.sin(Math.PI*i/9);
+
+            c.beginPath();
+
+            c.moveTo(x,y);
+
+            c.lineTo(150,245);
+
+            c.stroke();
+        }
+
+        c.fillStyle = GOLD;
+
+        c.beginPath();
+
+        c.arc(150,245,8,0,Math.PI*2);
+
+        c.fill();
+
+        c.beginPath();
+
+        c.ellipse(
+            156,264,
+            10,19,
+            -.6,0,
+            Math.PI*2
+        );
+
+        c.fill();
+
+        c.restore();
+    }
+
+    // ==============================
+    // LICENCE DATA ROWS
+    // ==============================
+
+    function drawRow(c,title,value,y) {
+
+        label(
+            c,title,
+            56,y,22,
+            GOLD,250
+        );
+
+        label(
+            c,value || "—",
+            330,y,29,
+            "#ffffff",435,700
+        );
+
+        c.strokeStyle =
+            "rgba(240,206,121,.6)";
+
+        c.lineWidth = 1;
+
+        c.beginPath();
+
+        c.moveTo(56,y+15);
+
+        c.lineTo(765,y+15);
+
+        c.stroke();
+    }
+
+    // ==============================
+    // QR CODE
+    // ==============================
+
+    async function createQR() {
+
+        const host =
+            document.createElement("div");
+
+        host.style.cssText =
+            "position:fixed;left:-10000px;top:0";
+
+        document.body.appendChild(host);
+
+        try {
+
+            new QRCode(host,{
+
+                text: CONTACT,
+
+                width: 216,
+
+                height: 216,
+
+                correctLevel:
+                    QRCode.CorrectLevel.M
+            });
+
+            const qr =
+                host.querySelector("canvas");
+
+            if(!qr) {
+
+                throw new Error("QR unavailable");
             }
 
-            // =====================================
-            // BACK SIDE
-            // =====================================
+            const copy =
+                document.createElement("canvas");
 
-            function createBack(
+            copy.width = 216;
+            copy.height = 216;
+
+            copy.getContext("2d")
+                .drawImage(qr,0,0);
+
+            return copy;
+
+        } finally {
+
+            host.remove();
+        }
+    }
+
+    // ==============================
+    // FRONT OF LICENCE CARD
+    // ==============================
+
+    function createFront(pilot,mountains,emblem) {
+
+        const {canvas,c} =
+            createBase(mountains);
+
+        drawLogo(c,emblem,48,48,192,144);
+
+        label(
+            c,"PARAGLIDING",
+            270,92,43,
+            GOLD,860,700
+        );
+
+        label(
+            c,"PILOT LICENCE",
+            270,146,43,
+            GOLD,860,700
+        );
+
+        drawParaglider(c);
+
+        drawRow(
+            c,
+            "NAME / SURNAME",
+            getPilotName(pilot),
+            245
+        );
+
+        drawRow(
+            c,
+            "LICENCE NO.",
+            getLicense(pilot),
+            305
+        );
+
+        drawRow(
+            c,
+            "RATING",
+            getCategory(pilot),
+            365
+        );
+
+        const issued =
+            pilot.issueDate ||
+            pilot.issue_date ||
+            pilot.issuedAt ||
+            "";
+
+        drawRow(
+            c,
+            "ISSUED",
+            issued ? formatDate(issued) : "—",
+            425
+        );
+
+        drawRow(
+            c,
+            "VALID UNTIL",
+            formatDate(getExpirationDate(pilot)),
+            485
+        );
+
+        label(
+            c,
+            "GEORGIAN PARAGLIDING FEDERATION",
+            56,700,24,
+            GOLD,1080
+        );
+
+        return canvas;
+    }
+
+    // ==============================
+    // BACK OF LICENCE CARD
+    // ==============================
+
+    function createBack(mountains,emblem,qr) {
+
+        const {canvas,c} =
+            createBase(mountains);
+
+        label(
+            c,
+            "GEORGIAN PARAGLIDING FEDERATION",
+            55,92,40,
+            GOLD,1090,700
+        );
+
+        c.strokeStyle = GOLD;
+
+        c.lineWidth = 3;
+
+        c.beginPath();
+
+        c.moveTo(55,123);
+
+        c.lineTo(1145,123);
+
+        c.stroke();
+
+        drawLogo(
+            c,emblem,
+            55,180,
+            218,165
+        );
+
+        label(
+            c,
+            "Pilot licence registry",
+            310,218,33,
+            "#ffffff",510,700
+        );
+
+        label(
+            c,
+            "For licence information, contact",
+            310,264,22,
+            "#ffffff",510
+        );
+
+        label(
+            c,
+            "the federation using the QR code.",
+            310,301,22,
+            "#ffffff",510
+        );
+
+        label(
+            c,
+            "paraglidingfederation.ge",
+            310,352,24,
+            GOLD,510
+        );
+
+        c.fillStyle = "#ffffff";
+
+        rounded(c,853,166,282,282,14);
+
+        c.fill();
+
+        c.imageSmoothingEnabled = false;
+
+        c.drawImage(
+            qr,
+            886,199,
+            216,216
+        );
+
+        c.imageSmoothingEnabled = true;
+
+        label(
+            c,
+            "SCAN FOR CONTACTS",
+            850,482,21,
+            GOLD,290,700
+        );
+
+        label(
+            c,
+            "GEORGIAN PARAGLIDING FEDERATION",
+            56,700,24,
+            GOLD,1080
+        );
+
+        return canvas;
+    }
+
+    // ==============================
+    // DOWNLOAD DOUBLE-SIDED PDF
+    // ==============================
+
+    async function downloadLicenseCard(pilot) {
+
+        if(busy) return;
+
+        if(
+            getStatus(pilot).className !== "active" ||
+            !getPilotName(pilot) ||
+            !getLicense(pilot)
+        ) {
+
+            alert(
+                "ბარათის ჩამოტვირთვა შესაძლებელია მხოლოდ მოქმედი ლიცენზიისთვის."
+            );
+
+            return;
+        }
+
+        busy = true;
+
+        try {
+
+            if(!window.jspdf || !window.QRCode) {
+
+                throw new Error("PDF/QR library missing");
+            }
+
+            const [
                 mountains,
                 emblem,
                 qr
-            ) {
+            ] = await Promise.all([
 
-                const { canvas, c } =
-                    createBase(mountains);
+                loadImage(
+                    "./images/gpf-mountains.jpg"
+                ),
 
-                label(
-                    c,
-                    "GEORGIAN PARAGLIDING FEDERATION",
-                    55, 92, 40,
-                    GOLD, 1090, 700
-                );
+                loadImage(
+                    "./images/logo.jpg"
+                ),
 
-                c.strokeStyle = GOLD;
-                c.lineWidth = 3;
+                createQR()
+            ]);
 
-                c.beginPath();
+            if(document.fonts) {
 
-                c.moveTo(55, 123);
-                c.lineTo(1145, 123);
-
-                c.stroke();
-
-                drawLogo(
-                    c, emblem,
-                    55, 180,
-                    218, 165
-                );
-
-                label(
-                    c,
-                    "Pilot licence registry",
-                    310, 218, 33,
-                    "#ffffff", 510, 700
-                );
-
-                label(
-                    c,
-                    "For licence information, contact",
-                    310, 264, 22,
-                    "#ffffff", 510
-                );
-
-                label(
-                    c,
-                    "the federation using the QR code.",
-                    310, 301, 22,
-                    "#ffffff", 510
-                );
-
-                label(
-                    c,
-                    "paraglidingfederation.ge",
-                    310, 352, 24,
-                    GOLD, 510
-                );
-
-                // QR WHITE BACKGROUND
-
-                c.fillStyle = "#ffffff";
-
-                rounded(
-                    c,
-                    853, 166,
-                    282, 282,
-                    14
-                );
-
-                c.fill();
-
-                c.imageSmoothingEnabled = false;
-
-                c.drawImage(
-                    qr,
-                    886, 199,
-                    216, 216
-                );
-
-                c.imageSmoothingEnabled = true;
-
-                label(
-                    c,
-                    "SCAN FOR CONTACTS",
-                    850, 482, 21,
-                    GOLD, 290, 700
-                );
-
-                label(
-                    c,
-                    "GEORGIAN PARAGLIDING FEDERATION",
-                    56, 700, 24,
-                    GOLD, 1080
-                );
-
-                return canvas;
+                await document.fonts.ready;
             }
 
-            // =====================================
-            // GENERATE DOUBLE-SIDED PDF
-            // =====================================
+            const front =
+                createFront(
+                    pilot,mountains,emblem
+                );
 
-            return async function(pilot) {
+            const back =
+                createBack(
+                    mountains,emblem,qr
+                );
 
-                if (busy) return;
+            const pdf =
+                new window.jspdf.jsPDF({
 
-                // ONLY ACTIVE LICENCES
+                    orientation:"landscape",
 
-                if (
-                    getStatus(pilot).className !== "active" ||
-                    !getLicense(pilot) ||
-                    !getPilotName(pilot)
-                ) {
+                    unit:"mm",
 
-                    alert(
-                        "ბარათის ჩამოტვირთვა შესაძლებელია " +
-                        "მხოლოდ მოქმედი ლიცენზიისთვის."
+                    format:[85.60,53.98],
+
+                    compress:true
+                });
+
+            // FRONT PAGE
+
+            pdf.addImage(
+                front.toDataURL("image/png"),
+                "PNG",
+                0,0,
+                85.60,53.98
+            );
+
+            // BACK PAGE
+
+            pdf.addPage(
+                [85.60,53.98],
+                "landscape"
+            );
+
+            pdf.addImage(
+                back.toDataURL("image/png"),
+                "PNG",
+                0,0,
+                85.60,53.98
+            );
+
+            pdf.link(
+                60.8,11.8,
+                20.1,20.1,
+                {url:CONTACT}
+            );
+
+            const licenceNumber =
+                String(getLicense(pilot))
+                    .replace(
+                        /[^\p{L}\p{N}-]/gu,
+                        "_"
                     );
 
-                    return;
-                }
+            pdf.save(
+                "GPF_Licence_" +
+                licenceNumber +
+                ".pdf"
+            );
 
-                busy = true;
+        } catch(error) {
 
-                try {
+            console.error(error);
 
-                    if (
-                        !window.jspdf ||
-                        !window.QRCode
-                    ) {
+            alert(
+                "PDF ვერ შეიქმნა. შეამოწმეთ ფოტოები და ინტერნეტკავშირი."
+            );
 
-                        throw new Error(
-                            "PDF/QR library missing"
-                        );
-                    }
+        } finally {
 
-                    const [
-                        mountains,
-                        emblem,
-                        qr
-                    ] = await Promise.all([
+            busy = false;
+        }
+    }
 
-                        loadImage(
-                            "./images/gpf-mountains.jpg"
-                        ),
+    // ==============================
+    // INITIALIZATION
+    // ==============================
 
-                        loadImage(
-                            "./images/logo.jpg"
-                        ),
+    searchInput.addEventListener(
+        "input",
+        searchLicenses
+    );
 
-                        createQR()
-                    ]);
+    searchButton.addEventListener(
+        "click",
+        searchLicenses
+    );
 
-                    if (document.fonts) {
+    searchInput.addEventListener(
+        "keydown",
+        event => {
 
-                        await document.fonts.ready;
-                    }
+            if(event.key === "Enter") {
 
-                    const front = createFront(
-                        pilot,
-                        mountains,
-                        emblem
-                    );
-
-                    const back = createBack(
-                        mountains,
-                        emblem,
-                        qr
-                    );
-
-                    // STANDARD ID CARD SIZE
-
-                    const pdf =
-                        new window.jspdf.jsPDF({
-
-                            orientation: "landscape",
-
-                            unit: "mm",
-
-                            format: [85.60, 53.98],
-
-                            compress: true
-                        });
-
-                    // PDF PAGE 1 - FRONT
-
-                    pdf.addImage(
-                        front.toDataURL("image/png"),
-                        "PNG",
-                        0, 0,
-                        85.60, 53.98
-                    );
-
-                    // PDF PAGE 2 - BACK
-
-                    pdf.addPage(
-                        [85.60, 53.98],
-                        "landscape"
-                    );
-
-                    pdf.addImage(
-                        back.toDataURL("image/png"),
-                        "PNG",
-                        0, 0,
-                        85.60, 53.98
-                    );
-
-                    // CLICKABLE CONTACT LINK
-
-                    pdf.link(
-                        60.8, 11.8,
-                        20.1, 20.1,
-                        { url: CONTACT }
-                    );
-
-                    const licenceNumber =
-                        String(getLicense(pilot))
-                            .replace(
-                                /[^\p{L}\p{N}-]/gu,
-                                "_"
-                            );
-
-                    // DOWNLOAD PDF
-
-                    pdf.save(
-                        "GPF_Licence_" +
-                        licenceNumber +
-                        ".pdf"
-                    );
-
-                } catch (error) {
-
-                    console.error(error);
-
-                    alert(
-                        "PDF ვერ შეიქმნა. " +
-                        "შეამოწმეთ ფოტოები და ინტერნეტკავშირი."
-                    );
-
-                } finally {
-
-                    busy = false;
-                }
-            };
-
-        })();
-
-        // =====================================
-        // SEARCH EVENTS
-        // =====================================
-
-        searchInput.addEventListener(
-            "input",
-            searchLicenses
-        );
-
-        searchButton.addEventListener(
-            "click",
-            searchLicenses
-        );
-
-        searchInput.addEventListener(
-            "keydown",
-            event => {
-
-                if (event.key === "Enter") {
-
-                    searchLicenses();
-                }
+                searchLicenses();
             }
-        );
+        }
+    );
 
-        // INITIALIZE
+    loadLicenses();
 
-        loadLicenses();
+})();
 
-    </script>
+</script>
 
 </body>
 </html>
