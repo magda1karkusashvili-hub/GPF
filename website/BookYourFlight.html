@@ -1,450 +1,1055 @@
 <!DOCTYPE html>
 <html lang="ka" dir="ltr">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>დაგეგმე შენი თავგადასავალი | საქართველოს პარაგლაიდინგის ფედერაცია</title>
 
-    <meta
-        name="description"
-        content="დაგეგმე შენი თავგადასავალი საქართველოში. აირჩიე პარაგლაიდინგის ადგილი, მოემზადე ფრენისთვის და დაუკავშირდი ადგილობრივ ოპერატორს."
-    >
+    <meta name="description"
+          content="დაგეგმე შენი თავგადასავალი საქართველოში. აირჩიე პარაგლაიდინგის ადგილი, მოემზადე ფრენისთვის და დაუკავშირდი ადგილობრივ ოპერატორს.">
 
     <meta name="theme-color" content="#123351">
 
-    <link
-        rel="canonical"
-        href="https://paraglidingfederation.ge/BookYourFlight.html"
-    >
+    <link rel="canonical"
+          href="https://paraglidingfederation.ge/BookYourFlight.html">
 
-    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon"
+          type="image/png"
+          href="/favicon.png">
+
+    <link rel="apple-touch-icon"
+          href="/apple-touch-icon.png">
+
     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/gpf-world.css">
 
+    <script src="/gpf-layout.js" defer></script>
+    <script src="/gpf-world.js" defer></script>
     <script src="/languages.js" defer></script>
     <script src="/script.js" defer></script>
 
     <style>
-        .site-header {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            padding-top: 48px;
+
+        /* =========================
+           GPF — BOOK YOUR FLIGHT
+        ========================= */
+
+        html {
+            scroll-behavior: smooth;
         }
 
-        .site-header .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
+        body {
+            color: #f1f7fc;
         }
 
-        .site-header .brand-symbol {
-            flex: 0 0 43px;
+        body.gpf-world-enabled main {
+
+            background: transparent !important;
+
         }
 
-        .site-header .brand-name {
-            display: block;
-            white-space: nowrap;
+        #main .section {
+
+            background: transparent !important;
+
+        }
+
+        #main .container {
+
+            width: min(1400px, 92%);
+
+            max-width: 1400px;
+
+            margin-inline: auto;
+
+        }
+
+        /* =========================
+           BOOKING SECTION
+        ========================= */
+
+        #main .booking-section {
+
+            min-height: 80vh;
+
+            padding: 75px 0 85px;
+
+        }
+
+        #main .booking-layout {
+
+            display: grid;
+
+            grid-template-columns:
+
+                minmax(0, 1fr)
+
+                minmax(0, 1fr);
+
+            align-items: start;
+
+            gap: 70px;
+
+        }
+
+        /* =========================
+           BOOKING INTRO
+        ========================= */
+
+        #main .booking-intro {
+
+            min-width: 0;
+
+            padding: 30px 0;
+
+            color: #ffffff;
+
+        }
+
+        #main .booking-intro h2 {
+
+            margin: 0;
+
+            color: #ffffff;
+
+            font-size: clamp(35px, 4.4vw, 70px);
+
+            line-height: 1.35;
+
+            text-shadow:
+
+                0 4px 25px rgba(0, 0, 0, .35);
+
+        }
+
+        #main .booking-intro > p {
+
+            max-width: 100%;
+
+            margin: 30px 0 20px;
+
+            color: #e2edf6;
+
+            font-size: 15px;
+
+            line-height: 1.95;
+
+            text-shadow:
+
+                0 2px 10px rgba(0, 0, 0, .4);
+
+        }
+
+        /* =========================
+           HOW IT WORKS
+        ========================= */
+
+        #main .booking-explanation {
+
+            margin: 28px 0;
+
+            padding: 26px;
+
+            border:
+
+                1px solid rgba(191, 226, 249, .23);
+
+            border-radius: 20px;
+
+            background:
+
+                rgba(12, 28, 45, .80);
+
+            box-shadow:
+
+                0 12px 30px rgba(0, 0, 0, .15);
+
+        }
+
+        #main .booking-explanation h3 {
+
+            margin: 0 0 20px;
+
+            font-size: 22px;
+
+            color: #ffffff;
+
+        }
+
+        #main .booking-explanation ol {
+
+            padding-inline-start: 22px;
+
+            margin: 0;
+
+            color: #d2e2ef;
+
             font-size: 14px;
+
+            line-height: 1.9;
+
+        }
+
+        #main .booking-explanation li {
+
+            padding-inline-start: 5px;
+
+            margin-bottom: 13px;
+
+        }
+
+        #main .booking-explanation li:last-child {
+
+            margin-bottom: 0;
+
+        }
+
+        #main .booking-explanation li::marker {
+
+            color: #c3e5fc;
+
             font-weight: 700;
-            line-height: 1.4;
+
         }
 
-        .header-tools {
-            position: absolute;
-            top: 7px;
-            right: 18px;
-            left: auto;
-            z-index: 60;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            direction: ltr;
+        #main .booking-disclaimer {
+
+            padding: 18px 20px;
+
+            border:
+
+                1px solid rgba(231, 189, 105, .26);
+
+            border-radius: 12px;
+
+            background:
+
+                rgba(12, 28, 45, .85);
+
+            color: #e3edf6;
+
+            font-size: 13px;
+
+            line-height: 1.85;
+
         }
 
-        .site-header .header-tools .gpf-language-bar {
-            position: static !important;
-            inset: auto !important;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            width: auto;
-            margin: 0;
-            padding: 0;
-            border: 0;
-            background: transparent;
-            direction: ltr;
+        /* =========================
+           BOOKING FORM
+        ========================= */
+
+        #main .booking-form {
+
+            min-width: 0;
+
+            padding: 35px;
+
+            border:
+
+                1px solid rgba(191, 226, 249, .28);
+
+            border-radius: 24px;
+
+            background: linear-gradient(
+
+                145deg,
+
+                rgba(24, 49, 73, .94),
+
+                rgba(12, 28, 45, .92)
+
+            );
+
+            color: #ffffff;
+
+            box-shadow:
+
+                0 20px 55px rgba(0, 0, 0, .28);
+
         }
 
-        .language-flag {
+        #main .booking-form h3 {
+
+            color: #ffffff;
+
+            font-size: clamp(22px, 2.5vw, 28px);
+
+            line-height: 1.5;
+
+            margin: 0 0 30px;
+
+        }
+
+        /* =========================
+           FORM FIELDS
+        ========================= */
+
+        #main .form-field {
+
+            min-width: 0;
+
+            margin-bottom: 22px;
+
+        }
+
+        #main .form-field label {
+
             display: block;
-            width: 25px;
-            height: 17px;
-            flex: 0 0 25px;
-            overflow: hidden;
-            border-radius: 2px;
-            box-shadow: 0 0 0 1px rgba(255, 255, 255, .25);
+
+            margin-bottom: 9px;
+
+            color: #cee3f3;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            line-height: 1.7;
+
         }
 
-        .gpf-language-bar select {
-            width: auto;
-            min-width: 100px;
-            min-height: 32px;
-            padding: 4px 7px;
-            border: 1px solid rgba(255, 255, 255, .25);
-            border-radius: 7px;
-            background: #102c46;
-            color: #fff;
+        #main .form-field input,
+
+        #main .form-field select,
+
+        #main .form-field textarea {
+
+            box-sizing: border-box;
+
+            width: 100%;
+
+            min-width: 0;
+
+            min-height: 51px;
+
+            padding: 13px 15px;
+
+            border:
+
+                1px solid rgba(191, 226, 249, .25);
+
+            border-radius: 10px;
+
+            background:
+
+                rgba(9, 24, 40, .85);
+
+            color: #ffffff;
+
+            color-scheme: dark;
+
             font: inherit;
-            font-size: 12px;
-            direction: ltr;
+
+            font-size: 14px;
+
+            transition:
+
+                border-color .25s ease,
+
+                box-shadow .25s ease;
+
         }
 
-        .header-social {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        #main .form-field input::placeholder,
+
+        #main .form-field textarea::placeholder {
+
+            color: #a5b9cc;
+
         }
 
-        .header-social a,
-        .header-social button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 30px;
-            height: 30px;
-            margin: 0;
-            padding: 5px;
-            border: 0;
-            border-radius: 6px;
-            background: transparent;
-            color: #fff;
-            text-decoration: none;
-            transition: background 180ms ease, transform 180ms ease;
+        #main .form-field select option {
+
+            background: #142d45;
+
+            color: #ffffff;
+
         }
 
-        .header-social a:hover {
-            background: rgba(255, 255, 255, .12);
-            transform: translateY(-2px);
+        #main .form-field input:focus,
+
+        #main .form-field select:focus,
+
+        #main .form-field textarea:focus {
+
+            border-color: #c3e5fc;
+
+            outline: none;
+
+            box-shadow:
+
+                0 0 0 3px rgba(195, 229, 252, .09);
+
         }
 
-        .header-social svg {
+        #main .form-field textarea {
+
+            resize: vertical;
+
+            min-height: 105px;
+
+        }
+
+        #main .form-field small {
+
             display: block;
-            width: 19px;
-            height: 19px;
+
+            margin-top: 9px;
+
+            color: #adc4d8;
+
+            font-size: 12px;
+
+            line-height: 1.8;
+
         }
 
-        .header-social button:disabled {
-            opacity: .4;
-            cursor: not-allowed;
+        #main .form-row {
+
+            display: grid;
+
+            grid-template-columns:
+
+                minmax(0, 1fr)
+
+                minmax(0, 1fr);
+
+            gap: 18px;
+
         }
 
-        .header-social a:focus-visible,
-        .gpf-language-bar select:focus-visible {
-            outline: 2px solid #9dd7ff;
-            outline-offset: 3px;
-        }
-
-        .motion-control {
-            display: none !important;
-        }
+        /* =========================
+           CONTACT BUTTONS
+        ========================= */
 
         .adventure-actions {
+
             display: grid;
+
             gap: 12px;
-            margin-top: 20px;
+
+            margin-top: 18px;
+
         }
 
-        .adventure-action {
+        #main .adventure-action {
+
             display: flex;
+
             align-items: center;
+
             justify-content: center;
+
             gap: 10px;
-            box-sizing: border-box;
+
             width: 100%;
-            min-height: 52px;
+
+            min-height: 54px;
+
             padding: 14px 20px;
-            border: 0;
-            border-radius: 8px;
-            color: #fff;
+
+            border: 1px solid transparent;
+
+            border-radius: 10px;
+
             font: inherit;
+
+            font-size: 14px;
+
             font-weight: 700;
-            line-height: 1.4;
+
             text-align: center;
+
+            line-height: 1.5;
+
             text-decoration: none;
+
             cursor: pointer;
+
+            transition:
+
+                background .25s ease,
+
+                transform .25s ease,
+
+                box-shadow .25s ease;
+
         }
 
-        .adventure-call {
-            background: #123b38;
+        /* PHONE CALL */
+
+        #main .adventure-call {
+
+            background: #c3e5fc;
+
+            color: #10253c;
+
         }
 
-        .adventure-call:hover {
-            background: #1d5751;
+        #main .adventure-call:hover {
+
+            background: #ffffff;
+
+            transform: translateY(-2px);
+
         }
 
-        .adventure-whatsapp {
-            background: #147d42;
+        /* WHATSAPP */
+
+        #main .adventure-whatsapp {
+
+            background: #25d366;
+
+            color: #092d19;
+
         }
 
-        .adventure-whatsapp:hover {
-            background: #106635;
+        #main .adventure-whatsapp:hover {
+
+            background: #60e58e;
+
+            transform: translateY(-2px);
+
+            box-shadow:
+
+                0 10px 25px rgba(37, 211, 102, .15);
+
         }
 
-        .adventure-action:focus-visible {
-            outline: 3px solid #668a76;
-            outline-offset: 3px;
+        /* =========================
+           FORM INFORMATION
+        ========================= */
+
+        #main .adventure-note {
+
+            margin: 15px 0 20px;
+
+            color: #bcd1e3;
+
+            font-size: 12px;
+
+            line-height: 1.9;
+
         }
 
-        .adventure-note {
-            margin: 14px 0 20px;
-            font-size: 13px;
-            line-height: 1.75;
-        }
+        #main .adventure-divider {
 
-        .adventure-divider {
             margin: 26px 0;
+
             border: 0;
-            border-top: 1px solid rgba(18, 59, 56, .18);
+
+            border-top:
+
+                1px solid rgba(191, 226, 249, .20);
+
         }
 
-        /* ფრენისთვის მომზადების ბლოკი */
+        #main .consent {
 
-        .flight-guide {
-            padding: 76px 0;
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 12px;
+
+            margin: 12px 0 25px;
+
+            padding: 15px;
+
+            border:
+
+                1px solid rgba(191, 226, 249, .12);
+
+            border-radius: 10px;
+
             background:
-                radial-gradient(
-                    circle at 90% 10%,
-                    rgba(71, 166, 201, .13),
-                    transparent 45%
-                ),
-                linear-gradient(145deg, #0b1d30, #143b56);
-            color: #f2f8fc;
-            scroll-margin-top: 150px;
+
+                rgba(9, 24, 40, .42);
+
+        }
+
+        #main .consent input {
+
+            flex-shrink: 0;
+
+            width: 18px;
+
+            height: 18px;
+
+            margin-top: 3px;
+
+            accent-color: #c3e5fc;
+
+        }
+
+        #main .consent span {
+
+            color: #d3e3ef;
+
+            font-size: 12px;
+
+            line-height: 1.85;
+
+        }
+
+        /* =========================
+           FLIGHT GUIDE
+        ========================= */
+
+        #main .flight-guide {
+
+            padding: 0 0 80px;
+
+            background: transparent !important;
+
+            color: #f1f7fc;
+
+            scroll-margin-top: 180px;
+
         }
 
         .flight-guide-inner {
+
             display: grid;
+
             grid-template-columns:
-                minmax(0, .85fr)
-                minmax(0, 1.15fr);
+
+                minmax(0, 1fr)
+
+                minmax(0, 1fr);
+
             align-items: start;
-            gap: 48px;
-            box-sizing: border-box;
-            max-width: 1160px;
+
+            gap: 30px;
+
+            width: min(1400px, 92%);
+
+            max-width: 1400px;
+
             margin: 0 auto;
-            padding: 0 24px;
+
         }
 
-        .flight-guide-kicker {
-            margin: 0 0 14px;
-            color: #88d7ef;
-            font-size: 13px;
-            font-weight: 700;
-            line-height: 1.7;
+        .flight-guide-content {
+
+            padding: 35px;
+
+            border:
+
+                1px solid rgba(191, 226, 249, .25);
+
+            border-radius: 24px;
+
+            background:
+
+                rgba(12, 28, 45, .88);
+
+            box-shadow:
+
+                0 16px 40px rgba(0, 0, 0, .2);
+
         }
 
         .flight-guide h2 {
-            margin: 0 0 20px;
-            color: #fff;
-            font-size: clamp(28px, 4vw, 42px);
-            line-height: 1.35;
+
+            margin: 0 0 25px;
+
+            color: #ffffff;
+
+            font-size: clamp(26px, 3vw, 38px);
+
+            line-height: 1.45;
+
         }
 
         .flight-guide-intro {
-            margin: 0 0 30px;
-            color: #c5d7e5;
+
+            margin: 0 0 22px;
+
+            color: #d0e0ed;
+
+            font-size: 14px;
+
             line-height: 1.9;
+
         }
 
+        /* =========================
+           GUIDE STEPS
+        ========================= */
+
         .flight-guide-steps {
+
             display: grid;
-            gap: 23px;
-            margin: 0;
+
+            gap: 25px;
+
+            margin: 25px 0 0;
+
             padding: 0;
+
             list-style: none;
+
             counter-reset: flight;
+
         }
 
         .flight-guide-steps li {
+
             position: relative;
-            margin: 0;
+
             padding-inline-start: 48px;
-            color: #c5d7e5;
-            line-height: 1.85;
+
+            color: #d0e0ed;
+
+            font-size: 14px;
+
+            line-height: 1.9;
+
             counter-increment: flight;
+
         }
 
         .flight-guide-steps li::before {
-            content: counter(flight, decimal-leading-zero);
+
+            content: counter(flight);
+
             position: absolute;
+
             inset-inline-start: 0;
-            top: 2px;
+
+            top: 3px;
+
             display: grid;
+
             place-items: center;
-            width: 33px;
-            height: 33px;
-            border: 1px solid rgba(136, 215, 239, .25);
-            border-radius: 10px;
-            background: rgba(136, 215, 239, .07);
-            color: #87daf0;
+
+            width: 32px;
+
+            height: 32px;
+
+            border-radius: 9px;
+
+            background: #c3e5fc;
+
+            color: #10253c;
+
             font-size: 13px;
+
             font-weight: 700;
+
         }
 
         .flight-guide-steps strong {
+
             display: block;
-            margin-bottom: 5px;
-            color: #fff;
+
+            margin-bottom: 7px;
+
+            color: #ffffff;
+
             font-size: 16px;
+
         }
 
         .flight-guide-note {
-            margin: 30px 0 0;
+
+            margin: 28px 0 0;
+
             padding: 18px;
-            border: 1px solid rgba(255, 255, 255, .12);
-            border-radius: 14px;
-            background: rgba(255, 255, 255, .035);
+
+            border:
+
+                1px solid rgba(191, 226, 249, .18);
+
+            border-radius: 12px;
+
+            background:
+
+                rgba(195, 229, 252, .05);
+
             color: #c5d7e5;
-            font-size: 13px;
-            line-height: 1.85;
+
+            font-size: 12px;
+
+            line-height: 1.9;
+
         }
 
+        /* =========================
+           SAFETY PHOTO
+        ========================= */
+
         .flight-guide-figure {
+
             margin: 0;
+
+            padding: 12px;
+
             overflow: hidden;
-            border: 1px solid rgba(255, 255, 255, .15);
-            border-radius: 20px;
-            background: #0b192a;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+
+            border:
+
+                1px solid rgba(191, 226, 249, .25);
+
+            border-radius: 24px;
+
+            background:
+
+                rgba(12, 28, 45, .90);
+
+            box-shadow:
+
+                0 20px 50px rgba(0, 0, 0, .25);
+
         }
 
         .flight-guide-image-link {
-            display: block;
-            overflow: hidden;
-        }
 
-        .flight-guide-image-link:focus-visible {
-            outline: 3px solid #9dd7ff;
-            outline-offset: -4px;
+            display: block;
+
+            overflow: hidden;
+
+            border-radius: 14px;
+
         }
 
         .flight-guide-image {
+
             display: block;
+
             width: 100%;
-            max-width: 100%;
+
             height: auto;
-            transition: filter 180ms ease;
+
+            transition:
+
+                filter .3s ease;
+
         }
 
         .flight-guide-image-link:hover .flight-guide-image {
+
             filter: brightness(1.06);
+
         }
 
         .flight-guide-figure figcaption {
-            padding: 16px 20px;
-            color: #bcd4e4;
+
+            padding: 16px 12px 7px;
+
+            color: #c3d9ec;
+
             font-size: 13px;
-            line-height: 1.7;
+
+            line-height: 1.8;
+
+            text-align: center;
+
         }
 
         .flight-guide-link {
+
             display: inline-flex;
+
             align-items: center;
-            gap: 10px;
-            margin-top: 18px;
-            padding: 12px 16px;
-            border: 1px solid rgba(162, 230, 245, .3);
+
+            justify-content: center;
+
+            margin-top: 10px;
+
+            padding: 13px 20px;
+
+            border:
+
+                1px solid rgba(195, 229, 252, .45);
+
             border-radius: 10px;
-            background: rgba(162, 230, 245, .06);
-            color: #a2e6f5;
-            line-height: 1.6;
+
+            background:
+
+                rgba(12, 28, 45, .82);
+
+            color: #c3e5fc;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
             text-decoration: none;
+
+            transition: .25s ease;
+
         }
 
         .flight-guide-link:hover {
-            background: rgba(162, 230, 245, .12);
+
+            background: #c3e5fc;
+
+            color: #10253c;
+
         }
 
-        .flight-guide-link:focus-visible {
-            outline: 2px solid #9dd7ff;
+        /* =========================
+           FOOTER
+        ========================= */
+
+        body.gpf-world-enabled .site-footer {
+
+            background:
+
+                rgba(12, 27, 46, .90) !important;
+
+        }
+
+        /* ACCESSIBILITY */
+
+        #main button:focus-visible,
+
+        #main a:focus-visible,
+
+        #main .consent input:focus-visible {
+
+            outline: 2px solid #c3e5fc;
+
             outline-offset: 4px;
+
         }
 
-        /* პარაპლანის კურსორი */
+        /* =========================
+           TABLET
+        ========================= */
 
-        @media (hover: hover) and (pointer: fine) {
-            :root {
-                --paraglider-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M2 12C4 1 28 1 30 12L25 14L20 12L16 14L12 12L7 14Z' fill='%232b93d1' stroke='%230d304d' stroke-width='1.2'/%3E%3Cpath d='M7 6L7 14M12 4L12 12M20 4L20 12M25 6L25 14' fill='none' stroke='%23ffffff' stroke-width='1'/%3E%3Cpath d='M3 12L15 24M29 12L17 24M9 13L15 24M23 13L17 24' fill='none' stroke='%230d304d' stroke-width='1'/%3E%3Ccircle cx='16' cy='23' r='2' fill='%23f4a340' stroke='%230d304d' stroke-width='1'/%3E%3Cpath d='M16 25L14 29L19 29' fill='none' stroke='%230d304d' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 16 3;
+        @media (max-width: 1050px) {
+
+            #main .booking-layout {
+
+                gap: 25px;
+
             }
 
-            html,
-            body,
-            body a,
-            body button,
-            body select,
-            body summary,
-            body label,
-            body input[type="checkbox"],
-            body input[type="radio"] {
-                cursor: var(--paraglider-cursor), auto;
+            #main .booking-section {
+
+                padding: 50px 0;
+
             }
 
-            body input:not([type="checkbox"]):not([type="radio"]),
-            body textarea,
-            body [contenteditable="true"] {
-                cursor: text;
+            #main .booking-form {
+
+                padding: 26px;
+
             }
 
-            body button:disabled,
-            body select:disabled {
-                cursor: not-allowed;
+            .flight-guide-content {
+
+                padding: 26px;
+
             }
+
         }
+
+        /* =========================
+           MOBILE
+        ========================= */
 
         @media (max-width: 760px) {
-            .flight-guide {
-                padding: 46px 0;
-            }
+
+            #main .booking-layout,
 
             .flight-guide-inner {
+
                 grid-template-columns: 1fr;
-                gap: 30px;
-                padding: 0 18px;
+
+                gap: 25px;
+
             }
 
-            .flight-guide-steps {
-                gap: 20px;
-            }
-        }
+            #main .booking-section {
 
-        @media (max-width: 640px) {
-            .site-header .brand {
-                gap: 7px;
+                padding: 35px 0 45px;
+
             }
 
-            .site-header .brand-name {
-                font-size: 11px;
+            #main .booking-intro {
+
+                padding: 0;
+
             }
 
-            .header-tools {
-                right: 10px;
-                gap: 9px;
+            #main .booking-intro h2 {
+
+                font-size: clamp(34px, 9vw, 48px);
+
             }
 
-            .header-social {
-                gap: 6px;
+            #main .booking-form {
+
+                padding: 24px;
+
+                border-radius: 19px;
+
             }
+
+            #main .form-row {
+
+                grid-template-columns: 1fr;
+
+                gap: 0;
+
+            }
+
+            #main .flight-guide {
+
+                padding-bottom: 45px;
+
+            }
+
+            .flight-guide-content {
+
+                padding: 22px;
+
+                border-radius: 18px;
+
+            }
+
+            .flight-guide-figure {
+
+                border-radius: 18px;
+
+                padding: 9px;
+
+            }
+
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .header-social a,
-            .flight-guide-image {
-                transition: none;
+
+            html {
+
+                scroll-behavior: auto;
+
             }
+
+            .adventure-action,
+
+            .flight-guide-image,
+
+            .flight-guide-link {
+
+                transition: none !important;
+
+                transform: none !important;
+
+            }
+
         }
+
     </style>
+
+    <!-- SEO -->
 
     <script type="application/ld+json">
     {
@@ -460,652 +1065,717 @@
         ]
     }
     </script>
+
 </head>
 
 <body>
+
     <a class="skip-link" href="#main">
+
         შიგთავსზე გადასვლა
+
     </a>
 
-    <header class="site-header">
-        <div class="header-tools">
-            <div class="gpf-language-bar">
-                <svg
-                    class="language-flag"
-                    id="language-flag"
-                    viewBox="0 0 30 20"
-                    aria-hidden="true"
-                    focusable="false"
-                >
-                    <rect width="30" height="20" fill="#fff"/>
-                    <path
-                        d="M0 10H30 M15 0V20"
-                        stroke="#e52332"
-                        stroke-width="4"
-                    />
-                    <path
-                        d="M5 5H9 M7 3V7 M21 5H25 M23 3V7 M5 15H9 M7 13V17 M21 15H25 M23 13V17"
-                        stroke="#e52332"
-                        stroke-width="1.5"
-                    />
-                </svg>
+    <!-- =========================
+         საერთო მენიუ
+    ========================= -->
 
-                <select
-                    id="gpf-language"
-                    aria-label="აირჩიეთ ენა"
-                    dir="ltr"
-                >
+    <header class="site-header">
+
+        <div class="header-tools">
+
+            <div class="gpf-language-bar">
+
+                <select id="gpf-language"
+                        aria-label="აირჩიეთ ენა"
+                        dir="ltr">
+
                     <option value="ka">ქართული</option>
                     <option value="en">English</option>
                     <option value="fr">Français</option>
                     <option value="ar">العربية</option>
                     <option value="zh">中文</option>
+
                 </select>
+
             </div>
 
-            <div class="header-social" aria-label="სოციალური ქსელები">
-                <a
-                    href="https://www.facebook.com/GeorgianParaglidingFederation/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Facebook"
-                    title="Facebook"
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path
-                            fill="currentColor"
-                            d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.6v8H14z"
-                        />
-                    </svg>
+            <div class="header-social">
+
+                <a href="https://www.facebook.com/GeorgianParaglidingFederation/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Facebook">
+
+                    Facebook
+
                 </a>
 
-                <a
-                    href="https://www.instagram.com/georgian_paragliding_fed/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Instagram"
-                    title="Instagram"
-                >
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        aria-hidden="true"
-                    >
-                        <rect x="3" y="3" width="18" height="18" rx="5"/>
-                        <circle cx="12" cy="12" r="4"/>
-                        <circle
-                            cx="17.5"
-                            cy="6.5"
-                            r="1"
-                            fill="currentColor"
-                            stroke="none"
-                        />
-                    </svg>
+                <a href="https://www.instagram.com/georgian_paragliding_fed/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Instagram">
+
+                    Instagram
+
                 </a>
 
-                <button
-                    type="button"
-                    disabled
-                    aria-label="TikTok — ბმული დასამატებელია"
-                    title="TikTok — ბმული დასამატებელია"
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path
-                            fill="currentColor"
-                            d="M15.6 2h-3.1v13.3a2.7 2.7 0 1 1-2.3-2.7V9.4a5.9 5.9 0 1 0 5.4 5.9V8.5a8 8 0 0 0 4.7 1.5V6.8c-2.5-.2-4.4-2.2-4.7-4.8z"
-                        />
-                    </svg>
-                </button>
             </div>
+
         </div>
 
         <div class="container header-content">
-            <a class="brand" href="index.html" aria-label="მთავარი">
-                <img
-                    class="brand-symbol"
-                    src="/images/logo.jpg"
-                    alt="საქართველოს პარაგლაიდინგის ფედერაციის ლოგო"
-                    width="43"
-                    height="43"
-                >
+
+            <a class="brand" href="index.html">
+
+                <img class="brand-symbol"
+                     src="/images/logo.jpg"
+                     alt="საქართველოს პარაგლაიდინგის ფედერაცია"
+                     width="48"
+                     height="48">
 
                 <span class="brand-name">
+
                     საქართველოს პარაგლაიდინგის ფედერაცია
+
                 </span>
+
             </a>
 
-            <button
-                class="menu-toggle"
-                id="menu-toggle"
-                type="button"
-                aria-controls="main-menu"
-                aria-expanded="false"
-            >
+            <button class="menu-toggle"
+                    id="menu-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="main-menu">
+
                 მენიუ ☰
+
             </button>
 
-            <nav
-                class="main-menu"
-                id="main-menu"
-                aria-label="მთავარი მენიუ"
-            >
+            <nav class="main-menu"
+                 id="main-menu"
+                 aria-label="მთავარი მენიუ">
+
                 <a href="index.html">მთავარი</a>
+
                 <a href="about.html">ჩვენ შესახებ</a>
+
                 <a href="gallery.html">გალერეა</a>
+
                 <a href="document.html">დოკუმენტები</a>
+
                 <a href="news.html">სიახლეები</a>
-                <a href="Needtoknow.html">საჭირო ინფორმაცია</a>
-                <a href="airspaces.html">საჰაერო სივრცეები</a>
-                <a href="active-licenses.html">პილოტების ლიცენზიები</a>
+
+                <a href="Needtoknow.html">
+
+                    საჭირო ინფორმაცია
+
+                </a>
+
+                <a href="airspaces.html">
+
+                    საჰაერო სივრცეები
+
+                </a>
+
+                <a href="active-licenses.html">
+
+                    პილოტების ლიცენზიები
+
+                </a>
+
                 <a href="pilots.html" id="pilots-nav-link">
+
                     გაიცანი ჩვენი პილოტები
+
                 </a>
 
-                <a href="contact.html">კონტაქტი</a>
+                <a href="contact.html">
 
-                <a
-                    href="BookYourFlight.html"
-                    id="adventure-nav-link"
-                    aria-current="page"
-                >
+                    კონტაქტი
+
+                </a>
+
+                <a href="BookYourFlight.html"
+                   id="adventure-nav-link"
+                   aria-current="page">
+
                     დაგეგმე შენი თავგადასავალი ↗
+
                 </a>
+
             </nav>
+
         </div>
+
     </header>
 
+    <!-- =========================
+         MAIN CONTENT
+    ========================= -->
+
     <main id="main">
-        <!-- დაჯავშნა და ოპერატორთან დაკავშირება -->
+
+        <!-- =========================
+             BOOKING SECTION
+        ========================= -->
 
         <section class="section booking-section">
+
             <div class="container booking-layout">
+
                 <div class="booking-intro">
+
                     <h2>დაგეგმე</h2>
+
                     <h2>ახალი</h2>
+
                     <h2>თავგადასავალი</h2>
 
                     <p>
+
                         აირჩიეთ სასურველი ადგილი და დაუკავშირდით
                         ადგილობრივ ოპერატორს აქტივობების, თარიღების,
                         ფასებისა და პირობების შესათანხმებლად.
+
                     </p>
 
-                    <a class="flight-guide-link" href="#flight-guide">
+                    <a class="flight-guide-link"
+                       href="#flight-guide">
+
                         ფრენამდე: ჩაცმულობა და მომზადება ↓
+
                     </a>
 
+                    <!-- HOW IT WORKS -->
+
                     <div class="booking-explanation">
+
                         <h3>როგორ მუშაობს</h3>
 
                         <ol>
+
                             <li>
+
                                 აირჩიეთ სასურველი ადგილი.
+
                             </li>
 
                             <li>
+
                                 დაურეკეთ ოპერატორს ან შეავსეთ მონაცემები
                                 WhatsApp-მოთხოვნის მოსამზადებლად.
+
                             </li>
 
                             <li>
+
                                 მიუთითეთ სასურველი თარიღი და
                                 მონაწილეთა რაოდენობა.
+
                             </li>
 
                             <li>
+
                                 WhatsApp გაიხსნება შევსებული ტექსტით.
                                 გასაგზავნად ჩატში დააჭირეთ გაგზავნას.
+
                             </li>
 
                             <li>
+
                                 აქტივობები, ფასები და პირობები
                                 უშუალოდ ოპერატორთან შეათანხმეთ.
+
                             </li>
+
                         </ol>
+
                     </div>
 
                     <p class="booking-disclaimer">
+
                         აქტივობები დამოკიდებულია ადგილმდებარეობაზე,
                         ამინდსა და ოპერატორის შესაძლებლობებზე.
+
                         მოთხოვნის გაგზავნა ჯავშნის დადასტურებას არ ნიშნავს.
+
                         ჯავშანი დასტურდება მხოლოდ ოპერატორთან შეთანხმების შემდეგ.
+
                     </p>
+
                 </div>
 
-                <form class="booking-form" id="adventure-form">
-                    <h3>დაუკავშირდით ოპერატორს</h3>
+                <!-- =========================
+                     BOOKING FORM
+                ========================= -->
+
+                <form class="booking-form"
+                      id="adventure-form">
+
+                    <h3>
+
+                        დაუკავშირდით ოპერატორს
+
+                    </h3>
+
+                    <!-- LOCATION -->
 
                     <div class="form-field">
+
                         <label for="adventure-location">
+
                             სასურველი ადგილი
+
                         </label>
 
-                        <select id="adventure-location" required>
-                            <option value="">აირჩიეთ ადგილი</option>
-                            <option value="Gudauri">გუდაური</option>
-                            <option value="Ananuri">ანანური</option>
-                            <option value="Tbilisi Sea">თბილისის ზღვა</option>
-                            <option value="Mestia">მესტია</option>
+                        <select id="adventure-location"
+                                required>
+
+                            <option value="">
+
+                                აირჩიეთ ადგილი
+
+                            </option>
+
+                            <option value="Gudauri">
+
+                                გუდაური
+
+                            </option>
+
+                            <option value="Ananuri">
+
+                                ანანური
+
+                            </option>
+
+                            <option value="Tbilisi Sea">
+
+                                თბილისის ზღვა
+
+                            </option>
+
+                            <option value="Mestia">
+
+                                მესტია
+
+                            </option>
+
                         </select>
+
                     </div>
 
+                    <!-- CALL OPERATOR -->
+
                     <div class="adventure-actions">
-                        <button
-                            class="adventure-action adventure-call"
-                            id="adventure-call-button"
-                            type="button"
-                        >
+
+                        <button class="adventure-action adventure-call"
+                                id="adventure-call-button"
+                                type="button">
+
                             დაურეკეთ ოპერატორს
+
                         </button>
+
                     </div>
 
                     <p class="adventure-note">
+
                         დასარეკად მხოლოდ ადგილი აირჩიეთ.
                         WhatsApp-მოთხოვნის გასაგზავნად შეავსეთ
                         ქვემოთ მოცემული ველები.
+
                     </p>
 
                     <hr class="adventure-divider">
 
+                    <!-- DATE AND PARTICIPANTS -->
+
                     <div class="form-row">
+
                         <div class="form-field">
+
                             <label for="adventure-date">
+
                                 სასურველი თარიღი
+
                             </label>
 
-                            <input
-                                id="adventure-date"
-                                type="date"
-                                required
-                            >
+                            <input id="adventure-date"
+                                   type="date"
+                                   required>
+
                         </div>
 
                         <div class="form-field">
+
                             <label for="adventure-people">
+
                                 მონაწილეთა რაოდენობა
+
                             </label>
 
-                            <input
-                                id="adventure-people"
-                                type="number"
-                                min="1"
-                                max="20"
-                                step="1"
-                                value="1"
-                                required
-                            >
+                            <input id="adventure-people"
+                                   type="number"
+                                   min="1"
+                                   max="20"
+                                   step="1"
+                                   value="1"
+                                   required>
+
                         </div>
+
                     </div>
 
+                    <!-- NAME -->
+
                     <div class="form-field">
+
                         <label for="adventure-name">
+
                             სახელი და გვარი
+
                         </label>
 
-                        <input
-                            id="adventure-name"
-                            type="text"
-                            autocomplete="name"
-                            minlength="2"
-                            maxlength="100"
-                            placeholder="თქვენი სახელი და გვარი"
-                            required
-                        >
+                        <input id="adventure-name"
+                               type="text"
+                               autocomplete="name"
+                               minlength="2"
+                               maxlength="100"
+                               placeholder="თქვენი სახელი და გვარი"
+                               required>
+
                     </div>
 
+                    <!-- PHONE -->
+
                     <div class="form-field">
+
                         <label for="adventure-phone">
+
                             ტელეფონის ნომერი
+
                         </label>
 
-                        <input
-                            id="adventure-phone"
-                            type="tel"
-                            dir="ltr"
-                            autocomplete="tel"
-                            minlength="9"
-                            maxlength="16"
-                            pattern="\+[1-9][0-9]{7,14}"
-                            placeholder="+[ქვეყნის კოდი][ნომერი]"
-                            title="მიუთითეთ + და ქვეყნის კოდი. + ნიშნის შემდეგ გამოიყენეთ მხოლოდ ციფრები."
-                            aria-describedby="adventure-phone-help"
-                            required
-                        >
+                        <input id="adventure-phone"
+                               type="tel"
+                               dir="ltr"
+                               autocomplete="tel"
+                               minlength="9"
+                               maxlength="16"
+                               pattern="\+[1-9][0-9]{7,14}"
+                               placeholder="+[ქვეყნის კოდი][ნომერი]"
+                               title="მიუთითეთ + და ქვეყნის კოდი. + ნიშნის შემდეგ გამოიყენეთ მხოლოდ ციფრები."
+                               aria-describedby="adventure-phone-help"
+                               required>
 
                         <small id="adventure-phone-help">
+
                             მიუთითეთ + და ქვეყნის კოდი.
                             არ გამოიყენოთ გამოტოვებები,
                             ფრჩხილები ან დეფისები.
+
                         </small>
+
                     </div>
+
+                    <!-- ADDITIONAL INFORMATION -->
 
                     <div class="form-field">
+
                         <label for="adventure-message">
+
                             აქტივობა ან დამატებითი ინფორმაცია —
                             არასავალდებულო
+
                         </label>
 
-                        <textarea
-                            id="adventure-message"
-                            rows="4"
-                            maxlength="1000"
-                            placeholder="მიუთითეთ სასურველი აქტივობა ან დასვით შეკითხვა."
-                        ></textarea>
+                        <textarea id="adventure-message"
+                                  rows="4"
+                                  maxlength="1000"
+                                  placeholder="მიუთითეთ სასურველი აქტივობა ან დასვით შეკითხვა.">
+
+                        </textarea>
+
                     </div>
 
+                    <!-- CONSENT -->
+
                     <label class="consent">
-                        <input
-                            id="adventure-consent"
-                            type="checkbox"
-                            required
-                        >
+
+                        <input id="adventure-consent"
+                               type="checkbox"
+                               required>
 
                         <span>
+
                             ვეთანხმები, რომ ეს მონაცემები WhatsApp-ის
                             მეშვეობით გაეგზავნოს არჩეული ადგილის
                             ოპერატორს, რათა მან უპასუხოს ჩემს მოთხოვნას.
+
                         </span>
+
                     </label>
 
+                    <!-- WHATSAPP -->
+
                     <div class="adventure-actions">
-                        <button
-                            class="adventure-action adventure-whatsapp"
-                            id="adventure-whatsapp-button"
-                            type="submit"
-                            aria-describedby="adventure-whatsapp-note"
-                        >
+
+                        <button class="adventure-action adventure-whatsapp"
+                                id="adventure-whatsapp-button"
+                                type="submit"
+                                aria-describedby="adventure-whatsapp-note">
+
                             გაგრძელება WhatsApp-ში ↗
+
                         </button>
+
                     </div>
 
-                    <p
-                        class="adventure-note"
-                        id="adventure-whatsapp-note"
-                    >
+                    <p class="adventure-note"
+                       id="adventure-whatsapp-note">
+
                         WhatsApp გაიხსნება შევსებული მოთხოვნით
                         შესაბამის ოპერატორთან.
+
                         გასაგზავნად დააჭირეთ გაგზავნას WhatsApp-ში.
+
                         ჩატის გახსნა მოთხოვნას არ აგზავნის
                         და ჯავშანს არ ადასტურებს.
+
                     </p>
 
                     <noscript>
+
                         <p class="adventure-note">
+
                             ოპერატორთან დაკავშირების ღილაკებისთვის
                             ჩართეთ JavaScript.
+
                         </p>
+
                     </noscript>
+
                 </form>
+
             </div>
+
         </section>
 
-        <!-- ფრენისთვის მომზადება -->
+        <!-- =========================
+             FLIGHT SAFETY GUIDE
+        ========================= -->
 
-        <section
-            class="flight-guide"
-            id="flight-guide"
-            aria-labelledby="flight-guide-title"
-        >
+        <section class="flight-guide"
+                 id="flight-guide"
+                 aria-labelledby="flight-guide-title">
+
             <div class="flight-guide-inner">
+
                 <div class="flight-guide-content">
-                  
 
                     <h2 id="flight-guide-title">
+
                         მოემზადე ფრენისთვის
+
                     </h2>
 
                     <p class="flight-guide-intro">
+
                         გაეცანი ჩაცმულობასა და ფრენის ძირითად
                         ეტაპებს, რათა წინასწარ იცოდე, რას უნდა
-                        ელოდო. 
+                        ელოდო.
+
                     </p>
+
                     <p class="flight-guide-intro">
-                       კონკრეტულ მოქმედებებს პილოტი
-                    აფრენამდე თავად აგიხსნის.
+
+                        კონკრეტულ მოქმედებებს პილოტი
+                        აფრენამდე თავად აგიხსნის.
+
                     </p>
 
                     <ol class="flight-guide-steps">
+
                         <li>
+
                             <strong>
+
                                 ჩაცმულობა და პირადი ნივთები
+
                             </strong>
 
                             შეარჩიე ამინდის შესაბამისი კომფორტული
                             ტანსაცმელი და დახურული, მყარად შეკრული
                             ფეხსაცმელი. ზამთარში იქონიე თბილი
                             ხელთათმანები და ბაფი.
+
                             პირადი ნივთები შეინახე საიმედოდ
                             დახურულ ჯიბეში ან ჩანთაში.
+
                         </li>
 
                         <li>
+
                             <strong>
+
                                 აღჭურვილობა და ინსტრუქტაჟი
+
                             </strong>
 
                             პილოტი სრულიად შეამოწმებს აღჭურვილობას და აგიხსნის
                             აფრენისა და დაფრენისას მოქმედებებს.
+
                             დისკომფორტის შესახებ მაშინვე აცნობე მას.
+
                         </li>
 
                         <li>
+
                             <strong>
+
                                 აფრენა და ფრენა
+
                             </strong>
 
                             იმოქმედე პილოტის მითითებით.
+
                             აფრენისას გააგრძელე სირბილი მისი
                             ბრძანების შესაბამისად; საკიდ სისტემაში
                             დაჯექი, როცა პილოტი გეტყვის.
+
                         </li>
 
                         <li>
+
                             <strong>
+
                                 დაფრენისთვის მომზადება
+
                             </strong>
 
-                            დაფრენამდე პილოტი აგიხსნის, როგორ მოემზადო მიწასთან შეხებისთვის. 
-                           
+                            დაფრენამდე პილოტი აგიხსნის, როგორ მოემზადო
+                            მიწასთან შეხებისთვის.
+
                         </li>
+
                     </ol>
 
                     <p class="flight-guide-note">
+
                         ფოტოები ილუსტრაციულია.
+
                         დაფრენის მეთოდი დამოკიდებულია პირობებსა
                         და პილოტის გადაწყვეტილებაზე —
                         ყოველთვის მიჰყევი მის მითითებებს.
+
                     </p>
+
                 </div>
 
+                <!-- SAFETY PHOTO -->
+
                 <figure class="flight-guide-figure">
-                    <a
-                        class="flight-guide-image-link"
-                        href="/images/safety-guide.png"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="ფრენის ეტაპების ფოტოკოლაჟის სრული ზომით გახსნა ახალ ჩანართში"
-                    >
-                        <img
-                            class="flight-guide-image"
-                            src="/images/safety-guide.png"
-                            width="1086"
-                            height="1448"
-                            loading="lazy"
-                            decoding="async"
-                            alt="ფრენისთვის ჩაცმულობა, აღჭურვილობის შემოწმება, აფრენა, ზამთრის ფრენა და მჯდომარე დაფრენის ეტაპები"
-                        >
+
+                    <a class="flight-guide-image-link"
+                       href="/images/safety-guide.png"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="ფრენის ეტაპების ფოტოკოლაჟის სრული ზომით გახსნა ახალ ჩანართში">
+
+                        <img class="flight-guide-image"
+                             src="/images/safety-guide.png"
+                             width="1086"
+                             height="1448"
+                             loading="lazy"
+                             decoding="async"
+                             alt="ფრენისთვის ჩაცმულობა, აღჭურვილობის შემოწმება, აფრენა, ზამთრის ფრენა და მჯდომარე დაფრენის ეტაპები">
+
                     </a>
 
                     <figcaption>
+
                         მომზადებიდან დაფრენამდე ·
                         სრული ზომით სანახავად დააჭირე ფოტოს ↗
+
                     </figcaption>
+
                 </figure>
+
             </div>
+
         </section>
+
     </main>
 
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
     <footer class="site-footer">
+
         <div class="container">
+
             <strong>
+
                 საქართველოს პარაგლაიდინგის ფედერაცია
+
             </strong>
 
             <div class="footer-bottom">
+
                 <p>
+
                     © <span id="year">2026</span>
+
                     <span>ყველა უფლება დაცულია.</span>
+
                 </p>
 
                 <a href="contact.html">
+
                     დაგვიკავშირდით ↗
+
                 </a>
+
             </div>
+
         </div>
+
     </footer>
 
     <script>
-    (() => {
-        "use strict";
 
-        const flags = {
-            ka: `
-                <rect width="30" height="20" fill="#fff"/>
-                <path
-                    d="M0 10H30 M15 0V20"
-                    stroke="#e52332"
-                    stroke-width="4"
-                />
-                <path
-                    d="M5 5H9 M7 3V7 M21 5H25 M23 3V7
-                       M5 15H9 M7 13V17 M21 15H25 M23 13V17"
-                    stroke="#e52332"
-                    stroke-width="1.5"
-                />
-            `,
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
 
-            en: `
-                <rect width="30" height="20" fill="#16316d"/>
-                <path
-                    d="M0 0L30 20 M30 0L0 20"
-                    stroke="#fff"
-                    stroke-width="5"
-                />
-                <path
-                    d="M0 0L30 20 M30 0L0 20"
-                    stroke="#c8102e"
-                    stroke-width="2"
-                />
-                <path
-                    d="M15 0V20 M0 10H30"
-                    stroke="#fff"
-                    stroke-width="7"
-                />
-                <path
-                    d="M15 0V20 M0 10H30"
-                    stroke="#c8102e"
-                    stroke-width="4"
-                />
-            `,
+                const year =
+                    document.getElementById("year");
 
-            fr: `
-                <rect width="10" height="20" fill="#002654"/>
-                <rect x="10" width="10" height="20" fill="#fff"/>
-                <rect x="20" width="10" height="20" fill="#ed2939"/>
-            `,
+                if (year) {
 
-            ar: `
-                <rect width="30" height="20" fill="#fff"/>
-                <rect width="30" height="6.67" fill="#009739"/>
-                <rect y="13.33" width="30" height="6.67" fill="#000"/>
-                <rect width="8" height="20" fill="#ef3340"/>
-            `,
+                    year.textContent =
+                        new Date().getFullYear();
 
-            zh: `
-                <rect width="30" height="20" fill="#de2910"/>
-                <g fill="#ffde00">
-                    <path d="M6 2L6.9 4.7L9.8 4.7L7.5 6.4
-                             L8.4 9.1L6 7.4L3.6 9.1L4.5 6.4
-                             L2.2 4.7L5.1 4.7Z"/>
-                    <path d="M12 2L12.3 2.7L13 2.7L12.4 3.2
-                             L12.6 4L12 3.5L11.4 4L11.6 3.2
-                             L11 2.7L11.7 2.7Z"/>
-                    <path d="M14 5L14.3 5.7L15 5.7L14.4 6.2
-                             L14.6 7L14 6.5L13.4 7L13.6 6.2
-                             L13 5.7L13.7 5.7Z"/>
-                    <path d="M14 8L14.3 8.7L15 8.7L14.4 9.2
-                             L14.6 10L14 9.5L13.4 10L13.6 9.2
-                             L13 8.7L13.7 8.7Z"/>
-                    <path d="M12 11L12.3 11.7L13 11.7L12.4 12.2
-                             L12.6 13L12 12.5L11.4 13L11.6 12.2
-                             L11 11.7L11.7 11.7Z"/>
-                </g>
-            `
-        };
+                }
 
-        const headerTexts = {
-            ka: [
-                "დაგეგმე შენი თავგადასავალი ↗",
-                "გაიცანი ჩვენი პილოტები"
-            ],
-            en: [
-                "Plan Your Adventure ↗",
-                "Meet Our Pilots"
-            ],
-            fr: [
-                "Préparez votre aventure ↗",
-                "Rencontrez nos pilotes"
-            ],
-            ar: [
-                "خطط لمغامرتك ↗",
-                "تعرّف على طيارينا"
-            ],
-            zh: [
-                "规划你的冒险 ↗",
-                "认识我们的飞行员"
-            ]
-        };
+                const message =
+                    document.getElementById("adventure-message");
 
-        function updateHeader() {
-            const language =
-                document.documentElement.lang.split("-")[0];
+                if (message) {
 
-            const text = headerTexts[language] || headerTexts.ka;
+                    message.value =
+                        message.value.trim();
 
-            const flag =
-                document.getElementById("language-flag");
+                }
 
-            const bookingLink =
-                document.getElementById("adventure-nav-link");
-
-            const pilotsLink =
-                document.getElementById("pilots-nav-link");
-
-            if (flag) {
-                flag.innerHTML = flags[language] || flags.ka;
-            }
-
-            if (bookingLink) {
-                bookingLink.textContent = text[0];
-            }
-
-            if (pilotsLink) {
-                pilotsLink.textContent = text[1];
-            }
-        }
-
-        new MutationObserver(updateHeader).observe(
-            document.documentElement,
-            {
-                attributes: true,
-                attributeFilter: ["lang"]
             }
         );
 
-        updateHeader();
-    })();
     </script>
+
 </body>
+
 </html>
