@@ -1,0 +1,973 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="same-origin">
+
+<title>TEST — Foreign Pilot Registration | GPF</title>
+
+<link rel="icon" href="images/favicon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="gpf-world.css">
+
+<script src="gpf-world.js" defer></script>
+<script src="gpf-layout.js" defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<style>
+
+body {
+  background: #0b1c2e url("images/gpf-mountains.jpg")
+    center/cover fixed no-repeat;
+  color: #edf6ff;
+}
+
+.fp-page {
+  position: relative;
+  z-index: 1;
+  max-width: 1060px;
+  width: calc(100% - 32px);
+  margin: 40px auto;
+  padding: 34px;
+  box-sizing: border-box;
+  border-radius: 24px;
+  background: rgba(6,23,42,.86);
+  border: 1px solid #b7d7ef35;
+  box-shadow: 0 20px 65px #0004;
+  backdrop-filter: blur(4px);
+}
+
+.fp-hero {
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #ffffff20;
+}
+
+.fp-hero h1 {
+  font-size: clamp(27px,5vw,42px);
+  line-height: 1.2;
+  color: white;
+  margin: 0 0 12px;
+}
+
+.fp-hero p,
+.fp-panel p,
+.fp-message {
+  color: #c3d9e9;
+  line-height: 1.7;
+}
+
+.fp-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.fp-steps span {
+  border: 1px solid #8ec2e54d;
+  border-radius: 30px;
+  padding: 7px 12px;
+  color: #d8efff;
+  font-size: 13px;
+}
+
+.fp-panel {
+  border: 1px solid #b7d7ef26;
+  border-radius: 17px;
+  padding: 24px;
+  margin-bottom: 18px;
+  background: #122c43bb;
+}
+
+.fp-panel h2 {
+  color: #fff;
+  font-size: 21px;
+  margin: 0 0 18px;
+}
+
+.fp-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+}
+
+.fp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.fp-full {
+  grid-column: 1/-1;
+}
+
+.fp-field label,
+.fp-flight legend {
+  color: #e8f3fa;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.fp-field input,
+.fp-field select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 14px;
+  background: #091f34;
+  color: #fff;
+  border: 1px solid #93b9d650;
+  border-radius: 10px;
+  padding: 13px 14px;
+  min-height: 46px;
+}
+
+.fp-field input:focus {
+  outline: 2px solid #9cd4fa;
+  outline-offset: 2px;
+}
+
+.fp-field input::placeholder {
+  color: #9bb3c5;
+}
+
+.fp-flight {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fp-choices {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.fp-choices label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  background: #0a2136;
+  border: 1px solid #ffffff28;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.fp-choices label:has(input:checked) {
+  border-color: #9bd2f9;
+  background: #1b4262;
+}
+
+.fp-choices input,
+.fp-check input {
+  accent-color: #89c6ec;
+}
+
+.fp-message {
+  background: #173c54;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border-left: 3px solid #9bd2f9;
+  font-size: 13px;
+  margin: 14px 0 0;
+}
+
+.fp-message[data-kind="error"] {
+  border-color: #f1a1a1;
+}
+
+.fp-message[data-kind="success"] {
+  border-color: #79dca9;
+}
+
+.fp-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #dcebf5;
+  font-size: 13px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.fp-check input {
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.fp-submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+}
+
+.fp-submit button {
+  margin: 0;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg,#d2ecff,#84bce0);
+  color: #102b43;
+  padding: 15px 24px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.fp-submit button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.fp-required {
+  font-size: 12px;
+  color: #b9d2e5;
+}
+
+@media(max-width:640px) {
+
+  .fp-page {
+    width: calc(100% - 20px);
+    margin: 18px auto;
+    padding: 18px;
+  }
+
+  .fp-panel {
+    padding: 17px;
+  }
+
+  .fp-grid,
+  .fp-choices {
+    grid-template-columns: 1fr;
+  }
+
+  .fp-full {
+    grid-column: auto;
+  }
+
+  .fp-submit button {
+    width: 100%;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="site-header">
+
+<div class="container header-content">
+
+<a class="brand" href="index.html">
+
+<img
+  class="brand-symbol"
+  src="images/logo.jpg"
+  alt="GPF"
+  width="48"
+  height="48"
+>
+
+<span class="brand-name">
+Georgian Paragliding Federation
+</span>
+
+</a>
+
+<nav class="main-menu" aria-label="Main navigation">
+
+<a href="index.html">Home</a>
+<a href="airspaces.html">Airspaces</a>
+<a href="active-licenses.html">Pilot Licences</a>
+<a href="contact.html">Contact</a>
+
+</nav>
+
+</div>
+
+</header>
+
+<main class="fp-page" id="main" data-no-translate>
+
+<div class="fp-hero">
+
+<h1>Foreign Pilot Registration</h1>
+
+<p>
+  <strong>CONTROLLED TEST ONLY.</strong>
+  Use fictitious pilot details and your configured test email.
+  No consent or flight permission is granted.
+</p>
+
+<div class="fp-steps">
+
+<span>1. Pilot Information</span>
+<span>2. Flight Information</span>
+<span>3. Review Request</span>
+
+</div>
+
+</div>
+
+<form id="foreignPilotForm" method="post">
+
+<section class="fp-panel">
+
+<h2>Test access</h2>
+
+<div class="fp-field">
+
+<label for="testKey">Test access key *</label>
+
+<input
+  id="testKey"
+  name="testKey"
+  type="password"
+  maxlength="300"
+  autocomplete="off"
+  required
+>
+
+</div>
+
+</section>
+
+<section class="fp-panel">
+
+<h2>Personal Information</h2>
+
+<div class="fp-grid">
+
+<div class="fp-field">
+
+<label for="firstName">First Name *</label>
+
+<input
+  id="firstName"
+  name="firstName"
+  maxlength="100"
+  required
+>
+
+</div>
+
+<div class="fp-field">
+
+<label for="lastName">Last Name *</label>
+
+<input
+  id="lastName"
+  name="lastName"
+  maxlength="100"
+  required
+>
+
+</div>
+
+<div class="fp-field">
+
+<label for="nationality">Nationality *</label>
+
+<input
+  id="nationality"
+  name="nationality"
+  maxlength="100"
+  required
+>
+
+</div>
+
+<div class="fp-field">
+
+<label for="email">Pilot Email Address *</label>
+
+<input
+  id="email"
+  name="email"
+  type="email"
+  maxlength="254"
+  required
+>
+
+</div>
+
+<div class="fp-field">
+
+<label for="licenceNumber">Pilot Licence Number *</label>
+
+<input
+  id="licenceNumber"
+  name="licenceNumber"
+  maxlength="100"
+  required
+>
+
+</div>
+
+<div class="fp-field">
+
+<label for="licenceCountry">Licence Issuing Country *</label>
+
+<input
+  id="licenceCountry"
+  name="licenceCountry"
+  maxlength="100"
+  required
+>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="fp-panel">
+
+<h2>Flight Information</h2>
+
+<div class="fp-grid">
+
+<fieldset class="fp-flight fp-full">
+
+<legend>Flight Type *</legend>
+
+<div class="fp-choices">
+
+<label>
+
+<input
+  type="radio"
+  name="flightType"
+  value="SOLO"
+  required
+>
+
+Solo
+
+</label>
+
+<label>
+
+<input
+  type="radio"
+  name="flightType"
+  value="TANDEM"
+  required
+>
+
+Tandem
+
+</label>
+
+</div>
+
+</fieldset>
+
+<div class="fp-field fp-full">
+
+<label for="location">Flying Location *</label>
+
+<input
+  id="location"
+  name="location"
+  placeholder="Enter proposed flying site"
+  maxlength="150"
+  required
+>
+
+</div>
+
+<div class="fp-field">
+
+<label for="flightFrom">Valid From *</label>
+
+<input
+  type="date"
+  id="flightFrom"
+  name="flightFrom"
+  required
+>
+
+</div>
+
+<div class="fp-field">
+
+<label for="flightUntil">Valid Until *</label>
+
+<input
+  type="date"
+  id="flightUntil"
+  name="flightUntil"
+  required
+>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="fp-panel">
+
+<h2>Review Request</h2>
+
+<div class="fp-choices">
+
+<label>
+
+<input
+  type="radio"
+  name="route"
+  value="FEDERATION"
+  checked
+  required
+>
+
+Federation Review
+
+</label>
+
+<label>
+
+<input
+  type="radio"
+  name="route"
+  value="OPERATOR"
+  required
+>
+
+Operator Review
+
+</label>
+
+</div>
+
+<div
+  class="fp-grid"
+  id="operatorFields"
+  style="margin-top:20px;display:none"
+  hidden
+>
+
+<div class="fp-field">
+
+<label for="operatorName">Operator / Company Name *</label>
+
+<input
+  id="operatorName"
+  name="operatorName"
+  maxlength="200"
+  placeholder="Enter company name"
+>
+
+</div>
+
+<div class="fp-field">
+
+<label for="operatorEmail">Operator Email Address *</label>
+
+<input
+  id="operatorEmail"
+  name="operatorEmail"
+  type="email"
+  maxlength="254"
+  placeholder="operator@example.com"
+>
+
+</div>
+
+</div>
+
+<p class="fp-message">
+
+This test saves the selected review route.
+No operator will receive an email at this stage.
+
+</p>
+
+</section>
+
+<section class="fp-panel">
+
+<label class="fp-check">
+
+<input
+  type="checkbox"
+  name="acknowledged"
+  value="yes"
+  required
+>
+
+<span>
+
+I confirm that the supplied information is accurate.
+I understand that operator consent does not replace
+any other applicable flight requirements and that
+these details will be used to process my application.
+
+</span>
+
+</label>
+
+</section>
+
+<div
+  class="cf-turnstile"
+  data-sitekey="0x4AAAAAAG_oPWfycGWD5Q4H"
+  data-action="gpf_register"
+  data-theme="dark"
+></div>
+
+<div class="fp-submit">
+
+<span class="fp-required">
+* Required fields
+</span>
+
+<button
+  id="submitApplication"
+  type="submit"
+  disabled
+>
+
+Submit Application →
+
+</button>
+
+</div>
+
+<p
+  class="fp-message"
+  id="applicationMessage"
+  role="status"
+  aria-live="polite"
+>
+
+Checking the controlled test service…
+
+</p>
+
+</form>
+
+</main>
+
+<footer class="site-footer">
+
+<div class="container">
+
+<strong>
+Georgian Paragliding Federation
+</strong>
+
+<p>
+<a href="contact.html">Contact the Federation</a>
+</p>
+
+</div>
+
+</footer>
+
+<script>
+
+(() => {
+
+  "use strict";
+
+  const API_BASE =
+    "https://gpf-pilot-api.magda1-karkusashvili.workers.dev";
+
+  const form =
+    document.getElementById("foreignPilotForm");
+
+  const button =
+    document.getElementById("submitApplication");
+
+  const message =
+    document.getElementById("applicationMessage");
+
+  const from =
+    document.getElementById("flightFrom");
+
+  const until =
+    document.getElementById("flightUntil");
+
+  const operatorFields =
+    document.getElementById("operatorFields");
+
+  const operatorName =
+    document.getElementById("operatorName");
+
+  const operatorEmail =
+    document.getElementById("operatorEmail");
+
+  let submitting = false;
+
+  let ready = false;
+
+  function updateRoute() {
+
+    const isOperator =
+      form.elements.route.value === "OPERATOR";
+
+    operatorFields.style.display =
+      isOperator ? "grid" : "none";
+
+    operatorFields.hidden = !isOperator;
+
+    operatorName.disabled =
+      operatorEmail.disabled = !isOperator;
+
+    operatorName.required =
+      operatorEmail.required = isOperator;
+
+  }
+
+  form.querySelectorAll('[name="route"]')
+    .forEach(el =>
+      el.addEventListener("change", updateRoute)
+    );
+
+  updateRoute();
+
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Tbilisi",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).formatToParts(new Date());
+
+  const part = type =>
+    parts.find(p => p.type === type).value;
+
+  const today =
+    part("year") + "-" +
+    part("month") + "-" +
+    part("day");
+
+  from.min = today;
+
+  until.min = today;
+
+  from.addEventListener("change", () => {
+
+    until.min = from.value || today;
+
+    if (until.value && until.value < until.min) {
+      until.value = "";
+    }
+
+  });
+
+  function show(text, kind = "info") {
+
+    message.textContent = text;
+
+    message.dataset.kind = kind;
+
+  }
+
+  async function connect() {
+
+    try {
+
+      const response = await fetch(
+        API_BASE + "/health",
+        {cache: "no-store"}
+      );
+
+      const data = await response.json();
+
+      if (!response.ok || data.testReady !== true) {
+        throw new Error("Not ready");
+      }
+
+      ready = true;
+
+      button.disabled = false;
+
+      show(
+        "After submission, verify your email address to continue."
+      );
+
+    } catch {
+
+      show(
+        "Registration service is temporarily unavailable.",
+        "error"
+      );
+
+    }
+
+  }
+
+  form.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (
+      !ready ||
+      submitting ||
+      !form.reportValidity()
+    ) return;
+
+    const data = Object.fromEntries(
+      new FormData(form)
+    );
+
+    for (const key of Object.keys(data)) {
+
+      data[key] = String(data[key]).trim();
+
+    }
+
+    if (
+      data.flightFrom < today ||
+      data.flightUntil < data.flightFrom
+    ) {
+
+      show(
+        "Please check the requested flight dates.",
+        "error"
+      );
+
+      return;
+
+    }
+
+    if (
+      data.route === "OPERATOR" &&
+      data.email.toLowerCase() ===
+      data.operatorEmail.toLowerCase()
+    ) {
+
+      show(
+        "Pilot and operator email addresses must be different.",
+        "error"
+      );
+
+      return;
+
+    }
+
+    data.turnstileToken =
+      data["cf-turnstile-response"] || "";
+
+    delete data["cf-turnstile-response"];
+
+    if (!data.turnstileToken) {
+
+      show(
+        "Complete the security check first.",
+        "error"
+      );
+
+      return;
+
+    }
+
+    submitting = true;
+
+    button.disabled = true;
+
+    show("Submitting your application…");
+
+    try {
+
+      const response = await fetch(
+        API_BASE + "/v1/applications",
+        {
+
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json"
+          },
+
+          body: JSON.stringify(data)
+
+        }
+      );
+
+      const result = await response.json();
+
+      if (
+        !response.ok ||
+        result.status !== "PENDING_EMAIL_VERIFICATION" ||
+        !result.applicationId
+      ) {
+
+        throw new Error(
+          result.error || "Application was not accepted"
+        );
+
+      }
+
+      form.reset();
+
+      updateRoute();
+
+      until.min = today;
+
+      show(
+
+        "Test application " +
+        result.applicationId +
+        " saved. " +
+
+        (result.emailSent
+
+          ? "Check your email to verify your address."
+
+          : "The verification email did not send; contact the administrator before retrying."
+
+        ) +
+
+        " No consent has been granted.",
+
+        result.emailSent ? "success" : "error"
+
+      );
+
+    } catch (error) {
+
+      show(
+        error.message ||
+        "Your submission could not be confirmed. Please contact the Federation before submitting again.",
+        "error"
+      );
+
+    } finally {
+
+      submitting = false;
+
+      if (window.turnstile) {
+        window.turnstile.reset();
+      }
+
+      button.disabled = !ready;
+
+    }
+
+  });
+
+  connect();
+
+})();
+
+</script>
+
+</body>
+</html>
