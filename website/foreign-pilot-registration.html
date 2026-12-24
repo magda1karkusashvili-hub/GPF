@@ -4,459 +4,287 @@
 <head>
 
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width,initial-scale=1">
-
 <meta name="referrer" content="same-origin">
 
 <title>Foreign Pilot Registration | Georgian Paragliding Federation</title>
 
 <link rel="icon" href="images/favicon.png">
-
 <link rel="stylesheet" href="style.css">
-
 <link rel="stylesheet" href="gpf-world.css">
 
 <script src="gpf-world.js" defer></script>
-
 <script src="gpf-layout.js" defer></script>
 
-<script
-  src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-  async defer>
-</script>
-
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
 <style>
 
 body{
-
   background:#0b1c2e url("images/gpf-mountains.jpg") center/cover fixed no-repeat;
-
   color:#edf6ff;
-
 }
-
 
 .fp-page{
-
   position:relative;
-
   z-index:1;
-
   max-width:1060px;
-
   width:calc(100% - 32px);
-
   margin:40px auto;
-
   padding:34px;
-
   box-sizing:border-box;
-
   border-radius:24px;
-
   background:rgba(6,23,42,.86);
-
   border:1px solid #b7d7ef35;
-
   box-shadow:0 20px 65px #0004;
-
   backdrop-filter:blur(4px);
-
 }
-
 
 .fp-hero{
-
   margin-bottom:28px;
-
   padding-bottom:24px;
-
   border-bottom:1px solid #ffffff20;
-
 }
-
 
 .fp-hero h1{
-
   font-size:clamp(27px,5vw,42px);
-
   line-height:1.2;
-
   color:white;
-
   margin:0 0 12px;
-
 }
-
 
 .fp-hero p,
 .fp-panel p,
 .fp-message{
-
   color:#c3d9e9;
-
   line-height:1.7;
-
 }
-
 
 .fp-steps{
-
   display:flex;
-
   flex-wrap:wrap;
-
   gap:8px;
-
   margin-top:18px;
-
 }
-
 
 .fp-steps span{
-
   border:1px solid #8ec2e54d;
-
   border-radius:30px;
-
   padding:7px 12px;
-
   color:#d8efff;
-
   font-size:13px;
-
 }
-
 
 .fp-panel{
-
   border:1px solid #b7d7ef26;
-
   border-radius:17px;
-
   padding:24px;
-
   margin-bottom:18px;
-
   background:#122c43bb;
-
 }
-
 
 .fp-panel h2{
-
   color:#fff;
-
   font-size:21px;
-
   margin:0 0 18px;
-
 }
-
 
 .fp-grid{
-
   display:grid;
-
   grid-template-columns:repeat(2,minmax(0,1fr));
-
   gap:16px;
-
 }
-
 
 .fp-field{
-
   display:flex;
-
   flex-direction:column;
-
   gap:7px;
-
   min-width:0;
-
 }
-
 
 .fp-full{
-
   grid-column:1/-1;
-
 }
-
 
 .fp-field label,
 .fp-flight legend{
-
   color:#e8f3fa;
-
   font-size:14px;
-
   font-weight:600;
-
 }
-
 
 .fp-field input,
 .fp-field select{
-
   width:100%;
-
   min-width:0;
-
   box-sizing:border-box;
-
   font:inherit;
-
   font-size:14px;
-
   background:#091f34;
-
   color:#fff;
-
   border:1px solid #93b9d650;
-
   border-radius:10px;
-
   padding:13px 14px;
-
   min-height:46px;
-
 }
-
 
 .fp-field input:focus,
 .fp-field select:focus{
-
   outline:2px solid #9cd4fa;
-
   outline-offset:2px;
-
 }
-
 
 .fp-field input::placeholder{
-
   color:#9bb3c5;
-
 }
 
+.fp-field input[type="file"]{
+  border:1px dashed #8ac6ed;
+  padding:18px;
+  cursor:pointer;
+  background:#102b43;
+}
+
+.fp-field input[type="file"]::file-selector-button{
+  background:#9ed3f5;
+  color:#102b43;
+  border:0;
+  border-radius:7px;
+  padding:10px 15px;
+  font-weight:600;
+  margin-right:12px;
+  cursor:pointer;
+}
+
+.fp-field small{
+  color:#b9d2e5;
+  font-size:12px;
+}
 
 .fp-flight{
-
   margin:0;
-
   padding:0;
-
   border:0;
-
 }
-
 
 .fp-choices{
-
   display:grid;
-
   grid-template-columns:repeat(2,minmax(0,1fr));
-
   gap:10px;
-
   margin-top:10px;
-
 }
-
 
 .fp-choices label{
-
   display:flex;
-
   align-items:center;
-
   gap:10px;
-
   padding:20px;
-
   background:#0a2136;
-
   border:1px solid #ffffff28;
-
   border-radius:12px;
-
   cursor:pointer;
-
 }
-
 
 .fp-choices label:has(input:checked){
-
   border-color:#9bd2f9;
-
   background:#1b4262;
-
 }
-
 
 .fp-choices input,
 .fp-check input{
-
   accent-color:#89c6ec;
-
 }
-
 
 .fp-message{
-
   background:#173c54;
-
   padding:14px 16px;
-
   border-radius:10px;
-
   border-left:3px solid #9bd2f9;
-
   font-size:13px;
-
   margin:14px 0 0;
-
 }
 
+.fp-message a{
+  color:#b9e3ff;
+  text-decoration:underline;
+}
 
 .fp-message[data-kind="error"]{
-
   border-color:#f1a1a1;
-
 }
-
 
 .fp-message[data-kind="success"]{
-
   border-color:#79dca9;
-
 }
-
 
 .fp-check{
-
   display:flex;
-
   align-items:flex-start;
-
   gap:10px;
-
   color:#dcebf5;
-
   font-size:13px;
-
   line-height:1.6;
-
   cursor:pointer;
-
 }
-
 
 .fp-check input{
-
   margin-top:4px;
-
   flex-shrink:0;
-
 }
-
 
 .fp-submit{
-
   display:flex;
-
   flex-wrap:wrap;
-
   align-items:center;
-
   justify-content:space-between;
-
   gap:16px;
-
   padding-top:4px;
-
 }
-
 
 .fp-submit button{
-
   margin:0;
-
   border:0;
-
   border-radius:12px;
-
   background:linear-gradient(135deg,#d2ecff,#84bce0);
-
   color:#102b43;
-
   padding:15px 24px;
-
   font-weight:700;
-
   font-size:15px;
-
   cursor:pointer;
-
 }
-
 
 .fp-submit button:disabled{
-
   opacity:.55;
-
   cursor:not-allowed;
-
 }
-
 
 .fp-required{
-
   font-size:12px;
-
   color:#b9d2e5;
-
 }
-
 
 @media(max-width:640px){
 
   .fp-page{
-
     width:calc(100% - 20px);
-
     margin:18px auto;
-
     padding:18px;
-
   }
 
   .fp-panel{
-
     padding:17px;
-
   }
 
   .fp-grid{
-
     grid-template-columns:1fr;
-
   }
 
   .fp-full{
-
     grid-column:auto;
-
   }
 
   .fp-submit button{
-
     width:100%;
-
   }
 
 }
@@ -465,466 +293,602 @@ body{
 
 </head>
 
-
 <body>
-
 
 <header class="site-header">
 
-<div class="container header-content">
+  <div class="container header-content">
 
-<a class="brand" href="index.html">
+    <a class="brand" href="index.html">
 
-<img
-  class="brand-symbol"
-  src="images/logo.jpg"
-  alt="GPF"
-  width="48"
-  height="48">
+      <img class="brand-symbol"
+        src="images/logo.jpg"
+        alt="GPF"
+        width="48"
+        height="48">
 
-<span class="brand-name">
+      <span class="brand-name">
+        Georgian Paragliding Federation
+      </span>
 
-Georgian Paragliding Federation
+    </a>
 
-</span>
+    <nav class="main-menu" aria-label="Main navigation">
 
-</a>
+      <a href="index.html">Home</a>
 
+      <a href="airspaces.html">Airspaces</a>
 
-<nav class="main-menu" aria-label="Main navigation">
+      <a href="active-licenses.html">Pilot Licences</a>
 
-<a href="index.html">Home</a>
+      <a href="foreign-pilot-registration.html"
+        aria-current="page">
 
-<a href="airspaces.html">Airspaces</a>
+        Foreign Pilot Registration
 
-<a href="active-licenses.html">Pilot Licences</a>
+      </a>
 
-<a href="foreign-pilot-registration.html" aria-current="page">
+      <a href="contact.html">Contact</a>
 
-Foreign Pilot Registration
+    </nav>
 
-</a>
-
-<a href="contact.html">Contact</a>
-
-</nav>
-
-</div>
+  </div>
 
 </header>
 
 
 <main class="fp-page" id="main" data-no-translate>
 
+  <div class="fp-hero">
 
-<div class="fp-hero">
+    <h1>Foreign Pilot Registration</h1>
 
-<h1>Foreign Pilot Registration</h1>
+    <p>
 
-<p>
+      Planning to fly in Georgia? Submit your pilot information,
+      verify your email and request consent from your operator
+      or the federation. A confirmed consent does not replace
+      any other applicable flight requirements.
 
-Planning to fly in Georgia? Submit your pilot information, verify your email and request consent from your operator or the federation. A confirmed consent does not replace any other applicable flight requirements.
+    </p>
 
-</p>
+    <div class="fp-steps">
 
-<div class="fp-steps">
+      <span>1. Pilot Information</span>
 
-<span>1. Pilot Information</span>
+      <span>2. Flight Information</span>
 
-<span>2. Flight Information</span>
+      <span>3. Documents & Equipment</span>
 
-<span>3. Operator Consent</span>
+      <span>4. Operator Consent</span>
 
-</div>
+    </div>
 
-</div>
+  </div>
 
 
-<form id="foreignPilotForm">
+  <form id="foreignPilotForm"
+    method="post"
+    enctype="multipart/form-data"
+    action="https://gpf-pilot-api.magda1-karkusashvili.workers.dev/v1/applications">
 
 
-<!-- PERSONAL INFORMATION -->
+    <!-- PERSONAL INFORMATION -->
 
-<section class="fp-panel">
+    <section class="fp-panel">
 
-<h2>Personal Information</h2>
+      <h2>Personal Information</h2>
 
-<div class="fp-grid">
+      <div class="fp-grid">
 
+        <div class="fp-field">
 
-<div class="fp-field">
+          <label for="firstName">First Name *</label>
 
-<label for="firstName">First Name *</label>
+          <input id="firstName"
+            name="firstName"
+            required
+            maxlength="100"
+            autocomplete="given-name">
 
-<input
-  id="firstName"
-  name="firstName"
-  required
-  maxlength="100"
-  autocomplete="given-name">
+        </div>
 
-</div>
 
+        <div class="fp-field">
 
-<div class="fp-field">
+          <label for="lastName">Last Name *</label>
 
-<label for="lastName">Last Name *</label>
+          <input id="lastName"
+            name="lastName"
+            required
+            maxlength="100"
+            autocomplete="family-name">
 
-<input
-  id="lastName"
-  name="lastName"
-  required
-  maxlength="100"
-  autocomplete="family-name">
+        </div>
 
-</div>
 
+        <div class="fp-field">
 
-<div class="fp-field">
+          <label for="nationality">Nationality *</label>
 
-<label for="nationality">Nationality *</label>
+          <input id="nationality"
+            name="nationality"
+            required
+            maxlength="100"
+            placeholder="Your nationality">
 
-<input
-  id="nationality"
-  name="nationality"
-  required
-  maxlength="100"
-  placeholder="Your nationality">
+        </div>
 
-</div>
 
+        <div class="fp-field">
 
-<div class="fp-field">
+          <label for="email">Pilot Email Address *</label>
 
-<label for="email">Pilot Email Address *</label>
+          <input id="email"
+            name="email"
+            type="email"
+            required
+            maxlength="254"
+            autocomplete="email">
 
-<input
-  id="email"
-  name="email"
-  type="email"
-  required
-  maxlength="254"
-  autocomplete="email">
+        </div>
 
-</div>
 
+        <div class="fp-field">
 
-<div class="fp-field">
+          <label for="licenceNumber">Pilot Licence Number *</label>
 
-<label for="licenceNumber">Pilot Licence Number *</label>
+          <input id="licenceNumber"
+            name="licenceNumber"
+            required
+            maxlength="100">
 
-<input
-  id="licenceNumber"
-  name="licenceNumber"
-  required
-  maxlength="100">
+        </div>
 
-</div>
 
+        <div class="fp-field">
 
-<div class="fp-field">
+          <label for="licenceCountry">Licence Issuing Country *</label>
 
-<label for="licenceCountry">Licence Issuing Country *</label>
+          <input id="licenceCountry"
+            name="licenceCountry"
+            required
+            maxlength="100">
 
-<input
-  id="licenceCountry"
-  name="licenceCountry"
-  required
-  maxlength="100">
+        </div>
 
-</div>
+      </div>
 
-</div>
+    </section>
 
-</section>
 
+    <!-- FLIGHT INFORMATION -->
 
-<!-- FLIGHT INFORMATION -->
+    <section class="fp-panel">
 
-<section class="fp-panel">
+      <h2>Flight Information</h2>
 
-<h2>Flight Information</h2>
+      <div class="fp-grid">
 
-<div class="fp-grid">
+        <fieldset class="fp-flight fp-full">
 
+          <legend>Flight Type *</legend>
 
-<fieldset class="fp-flight fp-full">
+          <div class="fp-choices">
 
-<legend>Flight Type *</legend>
+            <label>
 
-<div class="fp-choices">
+              <input type="radio"
+                name="flightType"
+                value="SOLO"
+                required>
 
-<label>
+              Solo
 
-<input
-  type="radio"
-  name="flightType"
-  value="SOLO"
-  required>
+            </label>
 
-Solo
+            <label>
 
-</label>
+              <input type="radio"
+                name="flightType"
+                value="TANDEM"
+                required>
 
+              Tandem
 
-<label>
+            </label>
 
-<input
-  type="radio"
-  name="flightType"
-  value="TANDEM"
-  required>
+          </div>
 
-Tandem
+        </fieldset>
 
-</label>
 
-</div>
+        <div class="fp-field fp-full">
 
-</fieldset>
+          <label for="location">Flying Location *</label>
 
+          <input id="location"
+            name="location"
+            placeholder="Enter proposed flying site"
+            required
+            maxlength="150">
 
-<div class="fp-field fp-full">
+        </div>
 
-<label for="location">Flying Location *</label>
 
-<input
-  id="location"
-  name="location"
-  placeholder="Enter proposed flying site"
-  required
-  maxlength="150">
+        <div class="fp-field">
 
-</div>
+          <label for="flightFrom">Valid From *</label>
 
+          <input type="date"
+            id="flightFrom"
+            name="flightFrom"
+            required>
 
-<div class="fp-field">
+        </div>
 
-<label for="flightFrom">Valid From *</label>
 
-<input
-  type="date"
-  id="flightFrom"
-  name="flightFrom"
-  required>
+        <div class="fp-field">
 
-</div>
+          <label for="flightUntil">Valid Until *</label>
 
+          <input type="date"
+            id="flightUntil"
+            name="flightUntil"
+            required>
 
-<div class="fp-field">
+        </div>
 
-<label for="flightUntil">Valid Until *</label>
+      </div>
 
-<input
-  type="date"
-  id="flightUntil"
-  name="flightUntil"
-  required>
+    </section>
 
-</div>
 
-</div>
+    <!-- REQUIRED DOCUMENTS -->
 
-</section>
+    <section class="fp-panel">
 
+      <h2>Required Documents & Equipment</h2>
 
-<!-- REVIEW REQUEST -->
+      <div class="fp-grid">
 
-<section class="fp-panel">
 
-<h2>Review request</h2>
+        <div class="fp-field fp-full">
 
+          <label for="identityDocument">
 
-<div class="fp-choices">
+            Passport / National ID *
 
+          </label>
 
-<label>
+          <input type="file"
+            id="identityDocument"
+            name="identityDocument"
+            accept="image/jpeg,image/png,application/pdf"
+            required>
 
-<input
-  type="radio"
-  name="route"
-  value="FEDERATION"
-  checked
-  required>
+          <small>
+            Upload your passport or national ID.
+            JPG, PNG or PDF. Maximum 5 MB.
+          </small>
 
-Federation review
+        </div>
 
-</label>
 
+        <div class="fp-field fp-full">
 
-<label>
+          <label for="licenceDocument">
 
-<input
-  type="radio"
-  name="route"
-  value="OPERATOR"
-  required>
+            Pilot Licence *
 
-Operator review
+          </label>
 
-</label>
+          <input type="file"
+            id="licenceDocument"
+            name="licenceDocument"
+            accept="image/jpeg,image/png,application/pdf"
+            required>
 
-</div>
+          <small>
+            Upload a clear copy of your pilot licence.
+            JPG, PNG or PDF. Maximum 5 MB.
+          </small>
 
+        </div>
 
-<div class="fp-grid" id="operatorFields" hidden>
 
+        <div class="fp-field fp-full">
 
-<div class="fp-field">
+          <label for="paragliderDocument">
 
-<label for="operatorName">
+            Paraglider Photo *
 
-Operator / Company Name *
+          </label>
 
-</label>
+          <input type="file"
+            id="paragliderDocument"
+            name="paragliderDocument"
+            accept="image/jpeg,image/png"
+            required>
 
-<input
-  id="operatorName"
-  name="operatorName"
-  maxlength="200"
-  placeholder="Enter company name"
-  autocomplete="organization">
+          <small>
+            Upload a photo of the paraglider you intend to fly.
+            JPG or PNG. Maximum 5 MB.
+          </small>
 
-</div>
+        </div>
 
 
-<div class="fp-field">
+        <div class="fp-field">
 
-<label for="operatorEmail">
+          <label for="manufacturer">
 
-Operator Email Address *
+            Paraglider Manufacturer *
 
-</label>
+          </label>
 
-<input
-  id="operatorEmail"
-  name="operatorEmail"
-  type="email"
-  maxlength="254"
-  placeholder="operator@example.com">
+          <input id="manufacturer"
+            name="manufacturer"
+            maxlength="100"
+            placeholder="e.g. Ozone, Niviuk, Skywalk"
+            required>
 
-</div>
+        </div>
 
-</div>
 
+        <div class="fp-field">
 
-<p class="fp-message">
+          <label for="model">
 
-If your operator is verified and active in the GPF registry,
-your verified request will be sent to that operator.
+            Paraglider Model *
 
-Otherwise the federation will review it.
+          </label>
 
-Operator approval does not require a second federation approval.
+          <input id="model"
+            name="model"
+            maxlength="100"
+            placeholder="Enter glider model"
+            required>
 
-</p>
+        </div>
 
-</section>
 
+        <div class="fp-field fp-full">
 
-<!-- ACKNOWLEDGEMENT -->
+          <label for="serialNumber">
 
-<section class="fp-panel">
+            Paraglider Serial Number *
 
+          </label>
 
-<label class="fp-check">
+          <input id="serialNumber"
+            name="serialNumber"
+            maxlength="100"
+            placeholder="Enter serial number"
+            required>
 
-<input
-  type="checkbox"
-  name="acknowledged"
-  value="yes"
-  required>
+        </div>
 
+      </div>
 
-<span>
 
-I confirm that the supplied information is accurate.
+      <p class="fp-message">
 
-I understand that consent does not replace any other applicable flight requirements.
+        Your files are not public. Access is restricted
+        to authorized federation reviewers and, if assigned,
+        the verified operator using the protected review link.
 
-My registration details will be processed by the federation and,
-where applicable, the selected verified operator for application review
-and consent administration.
+        <span id="retentionNotice"></span>
 
-Contact the federation for information about personal data processing.
+        <a id="privacyLink"
+          hidden
+          target="_blank"
+          rel="noopener noreferrer">
 
-</span>
+          Privacy notice
 
+        </a>
 
-</label>
+      </p>
 
-</section>
+    </section>
 
 
-<!-- SECURITY CHECK -->
+    <!-- REVIEW REQUEST -->
 
-<div
-  class="cf-turnstile"
-  data-sitekey="0x4AAAAAAG_oPWfycGWD5Q4H"
-  data-action="gpf_register"
-  data-theme="dark">
+    <section class="fp-panel">
 
-</div>
+      <h2>Review Request</h2>
 
+      <div class="fp-choices">
 
-<!-- SUBMIT APPLICATION -->
+        <label>
 
-<div class="fp-submit">
+          <input type="radio"
+            name="route"
+            value="FEDERATION"
+            checked
+            required>
 
-<span class="fp-required">
+          Federation review
 
-* Required fields
+        </label>
 
-</span>
+        <label>
 
+          <input type="radio"
+            name="route"
+            value="OPERATOR"
+            required>
 
-<button id="submitApplication" type="submit" disabled>
+          Operator review
 
-Submit Application →
+        </label>
 
-</button>
+      </div>
 
-</div>
 
+      <div class="fp-grid"
+        id="operatorFields"
+        hidden>
 
-<p
-  class="fp-message"
-  id="applicationMessage"
-  role="status"
-  aria-live="polite">
 
-Checking registration service…
+        <div class="fp-field">
 
-</p>
+          <label for="operatorName">
 
+            Operator / Company Name *
 
-</form>
+          </label>
+
+          <input id="operatorName"
+            name="operatorName"
+            maxlength="200"
+            placeholder="Enter company name"
+            autocomplete="organization">
+
+        </div>
+
+
+        <div class="fp-field">
+
+          <label for="operatorEmail">
+
+            Operator Email Address *
+
+          </label>
+
+          <input id="operatorEmail"
+            name="operatorEmail"
+            type="email"
+            maxlength="254"
+            placeholder="operator@example.com">
+
+        </div>
+
+      </div>
+
+
+      <p class="fp-message">
+
+        If your operator is verified and active in the GPF registry,
+        your verified request will be sent to that operator.
+
+        Otherwise the federation will review it.
+
+        Operator approval does not require a second federation approval.
+
+      </p>
+
+    </section>
+
+
+    <!-- DECLARATION -->
+
+    <section class="fp-panel">
+
+      <label class="fp-check">
+
+        <input type="checkbox"
+          name="acknowledged"
+          value="yes"
+          required>
+
+        <span>
+
+          I confirm that the supplied information and documents
+          are accurate and relate to the equipment I intend to use.
+
+          I understand that consent does not replace any other
+          applicable flight requirements.
+
+          My registration details and documents will be processed
+          by the federation and, where applicable, the verified
+          operator assigned to my application, for application
+          review and consent administration.
+
+          Please refer to the privacy notice for information
+          about personal data processing.
+
+        </span>
+
+      </label>
+
+    </section>
+
+
+    <!-- CLOUDFLARE SECURITY -->
+
+    <div class="cf-turnstile"
+
+      data-sitekey="0x4AAAAAAG_oPWfycGWD5Q4H"
+
+      data-action="gpf_register"
+
+      data-theme="dark">
+
+    </div>
+
+
+    <!-- SUBMIT -->
+
+    <div class="fp-submit">
+
+      <span class="fp-required">
+
+        * Required fields
+
+      </span>
+
+      <button id="submitApplication"
+        type="submit"
+        disabled>
+
+        Submit Application →
+
+      </button>
+
+    </div>
+
+
+    <p class="fp-message"
+
+      id="applicationMessage"
+
+      role="status"
+
+      aria-live="polite">
+
+      Checking registration service…
+
+    </p>
+
+  </form>
 
 </main>
 
 
 <footer class="site-footer">
 
-<div class="container">
+  <div class="container">
 
-<strong>
+    <strong>
 
-Georgian Paragliding Federation
+      Georgian Paragliding Federation
 
-</strong>
+    </strong>
 
+    <p>
 
-<p>
+      <a href="contact.html">
 
-<a href="contact.html">
+        Contact the Federation
 
-Contact the Federation
+      </a>
 
-</a>
+    </p>
 
-</p>
-
-</div>
+  </div>
 
 </footer>
 
@@ -935,88 +899,73 @@ Contact the Federation
 
   "use strict";
 
+  const API_CONFIGURED=true;
 
-  const API_CONFIGURED = true;
-
-
-  const API_BASE =
+  const API_BASE=
     "https://gpf-pilot-api.magda1-karkusashvili.workers.dev";
 
-
-  const form =
+  const form=
     document.getElementById("foreignPilotForm");
 
-
-  const button =
+  const button=
     document.getElementById("submitApplication");
 
-
-  const message =
+  const message=
     document.getElementById("applicationMessage");
 
-
-  const from =
+  const from=
     document.getElementById("flightFrom");
 
-
-  const until =
+  const until=
     document.getElementById("flightUntil");
 
+  let submitting=false;
 
-  let submitting = false;
+  let ready=false;
 
-  let ready = false;
-
-
-  const operatorFields =
+  const operatorFields=
     document.getElementById("operatorFields");
 
-
-  const operatorName =
+  const operatorName=
     document.getElementById("operatorName");
 
-
-  const operatorEmail =
+  const operatorEmail=
     document.getElementById("operatorEmail");
 
 
   function updateRoute(){
 
-    const isOperator =
-      form.elements.route.value === "OPERATOR";
+    const isOperator=
 
+      form.elements.route.value==="OPERATOR";
 
-    operatorFields.style.display =
-      isOperator ? "grid" : "none";
+    operatorFields.style.display=
 
+      isOperator?"grid":"none";
 
-    operatorFields.hidden =
-      !isOperator;
+    operatorFields.hidden=!isOperator;
 
+    operatorName.disabled=
 
-    operatorName.disabled =
-      operatorEmail.disabled =
-      !isOperator;
+      operatorEmail.disabled=!isOperator;
 
+    operatorName.required=
 
-    operatorName.required =
-      operatorEmail.required =
-      isOperator;
+      operatorEmail.required=isOperator;
 
   }
 
 
-  form.querySelectorAll('[name="route"]').forEach(el =>
+  form.querySelectorAll('[name="route"]')
 
-    el.addEventListener("change",updateRoute)
-
-  );
-
+    .forEach(el=>
+      el.addEventListener("change",updateRoute)
+    );
 
   updateRoute();
 
 
-  const parts = new Intl.DateTimeFormat("en-CA",{
+  const parts=new Intl.DateTimeFormat("en-CA",{
 
     timeZone:"Asia/Tbilisi",
 
@@ -1029,29 +978,28 @@ Contact the Federation
   }).formatToParts(new Date());
 
 
-  const part = type =>
+  const part=type=>
+
     parts.find(p=>p.type===type).value;
 
 
-  const today =
+  const today=
+
     part("year")+"-"+part("month")+"-"+part("day");
 
 
-  from.min = today;
+  from.min=today;
 
-  until.min = today;
+  until.min=today;
 
 
   from.addEventListener("change",()=>{
 
+    until.min=from.value||today;
 
-    until.min =
-      from.value || today;
+    if(until.value&&until.value<until.min){
 
-
-    if(until.value && until.value < until.min){
-
-      until.value = "";
+      until.value="";
 
     }
 
@@ -1060,23 +1008,20 @@ Contact the Federation
 
   function show(text,kind="info"){
 
-    message.textContent = text;
+    message.textContent=text;
 
-    message.dataset.kind = kind;
+    message.dataset.kind=kind;
 
   }
 
 
   async function connect(){
 
-
     if(!API_CONFIGURED)return;
-
 
     try{
 
-
-      const response = await fetch(
+      const response=await fetch(
 
         API_BASE+"/health",
 
@@ -1084,20 +1029,61 @@ Contact the Federation
 
       );
 
+      const data=await response.json();
 
-      const data = await response.json();
 
+      if(
 
-      if(!response.ok||data.registrationEnabled!==true){
+        !response.ok||
+
+        data.registrationEnabled!==true||
+
+        data.documentsReady!==true
+
+      ){
 
         throw new Error("Not ready");
 
       }
 
 
-      ready = true;
+      const privacy=new URL(data.documentPrivacyUrl);
 
-      button.disabled = false;
+
+      if(
+
+        privacy.origin!=="https://paraglidingfederation.ge"&&
+
+        privacy.origin!=="https://www.paraglidingfederation.ge"
+
+      ){
+
+        throw new Error("Privacy notice unavailable");
+
+      }
+
+
+      const link=document.getElementById("privacyLink");
+
+      link.href=privacy.href;
+
+      link.hidden=false;
+
+
+      document.getElementById("retentionNotice").textContent=
+
+        "The applicable document retention period is "+
+
+        data.documentRetentionDays+
+
+        " days after expiry or a negative decision. "+
+
+        "Unverified uploads are scheduled for deletion after approximately 25 hours.";
+
+
+      ready=true;
+
+      button.disabled=false;
 
 
       show(
@@ -1108,7 +1094,6 @@ Contact the Federation
 
 
     }catch(_){
-
 
       show(
 
@@ -1125,33 +1110,120 @@ Contact the Federation
 
   form.addEventListener("submit",async event=>{
 
-
     event.preventDefault();
 
 
-    if(!ready||submitting||!form.reportValidity())return;
+    if(
+
+      !ready||
+
+      submitting||
+
+      !form.reportValidity()
+
+    )return;
 
 
-    const data =
-      Object.fromEntries(new FormData(form));
+    const payload=new FormData(form);
+
+
+    const data=Object.fromEntries(
+
+      [...payload].filter(([,v])=>
+        typeof v==="string"
+      )
+
+    );
 
 
     for(const key of Object.keys(data)){
 
-      data[key] = String(data[key]).trim();
+      data[key]=String(data[key]).trim();
+
+    }
+
+
+    const documentFields=[
+
+      "identityDocument",
+
+      "licenceDocument",
+
+      "paragliderDocument"
+
+    ];
+
+
+    for(const field of documentFields){
+
+      const file=payload.get(field);
+
+
+      const allowed=
+
+        field==="paragliderDocument"?
+
+        [
+
+          "image/jpeg",
+
+          "image/png"
+
+        ]:
+
+        [
+
+          "image/jpeg",
+
+          "image/png",
+
+          "application/pdf"
+
+        ];
+
+
+      if(
+
+        !(file instanceof File)||
+
+        file.size<1||
+
+        file.size>5*1024*1024||
+
+        !allowed.includes(file.type)
+
+      ){
+
+        show(
+
+          "Upload all three documents in the accepted formats (max 5 MB each).",
+
+          "error"
+
+        );
+
+        return;
+
+      }
 
     }
 
 
     if(
 
-      data.flightFrom < today ||
+      data.flightFrom<today||
 
-      data.flightUntil < data.flightFrom
+      data.flightUntil<data.flightFrom
 
     ){
 
-      show("Please check the requested flight dates.","error");
+      show(
+
+        "Please check the requested flight dates.",
+
+        "error"
+
+      );
 
       return;
 
@@ -1160,9 +1232,11 @@ Contact the Federation
 
     if(
 
-      data.route==="OPERATOR" &&
+      data.route==="OPERATOR"&&
 
-      data.email.toLowerCase()===data.operatorEmail.toLowerCase()
+      data.email.toLowerCase()===
+
+      data.operatorEmail.toLowerCase()
 
     ){
 
@@ -1179,32 +1253,51 @@ Contact the Federation
     }
 
 
-    data.turnstileToken =
-      data["cf-turnstile-response"] || "";
+    data.turnstileToken=
+
+      data["cf-turnstile-response"]||"";
 
 
-    delete data["cf-turnstile-response"];
+    payload.delete("cf-turnstile-response");
+
+
+    payload.set(
+
+      "turnstileToken",
+
+      data.turnstileToken
+
+    );
 
 
     if(!data.turnstileToken){
 
-      show("Complete the security check first.","error");
+      show(
+
+        "Complete the security check first.",
+
+        "error"
+
+      );
 
       return;
 
     }
 
 
-    submitting = true;
+    submitting=true;
 
-    button.disabled = true;
+    button.disabled=true;
 
 
-    show("Submitting your application…");
+    show(
+
+      "Uploading your documents and submitting your application…"
+
+    );
 
 
     try{
-
 
       const response=await fetch(
 
@@ -1214,27 +1307,21 @@ Contact the Federation
 
           method:"POST",
 
-          headers:{
-
-            "Content-Type":"application/json"
-
-          },
-
-          body:JSON.stringify(data)
+          body:payload
 
         }
 
       );
 
 
-      const result = await response.json();
+      const result=await response.json();
 
 
       if(
 
-        !response.ok ||
+        !response.ok||
 
-        result.status!=="PENDING_EMAIL" ||
+        result.status!=="PENDING_EMAIL"||
 
         !result.applicationId
 
@@ -1242,7 +1329,7 @@ Contact the Federation
 
         throw new Error(
 
-          result.error || "Application was not accepted"
+          result.error||"Application was not accepted"
 
         );
 
@@ -1251,16 +1338,16 @@ Contact the Federation
 
       form.reset();
 
-
       updateRoute();
 
-
-      until.min = today;
+      until.min=today;
 
 
       show(
 
-        "Application "+result.applicationId+
+        "Application "+
+
+        result.applicationId+
 
         " received. Check your email shortly to verify your address. No consent has been granted yet.",
 
@@ -1271,10 +1358,9 @@ Contact the Federation
 
     }catch(error){
 
-
       show(
 
-        error.message ||
+        error.message||
 
         "Your submission could not be confirmed. Please contact the Federation before submitting again.",
 
@@ -1285,9 +1371,7 @@ Contact the Federation
 
     }finally{
 
-
-      submitting = false;
-
+      submitting=false;
 
       if(window.turnstile){
 
@@ -1295,23 +1379,18 @@ Contact the Federation
 
       }
 
-
-      button.disabled = !ready;
-
+      button.disabled=!ready;
 
     }
-
 
   });
 
 
   connect();
 
-
 })();
 
 </script>
-
 
 </body>
 
