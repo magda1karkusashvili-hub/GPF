@@ -1,8 +1,6 @@
-
 /* GPF — Unified Website Design */
 
 (() => {
-
     "use strict";
 
     function init() {
@@ -12,27 +10,19 @@
         /* Animated mountain background */
 
         if (!document.querySelector('link[href*="gpf-world.css"]')) {
-
             const css = document.createElement("link");
-
             css.rel = "stylesheet";
             css.href = "/gpf-world.css";
-
             document.head.appendChild(css);
-
         }
 
         if (
             !document.querySelector(".gpf-world") &&
             !document.querySelector('script[src*="gpf-world.js"]')
         ) {
-
             const script = document.createElement("script");
-
             script.src = "/gpf-world.js";
-
             document.body.appendChild(script);
-
         }
 
         /* Unified design */
@@ -80,29 +70,22 @@
                 background: rgba(9,23,39,.9) !important;
             }
 
-            /* Glass header */
+            /* Header */
 
             .gpf-shared-header {
                 position: sticky !important;
                 top: 10px !important;
                 z-index: 100 !important;
-
                 width: calc(100% - 40px);
                 max-width: 1550px;
-
                 margin: 12px auto !important;
                 padding: 0 !important;
-
                 border: 1px solid rgba(255,255,255,.18);
                 border-radius: 20px;
-
                 background: rgba(12,26,45,.84) !important;
-
                 backdrop-filter: blur(22px);
                 -webkit-backdrop-filter: blur(22px);
-
                 box-shadow: 0 12px 45px rgba(0,0,0,.22);
-
                 box-sizing: border-box;
                 overflow: visible !important;
             }
@@ -112,9 +95,7 @@
                 justify-content: space-between;
                 align-items: center;
                 gap: 20px;
-
                 padding: 15px 26px;
-
                 border-bottom: 1px solid rgba(255,255,255,.09);
             }
 
@@ -122,24 +103,19 @@
                 display: flex;
                 align-items: center;
                 gap: 13px;
-
                 color: white !important;
                 text-decoration: none !important;
-
                 min-width: 0;
             }
 
             .gpf-shared-logo {
                 display: block;
-
                 width: 52px;
                 height: 52px;
                 padding: 4px;
-
                 object-fit: contain;
                 background: white;
                 border-radius: 12px;
-
                 flex-shrink: 0;
             }
 
@@ -152,7 +128,6 @@
 
             .gpf-shared-name small {
                 display: block;
-
                 color: #a9c4db;
                 font-size: 11px;
                 font-weight: 400;
@@ -165,19 +140,17 @@
                 direction: ltr;
             }
 
+            /* Language selector */
+
             .gpf-shared-header .gpf-language-bar {
                 position: static !important;
                 inset: auto !important;
-
                 display: flex;
                 align-items: center;
                 gap: 8px;
-
                 padding: 0 !important;
                 margin: 0 !important;
-
                 width: auto;
-
                 border: 0;
                 background: transparent !important;
             }
@@ -185,15 +158,11 @@
             .gpf-shared-header #gpf-language {
                 width: auto;
                 min-width: 120px;
-
                 padding: 9px 12px;
-
                 color: white;
-
                 background: rgba(255,255,255,.07) !important;
                 border: 1px solid rgba(255,255,255,.16);
                 border-radius: 9px;
-
                 font-size: 12px;
             }
 
@@ -201,6 +170,8 @@
                 background: #14283e;
                 color: white;
             }
+
+            /* Social media */
 
             .gpf-shared-social {
                 display: flex;
@@ -211,15 +182,11 @@
             .gpf-shared-social a {
                 display: grid;
                 place-items: center;
-
                 width: 34px;
                 height: 34px;
-
                 color: white !important;
-
                 border-radius: 9px;
                 text-decoration: none !important;
-
                 transition: .2s;
             }
 
@@ -238,17 +205,14 @@
             .gpf-shared-nav-wrap {
                 display: flex;
                 justify-content: center;
-
                 padding: 10px 22px;
             }
 
             .gpf-shared-menu {
                 display: flex;
                 flex-wrap: wrap;
-
                 justify-content: center;
                 align-items: center;
-
                 gap: 5px;
                 width: 100%;
             }
@@ -258,20 +222,14 @@
                 display: flex;
                 align-items: center;
                 gap: 7px;
-
                 padding: 12px 13px;
-
                 color: #e6eef7 !important;
-
                 font-size: 13px;
                 font-weight: 500;
-
                 border-radius: 9px;
                 border: 0;
-
                 background: transparent;
                 text-decoration: none !important;
-
                 cursor: pointer;
                 transition: .2s;
             }
@@ -306,33 +264,24 @@
 
             .gpf-shared-dropdown-panel {
                 position: absolute;
-
                 top: calc(100% + 12px);
                 inset-inline-start: 0;
-
                 min-width: 270px;
                 padding: 9px;
-
                 background: #14283e;
-
                 border: 1px solid rgba(255,255,255,.16);
                 border-radius: 14px;
-
                 box-shadow: 0 18px 45px rgba(0,0,0,.35);
             }
 
             .gpf-shared-dropdown-panel a,
             .gpf-shared-pending {
                 display: block;
-
                 padding: 13px 12px;
-
                 color: #e6eef7 !important;
                 font-size: 13px;
-
                 border-radius: 8px;
                 text-decoration: none !important;
-
                 white-space: normal;
             }
 
@@ -351,15 +300,17 @@
                 font-size: 11px;
             }
 
+            /* Booking button */
+
             .gpf-shared-menu .gpf-book {
                 margin-inline-start: 8px;
-
                 padding: 12px 20px;
-
                 border-radius: 10px;
-
-                background: linear-gradient(135deg,#d0ecff,#90c9ee);
-
+                background: linear-gradient(
+                    135deg,
+                    #d0ecff,
+                    #90c9ee
+                );
                 color: #10253c !important;
                 font-weight: 700;
             }
@@ -378,10 +329,8 @@
 
                 .gpf-shared-header {
                     top: 5px !important;
-
                     width: calc(100% - 16px);
                     margin: 6px auto !important;
-
                     border-radius: 15px;
                 }
 
@@ -413,18 +362,14 @@
                     display: flex;
                     justify-content: flex-end;
                     flex-wrap: wrap;
-
                     padding: 9px 12px;
                 }
 
                 #gpf-shared-menu-toggle {
                     display: inline-flex;
-
                     padding: 9px 14px;
                     min-height: 38px;
-
                     color: white;
-
                     background: rgba(255,255,255,.05);
                     border: 1px solid rgba(255,255,255,.16);
                     border-radius: 9px;
@@ -432,16 +377,12 @@
 
                 .gpf-shared-menu {
                     display: none;
-
                     width: 100%;
-
                     max-height: 55vh;
                     overflow-y: auto;
-
                     flex-direction: column;
                     align-items: stretch;
                     justify-content: flex-start;
-
                     padding-top: 10px;
                 }
 
@@ -459,9 +400,7 @@
                     position: static;
                     width: 100%;
                     min-width: 0;
-
                     box-shadow: none;
-
                     background: rgba(255,255,255,.04);
                     box-sizing: border-box;
                 }
@@ -472,6 +411,8 @@
                 }
 
             }
+
+            /* Print */
 
             @media print {
 
@@ -499,7 +440,8 @@
 
         const header = document.createElement("header");
 
-        header.className = "site-header gpf-shared-header";
+        header.className =
+            "site-header gpf-shared-header";
 
         header.innerHTML = `
 
@@ -531,7 +473,10 @@
 
                     <div class="gpf-language-bar">
 
-                        <span id="gpf-shared-flag" aria-hidden="true">
+                        <span
+                            id="gpf-shared-flag"
+                            aria-hidden="true"
+                        >
                             🇬🇪
                         </span>
 
@@ -539,13 +484,11 @@
                             id="gpf-language"
                             aria-label="აირჩიეთ ენა"
                         >
-
                             <option value="ka">ქართული</option>
                             <option value="en">English</option>
                             <option value="fr">Français</option>
                             <option value="ar">العربية</option>
                             <option value="zh">中文</option>
-
                         </select>
 
                     </div>
@@ -558,14 +501,14 @@
                             rel="noopener noreferrer"
                             aria-label="Facebook"
                         >
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
 
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path
                                     fill="currentColor"
                                     d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.7 0-4.2 1.6-4.2 4.3V10H8v3h2.6v8H14z"
                                 />
-
                             </svg>
+
                         </a>
 
                         <a
@@ -583,9 +526,19 @@
                                 aria-hidden="true"
                             >
 
-                                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                                <rect
+                                    x="3"
+                                    y="3"
+                                    width="18"
+                                    height="18"
+                                    rx="5"
+                                />
 
-                                <circle cx="12" cy="12" r="4"/>
+                                <circle
+                                    cx="12"
+                                    cy="12"
+                                    r="4"
+                                />
 
                                 <circle
                                     cx="17.5"
@@ -624,29 +577,44 @@
                     aria-label="მთავარი მენიუ"
                 >
 
-                    <a href="/index.html" data-label="home" data-no-translate>
+                    <a
+                        href="/index.html"
+                        data-label="home"
+                        data-no-translate
+                    >
                         მთავარი
                     </a>
+
+                    <!-- Federation -->
 
                     <details class="gpf-shared-dropdown">
 
                         <summary>
-                            <span data-label="federation" data-no-translate>
+                            <span
+                                data-label="federation"
+                                data-no-translate
+                            >
                                 ფედერაცია
                             </span>
                         </summary>
 
                         <div class="gpf-shared-dropdown-panel">
 
-                            <a href="/about.html" data-label="about" data-no-translate>
+                            <a href="/about.html"
+                               data-label="about"
+                               data-no-translate>
                                 ჩვენ შესახებ
                             </a>
 
-                            <a href="/news.html" data-label="news" data-no-translate>
+                            <a href="/news.html"
+                               data-label="news"
+                               data-no-translate>
                                 სიახლეები
                             </a>
 
-                            <a href="/document.html" data-label="documents" data-no-translate>
+                            <a href="/document.html"
+                               data-label="documents"
+                               data-no-translate>
                                 დოკუმენტები
                             </a>
 
@@ -654,29 +622,42 @@
 
                     </details>
 
+                    <!-- Flying in Georgia -->
+
                     <details class="gpf-shared-dropdown">
 
                         <summary>
-                            <span data-label="flying" data-no-translate>
+                            <span
+                                data-label="flying"
+                                data-no-translate
+                            >
                                 ფრენა საქართველოში
                             </span>
                         </summary>
 
                         <div class="gpf-shared-dropdown-panel">
 
-                            <a href="/airspaces.html" data-label="airspaces" data-no-translate>
+                            <a href="/airspaces.html"
+                               data-label="airspaces"
+                               data-no-translate>
                                 საჰაერო სივრცეები
                             </a>
 
-                            <a href="/Needtoknow.html" data-label="info" data-no-translate>
+                            <a href="/Needtoknow.html"
+                               data-label="info"
+                               data-no-translate>
                                 საჭირო ინფორმაცია
                             </a>
 
-                            <a href="/index.html#locations" data-label="locations" data-no-translate>
+                            <a href="/index.html#locations"
+                               data-label="locations"
+                               data-no-translate>
                                 საფრენი ადგილები
                             </a>
 
-                            <a href="/pilots.html" data-label="pilots" data-no-translate>
+                            <a href="/pilots.html"
+                               data-label="pilots"
+                               data-no-translate>
                                 გაიცანი ჩვენი პილოტები
                             </a>
 
@@ -684,43 +665,54 @@
 
                     </details>
 
+                    <!-- Digital services -->
+
                     <details class="gpf-shared-dropdown">
 
                         <summary>
-                            <span data-label="services" data-no-translate>
+                            <span
+                                data-label="services"
+                                data-no-translate
+                            >
                                 ციფრული სერვისები
                             </span>
                         </summary>
 
                         <div class="gpf-shared-dropdown-panel">
 
-                            <a href="/active-licenses.html" data-label="licenses" data-no-translate>
+                            <a href="/active-licenses.html"
+                               data-label="licenses"
+                               data-no-translate>
                                 პილოტების ლიცენზიები
                             </a>
 
-                            <span class="gpf-shared-pending" aria-disabled="true">
-
-                                <span data-label="foreign" data-no-translate>
-                                    უცხოელი პილოტების რეგისტრაცია
-                                </span>
-
-                                <small data-label="upcoming" data-no-translate>
-                                    მზადების პროცესში
-                                </small>
-
-                            </span>
+                            <a href="/foreign-pilot-registration.html"
+                               data-label="foreign"
+                               data-no-translate>
+                                უცხოელი პილოტების რეგისტრაცია
+                            </a>
 
                         </div>
 
                     </details>
 
-                    <a href="/gallery.html" data-label="gallery" data-no-translate>
+                    <!-- Gallery -->
+
+                    <a href="/gallery.html"
+                       data-label="gallery"
+                       data-no-translate>
                         გალერეა
                     </a>
 
-                    <a href="/contact.html" data-label="contact" data-no-translate>
+                    <!-- Contact -->
+
+                    <a href="/contact.html"
+                       data-label="contact"
+                       data-no-translate>
                         კონტაქტი
                     </a>
+
+                    <!-- Book your flight -->
 
                     <a
                         href="/BookYourFlight.html"
@@ -740,20 +732,14 @@
         /* Preserve existing language selector */
 
         if (oldLanguage) {
-
             header.querySelector("#gpf-language")
                 .replaceWith(oldLanguage);
-
         }
 
         if (oldHeader) {
-
             oldHeader.replaceWith(header);
-
         } else {
-
             document.body.prepend(header);
-
         }
 
         /* Current page */
@@ -772,9 +758,7 @@
                 filename.toLowerCase() === page.toLowerCase() &&
                 !url.hash
             ) {
-
                 link.setAttribute("aria-current", "page");
-
             }
 
         });
@@ -794,9 +778,7 @@
                 dropdowns.forEach(other => {
 
                     if (dropdown !== other) {
-
                         other.open = false;
-
                     }
 
                 });
@@ -805,7 +787,9 @@
 
         });
 
-        const menu = header.querySelector("#gpf-shared-menu");
+        const menu = header.querySelector(
+            "#gpf-shared-menu"
+        );
 
         const toggle = header.querySelector(
             "#gpf-shared-menu-toggle"
@@ -818,9 +802,7 @@
             toggle.setAttribute("aria-expanded", "false");
 
             dropdowns.forEach(item => {
-
                 item.open = false;
-
             });
 
         }
@@ -839,17 +821,13 @@
         document.addEventListener("click", event => {
 
             if (!header.contains(event.target)) {
-
                 closeMenu();
-
             }
 
             dropdowns.forEach(item => {
 
                 if (!item.contains(event.target)) {
-
                     item.open = false;
-
                 }
 
             });
@@ -859,9 +837,7 @@
         menu.addEventListener("click", event => {
 
             if (event.target.closest("a")) {
-
                 closeMenu();
-
             }
 
         });
@@ -869,14 +845,12 @@
         document.addEventListener("keydown", event => {
 
             if (event.key === "Escape") {
-
                 closeMenu();
-
             }
 
         });
 
-        /* Language translations */
+        /* Multilingual navigation */
 
         const keys = [
             "menu",
@@ -1026,34 +1000,38 @@
 
             header.querySelector(
                 "#gpf-shared-flag"
-            ).textContent = flags[language] || flags.ka;
+            ).textContent =
+                flags[language] || flags.ka;
 
-            header.querySelectorAll("[data-label]").forEach(element => {
+            header.querySelectorAll("[data-label]")
+                .forEach(element => {
 
-                const index = keys.indexOf(
-                    element.dataset.label
-                );
+                    const index = keys.indexOf(
+                        element.dataset.label
+                    );
 
-                if (index >= 0) {
+                    if (index >= 0) {
+                        element.textContent = text[index];
+                    }
 
-                    element.textContent = text[index];
+                });
 
-                }
+            header.querySelectorAll('a[href^="/"]')
+                .forEach(link => {
 
-            });
+                    const url = new URL(link.href);
 
-            header.querySelectorAll('a[href^="/"]').forEach(link => {
+                    url.searchParams.set(
+                        "lang",
+                        translations[language] ? language : "ka"
+                    );
 
-                const url = new URL(link.href);
+                    link.href =
+                        url.pathname +
+                        url.search +
+                        url.hash;
 
-                url.searchParams.set(
-                    "lang",
-                    translations[language] ? language : "ka"
-                );
-
-                link.href = url.pathname + url.search + url.hash;
-
-            });
+                });
 
         }
 
@@ -1089,7 +1067,10 @@
 
     if (document.readyState === "loading") {
 
-        document.addEventListener("DOMContentLoaded", init);
+        document.addEventListener(
+            "DOMContentLoaded",
+            init
+        );
 
     } else {
 
