@@ -134,6 +134,12 @@ body{
   outline-offset:2px;
 }
 
+.fp-field input[readonly]{
+  opacity:.8;
+  cursor:default;
+  background:rgba(12,29,43,.78);
+}
+
 .fp-field input::placeholder{
   color:#9bb3c5;
 }
@@ -321,11 +327,8 @@ body{
 
       <a href="active-licenses.html">Pilot Licences</a>
 
-      <a href="foreign-pilot-registration.html"
-        aria-current="page">
-
+      <a href="foreign-pilot-registration.html" aria-current="page">
         Foreign Pilot Registration
-
       </a>
 
       <a href="contact.html">Contact</a>
@@ -336,42 +339,34 @@ body{
 
 </header>
 
-
-<main class="fp-page" id="main" data-no-translate>
+<main class="fp-page" id="main" data-no-translate">
 
   <div class="fp-hero">
 
     <h1>Foreign Pilot Registration</h1>
 
     <p>
-
       Planning to fly in Georgia? Submit your pilot information,
       verify your email and request consent from your operator
       or the federation. A confirmed consent does not replace
       any other applicable flight requirements.
-
     </p>
 
     <div class="fp-steps">
 
       <span>1. Pilot Information</span>
-
       <span>2. Flight Information</span>
-
       <span>3. Documents & Equipment</span>
-
       <span>4. Operator Consent</span>
 
     </div>
 
   </div>
 
-
   <form id="foreignPilotForm"
     method="post"
     enctype="multipart/form-data"
     action="https://gpf-pilot-api.magda1-karkusashvili.workers.dev/v1/applications">
-
 
     <!-- PERSONAL INFORMATION -->
 
@@ -393,7 +388,6 @@ body{
 
         </div>
 
-
         <div class="fp-field">
 
           <label for="lastName">Last Name *</label>
@@ -406,7 +400,6 @@ body{
 
         </div>
 
-
         <div class="fp-field">
 
           <label for="nationality">Nationality *</label>
@@ -418,7 +411,6 @@ body{
             placeholder="Your nationality">
 
         </div>
-
 
         <div class="fp-field">
 
@@ -433,7 +425,6 @@ body{
 
         </div>
 
-
         <div class="fp-field">
 
           <label for="licenceNumber">Pilot Licence Number *</label>
@@ -444,7 +435,6 @@ body{
             maxlength="100">
 
         </div>
-
 
         <div class="fp-field">
 
@@ -460,7 +450,6 @@ body{
       </div>
 
     </section>
-
 
     <!-- FLIGHT INFORMATION -->
 
@@ -502,7 +491,6 @@ body{
 
         </fieldset>
 
-
         <div class="fp-field fp-full">
 
           <label for="location">Flying Location *</label>
@@ -515,7 +503,6 @@ body{
 
         </div>
 
-
         <div class="fp-field">
 
           <label for="flightFrom">Valid From *</label>
@@ -526,7 +513,6 @@ body{
             required>
 
         </div>
-
 
         <div class="fp-field">
 
@@ -543,7 +529,6 @@ body{
 
     </section>
 
-
     <!-- REQUIRED DOCUMENTS -->
 
     <section class="fp-panel">
@@ -552,13 +537,10 @@ body{
 
       <div class="fp-grid">
 
-
         <div class="fp-field fp-full">
 
           <label for="identityDocument">
-
             Passport / National ID *
-
           </label>
 
           <input type="file"
@@ -574,13 +556,10 @@ body{
 
         </div>
 
-
         <div class="fp-field fp-full">
 
           <label for="licenceDocument">
-
             Pilot Licence *
-
           </label>
 
           <input type="file"
@@ -596,13 +575,10 @@ body{
 
         </div>
 
-
         <div class="fp-field fp-full">
 
           <label for="paragliderDocument">
-
             Paraglider Photo *
-
           </label>
 
           <input type="file"
@@ -618,13 +594,10 @@ body{
 
         </div>
 
-
         <div class="fp-field">
 
           <label for="manufacturer">
-
             Paraglider Manufacturer *
-
           </label>
 
           <input id="manufacturer"
@@ -635,13 +608,10 @@ body{
 
         </div>
 
-
         <div class="fp-field">
 
           <label for="model">
-
             Paraglider Model *
-
           </label>
 
           <input id="model"
@@ -652,13 +622,10 @@ body{
 
         </div>
 
-
         <div class="fp-field fp-full">
 
           <label for="serialNumber">
-
             Paraglider Serial Number *
-
           </label>
 
           <input id="serialNumber"
@@ -670,7 +637,6 @@ body{
         </div>
 
       </div>
-
 
       <p class="fp-message">
 
@@ -692,7 +658,6 @@ body{
       </p>
 
     </section>
-
 
     <!-- REVIEW REQUEST -->
 
@@ -727,18 +692,73 @@ body{
 
       </div>
 
+      <!-- FEDERATION INFORMATION -->
 
-      <div class="fp-grid"
-        id="operatorFields"
-        hidden>
+      <div class="fp-grid" id="federationFields">
 
+        <div class="fp-field">
+
+          <label for="federationName">
+            Organization
+          </label>
+
+          <input id="federationName"
+            value="Georgian Paragliding Federation"
+            readonly>
+
+        </div>
+
+        <div class="fp-field">
+
+          <label for="federationEmail">
+            Federation Email Address
+          </label>
+
+          <input id="federationEmail"
+            type="email"
+            value="info@paragliding.ge"
+            readonly>
+
+        </div>
+
+      </div>
+
+      <!-- OPERATOR DIRECTORY -->
+
+      <div class="fp-grid" id="operatorFields" hidden>
+
+        <div class="fp-field fp-full">
+
+          <label for="operatorSelect">
+            Select Operator / Company *
+          </label>
+
+          <select id="operatorSelect">
+
+            <option value="">
+              Choose an operator
+            </option>
+
+            <option value="manual">
+              Other company — Enter manually
+            </option>
+
+          </select>
+
+          <small id="operatorDirectoryStatus"
+            role="status"
+            aria-live="polite">
+
+            Loading verified operators...
+
+          </small>
+
+        </div>
 
         <div class="fp-field">
 
           <label for="operatorName">
-
             Operator / Company Name *
-
           </label>
 
           <input id="operatorName"
@@ -749,13 +769,10 @@ body{
 
         </div>
 
-
         <div class="fp-field">
 
           <label for="operatorEmail">
-
             Operator Email Address *
-
           </label>
 
           <input id="operatorEmail"
@@ -766,22 +783,36 @@ body{
 
         </div>
 
-      </div>
+        <small id="manualOperatorNote"
+          class="fp-full"
+          hidden>
 
+          Enter the company's official name and email.
+          If the email is not registered and active,
+          the application will not be submitted and
+          you will see a warning.
+          Contact GPF for authorization.
+
+        </small>
+
+      </div>
 
       <p class="fp-message">
 
-        If your operator is verified and active in the GPF registry,
-        your verified request will be sent to that operator.
+        If you choose Operator review, only your verified
+        and active operator receives the request.
 
-        Otherwise the federation will review it.
+        If you choose Federation review, only the federation
+        receives the request.
 
-        Operator approval does not require a second federation approval.
+        A request is never forwarded to another reviewer
+        automatically.
+
+        No second approval is required.
 
       </p>
 
     </section>
-
 
     <!-- DECLARATION -->
 
@@ -807,6 +838,11 @@ body{
           operator assigned to my application, for application
           review and consent administration.
 
+          The QR status link is accessible to anyone who has it
+          after your email is verified. It displays the pilot name,
+          nationality, licence number, flight details, reviewer name
+          and decision, but never email addresses or uploaded documents.
+
           Please refer to the privacy notice for information
           about personal data processing.
 
@@ -816,28 +852,21 @@ body{
 
     </section>
 
-
     <!-- CLOUDFLARE SECURITY -->
 
     <div class="cf-turnstile"
-
       data-sitekey="0x4AAAAAAG_oPWfycGWD5Q4H"
-
       data-action="gpf_register"
-
       data-theme="dark">
 
     </div>
-
 
     <!-- SUBMIT -->
 
     <div class="fp-submit">
 
       <span class="fp-required">
-
         * Required fields
-
       </span>
 
       <button id="submitApplication"
@@ -850,16 +879,12 @@ body{
 
     </div>
 
-
     <p class="fp-message"
-
       id="applicationMessage"
-
       role="status"
-
       aria-live="polite">
 
-      Checking registration service…
+      Checking registration service...
 
     </p>
 
@@ -867,23 +892,18 @@ body{
 
 </main>
 
-
 <footer class="site-footer">
 
   <div class="container">
 
     <strong>
-
       Georgian Paragliding Federation
-
     </strong>
 
     <p>
 
       <a href="contact.html">
-
         Contact the Federation
-
       </a>
 
     </p>
@@ -892,199 +912,328 @@ body{
 
 </footer>
 
-
 <script>
 
 (() => {
 
   "use strict";
 
-  const API_CONFIGURED=true;
+  const API_CONFIGURED = true;
 
-  const API_BASE=
+  const API_BASE =
     "https://gpf-pilot-api.magda1-karkusashvili.workers.dev";
 
-  const form=
+  const form =
     document.getElementById("foreignPilotForm");
 
-  const button=
+  const button =
     document.getElementById("submitApplication");
 
-  const message=
+  const message =
     document.getElementById("applicationMessage");
 
-  const from=
+  const from =
     document.getElementById("flightFrom");
 
-  const until=
+  const until =
     document.getElementById("flightUntil");
 
-  let submitting=false;
+  let submitting = false;
 
-  let ready=false;
+  let ready = false;
 
-  const operatorFields=
+  // REVIEW REQUEST FIELDS
+
+  const operatorFields =
     document.getElementById("operatorFields");
 
-  const operatorName=
+  const federationFields =
+    document.getElementById("federationFields");
+
+  const federationEmail =
+    document.getElementById("federationEmail");
+
+  const operatorSelect =
+    document.getElementById("operatorSelect");
+
+  const operatorName =
     document.getElementById("operatorName");
 
-  const operatorEmail=
+  const operatorEmail =
     document.getElementById("operatorEmail");
 
+  const manualNote =
+    document.getElementById("manualOperatorNote");
 
-  function updateRoute(){
+  const directoryStatus =
+    document.getElementById("operatorDirectoryStatus");
 
-    const isOperator=
+  const registry = new Map();
 
-      form.elements.route.value==="OPERATOR";
+  // SWITCH BETWEEN FEDERATION AND OPERATOR
 
-    operatorFields.style.display=
+  function updateRoute() {
 
-      isOperator?"grid":"none";
+    const isOperator =
+      form.elements.route.value === "OPERATOR";
 
-    operatorFields.hidden=!isOperator;
+    operatorFields.hidden = !isOperator;
 
-    operatorName.disabled=
+    operatorFields.style.display =
+      isOperator ? "grid" : "none";
 
-      operatorEmail.disabled=!isOperator;
+    federationFields.hidden = isOperator;
 
-    operatorName.required=
+    federationFields.style.display =
+      isOperator ? "none" : "grid";
 
-      operatorEmail.required=isOperator;
+    operatorSelect.disabled = !isOperator;
+    operatorSelect.required = isOperator;
+
+    const manual =
+      operatorSelect.value === "manual";
+
+    const selected =
+      registry.get(operatorSelect.value);
+
+    operatorName.disabled = !isOperator;
+    operatorEmail.disabled = !isOperator;
+
+    operatorName.required = isOperator;
+    operatorEmail.required = isOperator;
+
+    operatorName.readOnly = !manual;
+    operatorEmail.readOnly = !manual;
+
+    manualNote.hidden = !isOperator || !manual;
+
+    if (selected) {
+
+      operatorName.value = selected.name;
+      operatorEmail.value = selected.email;
+
+    } else if (!manual) {
+
+      operatorName.value = "";
+      operatorEmail.value = "";
+
+    }
 
   }
 
+  // SELECT OPERATOR
 
-  form.querySelectorAll('[name="route"]')
+  operatorSelect.addEventListener("change", () => {
 
-    .forEach(el=>
-      el.addEventListener("change",updateRoute)
-    );
+    if (operatorSelect.value === "manual") {
 
-  updateRoute();
+      operatorName.value = "";
+      operatorEmail.value = "";
 
+    }
 
-  const parts=new Intl.DateTimeFormat("en-CA",{
+    updateRoute();
 
-    timeZone:"Asia/Tbilisi",
+    if (operatorSelect.value === "manual") {
 
-    year:"numeric",
-
-    month:"2-digit",
-
-    day:"2-digit"
-
-  }).formatToParts(new Date());
-
-
-  const part=type=>
-
-    parts.find(p=>p.type===type).value;
-
-
-  const today=
-
-    part("year")+"-"+part("month")+"-"+part("day");
-
-
-  from.min=today;
-
-  until.min=today;
-
-
-  from.addEventListener("change",()=>{
-
-    until.min=from.value||today;
-
-    if(until.value&&until.value<until.min){
-
-      until.value="";
+      operatorName.focus();
 
     }
 
   });
 
+  form.querySelectorAll('[name="route"]').forEach(el => {
 
-  function show(text,kind="info"){
+    el.addEventListener("change", updateRoute);
 
-    message.textContent=text;
+  });
 
-    message.dataset.kind=kind;
+  updateRoute();
+
+  // LOAD OPERATORS FROM CLOUDFLARE
+
+  async function loadReviewers() {
+
+    try {
+
+      const response = await fetch(
+        API_BASE + "/v1/reviewers",
+        { cache: "no-store" }
+      );
+
+      const data = await response.json();
+
+      if (
+        !response.ok ||
+        !Array.isArray(data.operators)
+      ) {
+
+        throw new Error("Directory unavailable");
+
+      }
+
+      if (data.federation?.email) {
+
+        federationEmail.defaultValue =
+          federationEmail.value =
+          data.federation.email;
+
+      }
+
+      const manualOption =
+        operatorSelect.querySelector('option[value="manual"]');
+
+      for (const company of data.operators) {
+
+        if (
+          typeof company.name !== "string" ||
+          typeof company.email !== "string" ||
+          registry.has(company.email)
+        ) continue;
+
+        registry.set(company.email, company);
+
+        const option = document.createElement("option");
+
+        option.value = company.email;
+
+        option.textContent = company.name;
+
+        operatorSelect.insertBefore(option, manualOption);
+
+      }
+
+      directoryStatus.textContent = registry.size
+        ? "Select your operator or enter another company manually."
+        : "No verified operators are listed. Enter the company manually.";
+
+      updateRoute();
+
+    } catch {
+
+      directoryStatus.textContent =
+        "The operator directory could not be loaded. You can enter a company manually.";
+
+    }
 
   }
 
+  // Tbilisi LOCAL DATE
 
-  async function connect(){
+  const parts = new Intl.DateTimeFormat("en-CA", {
 
-    if(!API_CONFIGURED)return;
+    timeZone: "Asia/Tbilisi",
 
-    try{
+    year: "numeric",
 
-      const response=await fetch(
+    month: "2-digit",
 
-        API_BASE+"/health",
+    day: "2-digit"
 
-        {cache:"no-store"}
+  }).formatToParts(new Date());
+
+  const part = type =>
+
+    parts.find(p => p.type === type).value;
+
+  const today =
+
+    part("year") + "-" +
+    part("month") + "-" +
+    part("day");
+
+  from.min = today;
+
+  until.min = today;
+
+  from.addEventListener("change", () => {
+
+    until.min = from.value || today;
+
+    if (until.value && until.value < until.min) {
+
+      until.value = "";
+
+    }
+
+  });
+
+  // STATUS MESSAGE
+
+  function show(text, kind = "info") {
+
+    message.textContent = text;
+
+    message.dataset.kind = kind;
+
+  }
+
+  // CHECK REGISTRATION API
+
+  async function connect() {
+
+    if (!API_CONFIGURED) return;
+
+    try {
+
+      const response = await fetch(
+
+        API_BASE + "/health",
+
+        { cache: "no-store" }
 
       );
 
-      const data=await response.json();
+      const data = await response.json();
 
+      if (
 
-      if(
+        !response.ok ||
 
-        !response.ok||
+        data.registrationEnabled !== true ||
 
-        data.registrationEnabled!==true||
+        data.documentsReady !== true
 
-        data.documentsReady!==true
-
-      ){
+      ) {
 
         throw new Error("Not ready");
 
       }
 
+      const privacy = new URL(data.documentPrivacyUrl);
 
-      const privacy=new URL(data.documentPrivacyUrl);
+      if (
 
+        privacy.origin !== "https://paraglidingfederation.ge" &&
 
-      if(
+        privacy.origin !== "https://www.paraglidingfederation.ge"
 
-        privacy.origin!=="https://paraglidingfederation.ge"&&
-
-        privacy.origin!=="https://www.paraglidingfederation.ge"
-
-      ){
+      ) {
 
         throw new Error("Privacy notice unavailable");
 
       }
 
+      const link =
+        document.getElementById("privacyLink");
 
-      const link=document.getElementById("privacyLink");
+      link.href = privacy.href;
 
-      link.href=privacy.href;
+      link.hidden = false;
 
-      link.hidden=false;
+      document.getElementById("retentionNotice").textContent =
 
+        "The applicable document retention period is " +
 
-      document.getElementById("retentionNotice").textContent=
+        data.documentRetentionDays +
 
-        "The applicable document retention period is "+
-
-        data.documentRetentionDays+
-
-        " days after expiry or a negative decision. "+
+        " days after expiry or a negative decision. " +
 
         "Unverified uploads are scheduled for deletion after approximately 25 hours.";
 
+      ready = true;
 
-      ready=true;
-
-      button.disabled=false;
-
+      button.disabled = false;
 
       show(
 
@@ -1092,8 +1241,7 @@ body{
 
       );
 
-
-    }catch(_){
+    } catch {
 
       show(
 
@@ -1107,43 +1255,43 @@ body{
 
   }
 
+  // SUBMIT REGISTRATION
 
-  form.addEventListener("submit",async event=>{
+  form.addEventListener("submit", async event => {
 
     event.preventDefault();
 
+    if (
 
-    if(
+      !ready ||
 
-      !ready||
-
-      submitting||
+      submitting ||
 
       !form.reportValidity()
 
-    )return;
+    ) return;
 
+    const payload = new FormData(form);
 
-    const payload=new FormData(form);
+    const data = Object.fromEntries(
 
+      [...payload].filter(([, v]) =>
 
-    const data=Object.fromEntries(
+        typeof v === "string"
 
-      [...payload].filter(([,v])=>
-        typeof v==="string"
       )
 
     );
 
+    for (const key of Object.keys(data)) {
 
-    for(const key of Object.keys(data)){
-
-      data[key]=String(data[key]).trim();
+      data[key] = String(data[key]).trim();
 
     }
 
+    // DOCUMENT VALIDATION
 
-    const documentFields=[
+    const documentFields = [
 
       "identityDocument",
 
@@ -1153,15 +1301,13 @@ body{
 
     ];
 
+    for (const field of documentFields) {
 
-    for(const field of documentFields){
+      const file = payload.get(field);
 
-      const file=payload.get(field);
+      const allowed =
 
-
-      const allowed=
-
-        field==="paragliderDocument"?
+        field === "paragliderDocument" ?
 
         [
 
@@ -1169,7 +1315,7 @@ body{
 
           "image/png"
 
-        ]:
+        ] :
 
         [
 
@@ -1181,18 +1327,17 @@ body{
 
         ];
 
+      if (
 
-      if(
+        !(file instanceof File) ||
 
-        !(file instanceof File)||
+        file.size < 1 ||
 
-        file.size<1||
-
-        file.size>5*1024*1024||
+        file.size > 5 * 1024 * 1024 ||
 
         !allowed.includes(file.type)
 
-      ){
+      ) {
 
         show(
 
@@ -1208,14 +1353,15 @@ body{
 
     }
 
+    // DATE VALIDATION
 
-    if(
+    if (
 
-      data.flightFrom<today||
+      data.flightFrom < today ||
 
-      data.flightUntil<data.flightFrom
+      data.flightUntil < data.flightFrom
 
-    ){
+    ) {
 
       show(
 
@@ -1229,16 +1375,17 @@ body{
 
     }
 
+    // EMAIL VALIDATION
 
-    if(
+    if (
 
-      data.route==="OPERATOR"&&
+      data.route === "OPERATOR" &&
 
-      data.email.toLowerCase()===
+      data.email.toLowerCase() ===
 
       data.operatorEmail.toLowerCase()
 
-    ){
+    ) {
 
       show(
 
@@ -1252,14 +1399,13 @@ body{
 
     }
 
+    // TURNSTILE VERIFICATION
 
-    data.turnstileToken=
+    data.turnstileToken =
 
-      data["cf-turnstile-response"]||"";
-
+      data["cf-turnstile-response"] || "";
 
     payload.delete("cf-turnstile-response");
-
 
     payload.set(
 
@@ -1269,8 +1415,7 @@ body{
 
     );
 
-
-    if(!data.turnstileToken){
+    if (!data.turnstileToken) {
 
       show(
 
@@ -1284,70 +1429,63 @@ body{
 
     }
 
+    submitting = true;
 
-    submitting=true;
-
-    button.disabled=true;
-
+    button.disabled = true;
 
     show(
 
-      "Uploading your documents and submitting your application…"
+      "Uploading your documents and submitting your application..."
 
     );
 
+    try {
 
-    try{
+      const response = await fetch(
 
-      const response=await fetch(
-
-        API_BASE+"/v1/applications",
+        API_BASE + "/v1/applications",
 
         {
 
-          method:"POST",
+          method: "POST",
 
-          body:payload
+          body: payload
 
         }
 
       );
 
+      const result = await response.json();
 
-      const result=await response.json();
+      if (
 
+        !response.ok ||
 
-      if(
-
-        !response.ok||
-
-        result.status!=="PENDING_EMAIL"||
+        result.status !== "PENDING_EMAIL" ||
 
         !result.applicationId
 
-      ){
+      ) {
 
         throw new Error(
 
-          result.error||"Application was not accepted"
+          result.error || "Application was not accepted"
 
         );
 
       }
 
-
       form.reset();
 
       updateRoute();
 
-      until.min=today;
-
+      until.min = today;
 
       show(
 
-        "Application "+
+        "Application " +
 
-        result.applicationId+
+        result.applicationId +
 
         " received. Check your email shortly to verify your address. No consent has been granted yet.",
 
@@ -1355,12 +1493,11 @@ body{
 
       );
 
-
-    }catch(error){
+    } catch (error) {
 
       show(
 
-        error.message||
+        error.message ||
 
         "Your submission could not be confirmed. Please contact the Federation before submitting again.",
 
@@ -1368,25 +1505,27 @@ body{
 
       );
 
+    } finally {
 
-    }finally{
+      submitting = false;
 
-      submitting=false;
-
-      if(window.turnstile){
+      if (window.turnstile) {
 
         window.turnstile.reset();
 
       }
 
-      button.disabled=!ready;
+      button.disabled = !ready;
 
     }
 
   });
 
+  // INITIALIZE REGISTRATION
 
   connect();
+
+  loadReviewers();
 
 })();
 
