@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ka" dir="ltr">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
@@ -8,6 +9,7 @@
 <title>Privacy Policy | Georgian Paragliding Federation</title>
 
 <style>
+
 * {
     box-sizing: border-box;
 }
@@ -26,7 +28,8 @@ header {
     padding: 45px 24px;
 }
 
-.head, main {
+.head,
+main {
     max-width: 1000px;
     margin: auto;
 }
@@ -127,363 +130,422 @@ footer {
     color: #d3e9fa;
     padding: 22px;
 }
+
 </style>
+
 </head>
 
 <body>
 
 <header>
+
 <div class="head">
 
-<div class="bar">
+    <div class="bar">
 
-<span class="brand">
-    GEORGIAN PARAGLIDING FEDERATION
-</span>
+        <span class="brand">
+            GEORGIAN PARAGLIDING FEDERATION
+        </span>
 
-<select id="language" aria-label="Language">
-    <option value="ka">🇬🇪 ქართული</option>
-    <option value="en">🇬🇧 English</option>
-    <option value="fr">🇫🇷 Français</option>
-    <option value="ar">🇸🇦 العربية</option>
-    <option value="zh">🇨🇳 中文</option>
-</select>
+        <select id="language" aria-label="Language" dir="ltr">
+
+            <option value="ka">🇬🇪 ქართული</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="fr">🇫🇷 Français</option>
+            <option value="ar">🇸🇦 العربية</option>
+            <option value="zh">🇨🇳 中文</option>
+
+        </select>
+
+    </div>
+
+    <h1 id="title"></h1>
+    <p id="subtitle"></p>
 
 </div>
 
-<h1 id="title"></h1>
-
-<p id="subtitle"></p>
-
-</div>
 </header>
 
 <main>
 
 <article>
 
-<p id="draft" role="status"></p>
+    <p id="draft" role="status"></p>
 
-<div id="content"></div>
+    <div id="content"></div>
 
-<a id="back" href="foreign-pilot-registration.html"></a>
+    <a id="back" href="foreign-pilot-registration.html"></a>
 
 </article>
 
 <noscript>
-Enable JavaScript to read the notice.
-ჩართეთ JavaScript.
+    Enable JavaScript to read the notice.
+    ჩართეთ JavaScript.
 </noscript>
 
 </main>
 
 <footer>
-Georgian Paragliding Federation
-<br>
-paraglidingfederation.ge
+
+    <span id="privacy-brand">
+        Georgian Paragliding Federation
+    </span>
+
+    <br>
+
+    paraglidingfederation.ge
+
 </footer>
 
 <script>
+
+"use strict";
+
+/* ==================================
+   TRANSLATIONS
+================================== */
 
 const T = {
 
 /* GEORGIAN */
 
 ka: [
-"კონფიდენციალურობის პოლიტიკა",
 
-"უცხოელი პილოტების რეგისტრაცია",
+    "კონფიდენციალურობის პოლიტიკა",
 
-"პროექტი — ჯერ არ არის დამტკიცებული. პერსონალური დოკუმენტები არ ატვირთოთ.",
+    "უცხოელი პილოტების რეგისტრაცია",
 
-"რეგისტრაციაზე დაბრუნება",
+    "პროექტი — ჯერ არ არის დამტკიცებული. პერსონალური დოკუმენტები არ ატვირთოთ.",
 
-[
+    "რეგისტრაციაზე დაბრუნება",
 
-[
-"მონაცემთა დამუშავებაზე პასუხისმგებელი პირი",
+    [
 
-"რეგისტრაციის სისტემას მართავს საქართველოს პარაპლანით ფრენის ფედერაცია. ოფიციალური იურიდიული დასახელება და მონაცემთა დაცვის საკონტაქტო ინფორმაცია დასადასტურებელია."
-],
+        [
+            "მონაცემთა დამუშავებაზე პასუხისმგებელი პირი",
 
-[
-"რა მონაცემებს ვამუშავებთ",
+            "რეგისტრაციის სისტემას მართავს საქართველოს პარაპლანით ფრენის ფედერაცია. ოფიციალური იურიდიული დასახელება და მონაცემთა დაცვის საკონტაქტო ინფორმაცია დასადასტურებელია."
+        ],
 
-"სახელი, გვარი, მოქალაქეობა, ელფოსტა, პირადობის მოწმობა ან პასპორტი, პილოტის მოწმობა და მისი მონაცემები, პარაპლანის ფოტო, მწარმოებელი, მოდელი, სერიული ნომერი, ფრენის ადგილი, ტიპი და თარიღები, ოპერატორის ინფორმაცია, გადაწყვეტილებები და ტექნიკური უსაფრთხოების ჩანაწერები."
-],
+        [
+            "რა მონაცემებს ვამუშავებთ",
 
-[
-"მიზანი და სამართლებრივი საფუძველი",
+            "სახელი, გვარი, მოქალაქეობა, ელფოსტა, პირადობის მოწმობა ან პასპორტი, პილოტის მოწმობა და მისი მონაცემები, პარაპლანის ფოტო, მწარმოებელი, მოდელი, სერიული ნომერი, ფრენის ადგილი, ტიპი და თარიღები, ოპერატორის ინფორმაცია, გადაწყვეტილებები და ტექნიკური უსაფრთხოების ჩანაწერები."
+        ],
 
-"მონაცემები მუშავდება პილოტის განაცხადის განხილვის, წარმოდგენილი დოკუმენტების გადამოწმების, ოპერატორთან კოორდინაციისა და ფრენაზე თანხმობის ადმინისტრირების მიზნით. სავალდებულო ინფორმაციის გარეშე განაცხადი ვერ დასრულდება. სამართლებრივი საფუძველი დასადასტურებელია. სისტემის თანხმობა არ ცვლის სხვა მოქმედ საავიაციო მოთხოვნებს."
-],
+        [
+            "მიზანი და სამართლებრივი საფუძველი",
 
-[
-"მონაცემებზე წვდომა",
+            "მონაცემები მუშავდება პილოტის განაცხადის განხილვის, წარმოდგენილი დოკუმენტების გადამოწმების, ოპერატორთან კოორდინაციისა და ფრენაზე თანხმობის ადმინისტრირების მიზნით. სავალდებულო ინფორმაციის გარეშე განაცხადი ვერ დასრულდება. სამართლებრივი საფუძველი დასადასტურებელია. სისტემის თანხმობა არ ცვლის სხვა მოქმედ საავიაციო მოთხოვნებს."
+        ],
 
-"განაცხადსა და დოკუმენტებზე წვდომა აქვთ უფლებამოსილ განმხილველებს და, შესაბამის შემთხვევაში, გადამოწმებულ დანიშნულ ოპერატორს. Cloudflare უზრუნველყოფს ინფრასტრუქტურასა და უსაფრთხოებას, Resend კი ელექტრონული წერილების გაგზავნას. საერთაშორისო გადაცემის პირობები და დაცვის გარანტიები დასადასტურებელია."
-],
+        [
+            "მონაცემებზე წვდომა",
 
-[
-"დოკუმენტების შენახვა — 30 დღე",
+            "განაცხადსა და დოკუმენტებზე წვდომა აქვთ უფლებამოსილ განმხილველებს და, შესაბამის შემთხვევაში, გადამოწმებულ დანიშნულ ოპერატორს. Cloudflare უზრუნველყოფს ინფრასტრუქტურასა და უსაფრთხოებას, Resend კი ელექტრონული წერილების გაგზავნას. საერთაშორისო გადაცემის პირობები და დაცვის გარანტიები დასადასტურებელია."
+        ],
 
-"ატვირთული დოკუმენტების აქტიური საცავიდან წაშლა დაგეგმილია თანხმობის ვადის გასვლის ან შესაბამისი უარყოფითი გადაწყვეტილების დაფიქსირებიდან 30 დღის შემდეგ. ელფოსტით დაუდასტურებელი განაცხადების დოკუმენტები შეიძლება უფრო ადრე წაიშალოს. ეს არ მოიცავს უკვე ჩამოტვირთულ ასლებს. განაცხადებისა და გადაწყვეტილებების ცალკე ჩანაწერების შენახვის ვადა დასადასტურებელია."
-],
+        [
+            "დოკუმენტების შენახვა — 30 დღე",
 
-[
-"თანხმობის გადამოწმება",
+            "ატვირთული დოკუმენტების აქტიური საცავიდან წაშლა დაგეგმილია თანხმობის ვადის გასვლის ან შესაბამისი უარყოფითი გადაწყვეტილების დაფიქსირებიდან 30 დღის შემდეგ. ელფოსტით დაუდასტურებელი განაცხადების დოკუმენტები შეიძლება უფრო ადრე წაიშალოს. ეს არ მოიცავს უკვე ჩამოტვირთულ ასლებს. განაცხადებისა და გადაწყვეტილებების ცალკე ჩანაწერების შენახვის ვადა დასადასტურებელია."
+        ],
 
-"გადამოწმების ბმულის მფლობელს შეუძლია ნახოს თანხმობის ნომერი, გამცემი ორგანიზაცია, მოქმედების პერიოდი და სტატუსი. პერსონალური დოკუმენტები ამ ბმულით არ ქვეყნდება."
-],
+        [
+            "თანხმობის გადამოწმება",
 
-[
-"თქვენი უფლებები",
+            "გადამოწმების ბმულის მფლობელს შეუძლია ნახოს თანხმობის ნომერი, გამცემი ორგანიზაცია, მოქმედების პერიოდი და სტატუსი. პერსონალური დოკუმენტები ამ ბმულით არ ქვეყნდება."
+        ],
 
-"მოქმედი კანონმდებლობის ფარგლებში შეგიძლიათ მოითხოვოთ მონაცემებზე წვდომა, ასლი, გასწორება, წაშლა, დამუშავების შეზღუდვა და სხვა შესაბამისი უფლებების განხორციელება, მათ შორის თანხმობის გამოხმობა, როდესაც დამუშავება მას ეფუძნება. შესაძლებელია უფლებამოსილ ზედამხედველ ორგანოს ან სასამართლოს მიმართვა. მოთხოვნების მიღების საკონტაქტო არხი დასადასტურებელია."
-]
+        [
+            "თქვენი უფლებები",
 
-]
+            "მოქმედი კანონმდებლობის ფარგლებში შეგიძლიათ მოითხოვოთ მონაცემებზე წვდომა, ასლი, გასწორება, წაშლა, დამუშავების შეზღუდვა და სხვა შესაბამისი უფლებების განხორციელება, მათ შორის თანხმობის გამოხმობა, როდესაც დამუშავება მას ეფუძნება. შესაძლებელია უფლებამოსილ ზედამხედველ ორგანოს ან სასამართლოს მიმართვა. მოთხოვნების მიღების საკონტაქტო არხი დასადასტურებელია."
+        ]
+
+    ]
+
 ],
 
 /* ENGLISH */
 
 en: [
-"Privacy Policy",
 
-"Foreign Pilot Registration",
+    "Privacy Policy",
 
-"Draft — not yet approved. Do not upload personal documents.",
+    "Foreign Pilot Registration",
 
-"Back to registration",
+    "Draft — not yet approved. Do not upload personal documents.",
 
-[
+    "Back to registration",
 
-[
-"Data Controller",
+    [
 
-"The Georgian Paragliding Federation administers the registration system. Its registered legal name and data protection contact details must still be confirmed."
-],
+        [
+            "Data Controller",
 
-[
-"Information We Process",
+            "The Georgian Paragliding Federation administers the registration system. Its registered legal name and data protection contact details must still be confirmed."
+        ],
 
-"Name, nationality, email address, passport or national ID, pilot licence and licence details, paraglider photograph, manufacturer, model, serial number, flying site, flight type and dates, operator information, decisions and technical security records."
-],
+        [
+            "Information We Process",
 
-[
-"Purpose and Legal Basis",
+            "Name, nationality, email address, passport or national ID, pilot licence and licence details, paraglider photograph, manufacturer, model, serial number, flying site, flight type and dates, operator information, decisions and technical security records."
+        ],
 
-"We review applications, check documents, coordinate with operators and administer flight consent records. An application cannot be completed without required information. The legal basis must still be confirmed. Consent recorded in this system does not replace other applicable aviation requirements."
-],
+        [
+            "Purpose and Legal Basis",
 
-[
-"Access to Personal Information",
+            "We review applications, check documents, coordinate with operators and administer flight consent records. An application cannot be completed without required information. The legal basis must still be confirmed. Consent recorded in this system does not replace other applicable aviation requirements."
+        ],
 
-"Authorized reviewers and, where applicable, the assigned verified operator may access applications and documents. Cloudflare provides infrastructure and security services. Resend provides email delivery. International transfer arrangements and safeguards must still be confirmed."
-],
+        [
+            "Access to Personal Information",
 
-[
-"Document Retention — 30 Days",
+            "Authorized reviewers and, where applicable, the assigned verified operator may access applications and documents. Cloudflare provides infrastructure and security services. Resend provides email delivery. International transfer arrangements and safeguards must still be confirmed."
+        ],
 
-"Uploaded documents are scheduled for removal from active storage after a 30-day period following consent expiry or the applicable recorded negative decision. Documents from applications without email verification may be removed earlier. This does not cover copies already downloaded. The separate retention period for application and decision records must still be confirmed."
-],
+        [
+            "Document Retention — 30 Days",
 
-[
-"Consent Verification",
+            "Uploaded documents are scheduled for removal from active storage after a 30-day period following consent expiry or the applicable recorded negative decision. Documents from applications without email verification may be removed earlier. This does not cover copies already downloaded. The separate retention period for application and decision records must still be confirmed."
+        ],
 
-"Anyone holding the verification link can see the consent reference, issuing organization, validity period and current status. Personal documents are not published through that link."
-],
+        [
+            "Consent Verification",
 
-[
-"Your Rights",
+            "Anyone holding the verification link can see the consent reference, issuing organization, validity period and current status. Personal documents are not published through that link."
+        ],
 
-"Under applicable law, you may request access, a copy, correction, erasure, restriction and other applicable rights, including withdrawal of consent where processing relies on it. You may complain to the competent supervisory authority or a court. The contact channel for requests must still be confirmed."
-]
+        [
+            "Your Rights",
 
-]
+            "Under applicable law, you may request access, a copy, correction, erasure, restriction and other applicable rights, including withdrawal of consent where processing relies on it. You may complain to the competent supervisory authority or a court. The contact channel for requests must still be confirmed."
+        ]
+
+    ]
+
 ],
 
 /* FRENCH */
 
 fr: [
-"Politique de confidentialité",
 
-"Inscription des pilotes étrangers",
+    "Politique de confidentialité",
 
-"Projet non encore approuvé. Ne téléversez pas de documents personnels.",
+    "Inscription des pilotes étrangers",
 
-"Retour à l'inscription",
+    "Projet non encore approuvé. Ne téléversez pas de documents personnels.",
 
-[
+    "Retour à l'inscription",
 
-[
-"Responsable du traitement",
+    [
 
-"La Fédération géorgienne de parapente administre le système d'inscription. Sa dénomination légale et ses coordonnées relatives à la protection des données restent à confirmer."
-],
+        [
+            "Responsable du traitement",
 
-[
-"Données personnelles traitées",
+            "La Fédération géorgienne de parapente administre le système d'inscription. Sa dénomination légale et ses coordonnées relatives à la protection des données restent à confirmer."
+        ],
 
-"Nom, nationalité, adresse électronique, passeport ou pièce d'identité, licence de pilote et ses références, photo du parapente, fabricant, modèle, numéro de série, site, type et dates de vol, informations sur l'opérateur, décisions et données techniques de sécurité."
-],
+        [
+            "Données personnelles traitées",
 
-[
-"Finalité et base juridique",
+            "Nom, nationalité, adresse électronique, passeport ou pièce d'identité, licence de pilote et ses références, photo du parapente, fabricant, modèle, numéro de série, site, type et dates de vol, informations sur l'opérateur, décisions et données techniques de sécurité."
+        ],
 
-"Les données servent à examiner les demandes, vérifier les documents, coordonner avec les opérateurs et gérer les accords de vol. Sans les informations obligatoires, la demande ne peut être finalisée. La base juridique reste à confirmer. L'accord enregistré ne remplace pas les autres exigences aéronautiques applicables."
-],
+        [
+            "Finalité et base juridique",
 
-[
-"Accès aux données",
+            "Les données servent à examiner les demandes, vérifier les documents, coordonner avec les opérateurs et gérer les accords de vol. Sans les informations obligatoires, la demande ne peut être finalisée. La base juridique reste à confirmer. L'accord enregistré ne remplace pas les autres exigences aéronautiques applicables."
+        ],
 
-"Les personnes habilitées et, le cas échéant, l'opérateur vérifié désigné peuvent accéder aux demandes et documents. Cloudflare fournit l'infrastructure et la sécurité. Resend assure l'envoi des courriels. Les conditions des transferts internationaux et leurs garanties restent à confirmer."
-],
+        [
+            "Accès aux données",
 
-[
-"Conservation des documents — 30 jours",
+            "Les personnes habilitées et, le cas échéant, l'opérateur vérifié désigné peuvent accéder aux demandes et documents. Cloudflare fournit l'infrastructure et la sécurité. Resend assure l'envoi des courriels. Les conditions des transferts internationaux et leurs garanties restent à confirmer."
+        ],
 
-"La suppression des documents du stockage actif est programmée après un délai de 30 jours suivant l'expiration de l'accord ou la décision défavorable enregistrée applicable. Les documents des demandes sans vérification de l'adresse électronique peuvent être supprimés plus tôt. Les copies déjà téléchargées ne sont pas concernées. La durée de conservation distincte des dossiers et décisions reste à confirmer."
-],
+        [
+            "Conservation des documents — 30 jours",
 
-[
-"Vérification de l'accord",
+            "La suppression des documents du stockage actif est programmée après un délai de 30 jours suivant l'expiration de l'accord ou la décision défavorable enregistrée applicable. Les documents des demandes sans vérification de l'adresse électronique peuvent être supprimés plus tôt. Les copies déjà téléchargées ne sont pas concernées. La durée de conservation distincte des dossiers et décisions reste à confirmer."
+        ],
 
-"Le détenteur du lien de vérification peut voir la référence, l'émetteur, la période de validité et le statut actuel de l'accord. Les documents personnels ne sont pas publiés via ce lien."
-],
+        [
+            "Vérification de l'accord",
 
-[
-"Vos droits",
+            "Le détenteur du lien de vérification peut voir la référence, l'émetteur, la période de validité et le statut actuel de l'accord. Les documents personnels ne sont pas publiés via ce lien."
+        ],
 
-"Selon la législation applicable, vous pouvez demander l'accès, une copie, la rectification, l'effacement, la limitation et exercer les autres droits applicables, notamment le retrait du consentement lorsque le traitement repose sur celui-ci. Vous pouvez saisir l'autorité de contrôle compétente ou un tribunal. Le canal de contact reste à confirmer."
-]
+        [
+            "Vos droits",
 
-]
+            "Selon la législation applicable, vous pouvez demander l'accès, une copie, la rectification, l'effacement, la limitation et exercer les autres droits applicables, notamment le retrait du consentement lorsque le traitement repose sur celui-ci. Vous pouvez saisir l'autorité de contrôle compétente ou un tribunal. Le canal de contact reste à confirmer."
+        ]
+
+    ]
+
 ],
 
 /* ARABIC */
 
 ar: [
-"سياسة الخصوصية",
 
-"تسجيل الطيارين الأجانب",
+    "سياسة الخصوصية",
 
-"مسودة لم تعتمد بعد. يُرجى عدم رفع الوثائق الشخصية.",
+    "تسجيل الطيارين الأجانب",
 
-"العودة إلى التسجيل",
+    "مسودة لم تعتمد بعد. يُرجى عدم رفع الوثائق الشخصية.",
 
-[
+    "العودة إلى التسجيل",
 
-[
-"الجهة المسؤولة عن معالجة البيانات",
+    [
 
-"يدير الاتحاد الجورجي للطيران الشراعي نظام التسجيل. لا يزال الاسم القانوني المسجل وبيانات الاتصال المتعلقة بحماية البيانات بحاجة إلى تأكيد."
-],
+        [
+            "الجهة المسؤولة عن معالجة البيانات",
 
-[
-"البيانات التي نعالجها",
+            "يدير الاتحاد الجورجي للطيران الشراعي نظام التسجيل. لا يزال الاسم القانوني المسجل وبيانات الاتصال المتعلقة بحماية البيانات بحاجة إلى تأكيد."
+        ],
 
-"الاسم والجنسية والبريد الإلكتروني وجواز السفر أو الهوية الوطنية ورخصة الطيار وبياناتها وصورة المظلة والشركة المصنعة والطراز والرقم التسلسلي وموقع الرحلة ونوعها وتواريخها وبيانات المشغل والقرارات وسجلات الأمان التقنية."
-],
+        [
+            "البيانات التي نعالجها",
 
-[
-"الغرض والأساس القانوني",
+            "الاسم والجنسية والبريد الإلكتروني وجواز السفر أو الهوية الوطنية ورخصة الطيار وبياناتها وصورة المظلة والشركة المصنعة والطراز والرقم التسلسلي وموقع الرحلة ونوعها وتواريخها وبيانات المشغل والقرارات وسجلات الأمان التقنية."
+        ],
 
-"تستخدم البيانات لمراجعة الطلبات والتحقق من الوثائق والتنسيق مع المشغلين وإدارة سجلات الموافقة على الطيران. لا يمكن استكمال الطلب دون المعلومات المطلوبة. ولا يزال الأساس القانوني بحاجة إلى تأكيد. ولا تحل الموافقة المسجلة محل متطلبات الطيران الأخرى المعمول بها."
-],
+        [
+            "الغرض والأساس القانوني",
 
-[
-"الوصول إلى البيانات",
+            "تستخدم البيانات لمراجعة الطلبات والتحقق من الوثائق والتنسيق مع المشغلين وإدارة سجلات الموافقة على الطيران. لا يمكن استكمال الطلب دون المعلومات المطلوبة. ولا يزال الأساس القانوني بحاجة إلى تأكيد. ولا تحل الموافقة المسجلة محل متطلبات الطيران الأخرى المعمول بها."
+        ],
 
-"يمكن للمراجعين المخولين والمشغل المعين الذي تم التحقق منه عند الاقتضاء الوصول إلى الطلبات والوثائق. توفر Cloudflare البنية التحتية والأمان وتوفر Resend إرسال البريد الإلكتروني. ولا تزال شروط نقل البيانات دولياً وضمانات الحماية بحاجة إلى تأكيد."
-],
+        [
+            "الوصول إلى البيانات",
 
-[
-"الاحتفاظ بالوثائق — 30 يوماً",
+            "يمكن للمراجعين المخولين والمشغل المعين الذي تم التحقق منه عند الاقتضاء الوصول إلى الطلبات والوثائق. توفر Cloudflare البنية التحتية والأمان وتوفر Resend إرسال البريد الإلكتروني. ولا تزال شروط نقل البيانات دولياً وضمانات الحماية بحاجة إلى تأكيد."
+        ],
 
-"تتم جدولة حذف الوثائق المرفوعة من التخزين النشط بعد مرور 30 يوماً من انتهاء الموافقة أو تسجيل القرار السلبي المعني. وقد تحذف وثائق الطلبات غير المؤكدة بالبريد الإلكتروني قبل ذلك. لا يشمل ذلك النسخ التي سبق تنزيلها. ولا تزال مدة الاحتفاظ المنفصلة بسجلات الطلبات والقرارات بحاجة إلى تأكيد."
-],
+        [
+            "الاحتفاظ بالوثائق — 30 يوماً",
 
-[
-"التحقق من الموافقة",
+            "تتم جدولة حذف الوثائق المرفوعة من التخزين النشط بعد مرور 30 يوماً من انتهاء الموافقة أو تسجيل القرار السلبي المعني. وقد تحذف وثائق الطلبات غير المؤكدة بالبريد الإلكتروني قبل ذلك. لا يشمل ذلك النسخ التي سبق تنزيلها. ولا تزال مدة الاحتفاظ المنفصلة بسجلات الطلبات والقرارات بحاجة إلى تأكيد."
+        ],
 
-"يمكن لحامل رابط التحقق الاطلاع على مرجع الموافقة والجهة المصدرة ومدة الصلاحية والحالة الحالية. ولا تنشر الوثائق الشخصية عبر هذا الرابط."
-],
+        [
+            "التحقق من الموافقة",
 
-[
-"حقوقك",
+            "يمكن لحامل رابط التحقق الاطلاع على مرجع الموافقة والجهة المصدرة ومدة الصلاحية والحالة الحالية. ولا تنشر الوثائق الشخصية عبر هذا الرابط."
+        ],
 
-"وفقاً للقانون المعمول به يمكنك طلب الوصول إلى البيانات ونسخة منها وتصحيحها ومحوها وتقييد معالجتها وممارسة الحقوق الأخرى المقررة، بما فيها سحب الموافقة إذا استندت المعالجة إليها. يمكنك تقديم شكوى إلى جهة الرقابة المختصة أو المحكمة. ولا تزال قناة الاتصال المخصصة للطلبات بحاجة إلى تأكيد."
-]
+        [
+            "حقوقك",
 
-]
+            "وفقاً للقانون المعمول به يمكنك طلب الوصول إلى البيانات ونسخة منها وتصحيحها ومحوها وتقييد معالجتها وممارسة الحقوق الأخرى المقررة، بما فيها سحب الموافقة إذا استندت المعالجة إليها. يمكنك تقديم شكوى إلى جهة الرقابة المختصة أو المحكمة. ولا تزال قناة الاتصال المخصصة للطلبات بحاجة إلى تأكيد."
+        ]
+
+    ]
+
 ],
 
 /* CHINESE */
 
 zh: [
-"隐私政策",
 
-"外国飞行员登记",
+    "隐私政策",
 
-"草案尚未获批准。请勿上传个人证件。",
+    "外国飞行员登记",
 
-"返回登记页面",
+    "草案尚未获批准。请勿上传个人证件。",
 
-[
+    "返回登记页面",
 
-[
-"数据控制者",
+    [
 
-"格鲁吉亚滑翔伞联合会负责管理登记系统。其正式注册名称及数据保护联系方式仍需确认。"
-],
+        [
+            "数据控制者",
 
-[
-"处理的个人信息",
+            "格鲁吉亚滑翔伞联合会负责管理登记系统。其正式注册名称及数据保护联系方式仍需确认。"
+        ],
 
-"姓名、国籍、电子邮箱、护照或身份证件、飞行员执照及相关信息、滑翔伞照片、制造商、型号、序列号、飞行地点、类型及日期、运营方信息、处理决定及技术安全记录。"
-],
+        [
+            "处理的个人信息",
 
-[
-"处理目的与法律依据",
+            "姓名、国籍、电子邮箱、护照或身份证件、飞行员执照及相关信息、滑翔伞照片、制造商、型号、序列号、飞行地点、类型及日期、运营方信息、处理决定及技术安全记录。"
+        ],
 
-"相关数据用于审核申请、核查文件、协调运营方及管理飞行同意记录。未提供必填信息将无法完成申请。处理数据的法律依据仍需确认。系统中记录的飞行同意不能替代其他适用的航空要求。"
-],
+        [
+            "处理目的与法律依据",
 
-[
-"数据访问",
+            "相关数据用于审核申请、核查文件、协调运营方及管理飞行同意记录。未提供必填信息将无法完成申请。处理数据的法律依据仍需确认。系统中记录的飞行同意不能替代其他适用的航空要求。"
+        ],
 
-"获授权的审核人员及适用情况下指定的已核实运营方可访问申请及文件。Cloudflare 提供基础设施和安全服务，Resend 提供邮件发送服务。跨境传输安排及保护措施仍需确认。"
-],
+        [
+            "数据访问",
 
-[
-"文件保存期限 — 30天",
+            "获授权的审核人员及适用情况下指定的已核实运营方可访问申请及文件。Cloudflare 提供基础设施和安全服务，Resend 提供邮件发送服务。跨境传输安排及保护措施仍需确认。"
+        ],
 
-"上传文件计划在飞行同意到期或相关否定决定记录后满30天时，由定时清理程序从活动存储中删除。未完成邮箱验证的申请文件可能提前删除。此规则不涵盖已下载的副本。申请及决定记录的单独保存期限仍需确认。"
-],
+        [
+            "文件保存期限 — 30天",
 
-[
-"同意状态核验",
+            "上传文件计划在飞行同意到期或相关否定决定记录后满30天时，由定时清理程序从活动存储中删除。未完成邮箱验证的申请文件可能提前删除。此规则不涵盖已下载的副本。申请及决定记录的单独保存期限仍需确认。"
+        ],
 
-"持有核验链接的人可以查看同意编号、签发方、有效期及当前状态。该链接不会公开个人证件文件。"
-],
+        [
+            "同意状态核验",
 
-[
-"您的权利",
+            "持有核验链接的人可以查看同意编号、签发方、有效期及当前状态。该链接不会公开个人证件文件。"
+        ],
 
-"根据适用法律，您可以请求访问、复制、更正、删除、限制处理及行使其他适用权利，包括在以同意为处理依据时撤回同意。您也可以向主管监督机构或法院投诉。受理相关请求的联系方式仍需确认。"
-]
+        [
+            "您的权利",
 
-]
+            "根据适用法律，您可以请求访问、复制、更正、删除、限制处理及行使其他适用权利，包括在以同意为处理依据时撤回同意。您也可以向主管监督机构或法院投诉。受理相关请求的联系方式仍需确认。"
+        ]
+
+    ]
+
 ]
 
 };
 
-/* LANGUAGE SWITCHER */
+/* ==================================
+   FEDERATION NAME TRANSLATIONS
+================================== */
+
+const federationNames = {
+
+    ka: "საქართველოს პარაგლაიდინგის ფედერაცია",
+
+    en: "Georgian Paragliding Federation",
+
+    fr: "Fédération géorgienne de parapente",
+
+    ar: "الاتحاد الجورجي للطيران الشراعي",
+
+    zh: "格鲁吉亚滑翔伞联合会"
+
+};
+
+const languageLabels = {
+    ka: "აირჩიეთ ენა",
+    en: "Choose language",
+    fr: "Choisir la langue",
+    ar: "اختر اللغة",
+    zh: "选择语言"
+};
+
+function validLanguage(lang) {
+    return Object.prototype.hasOwnProperty.call(T, lang);
+}
+
+/* ==================================
+   LANGUAGE RENDERING
+================================== */
 
 function render(lang) {
 
-    if (!Object.hasOwn(T, lang)) {
+    if (!validLanguage(lang)) {
         lang = "ka";
     }
 
@@ -500,22 +562,48 @@ function render(lang) {
     document.documentElement.dir =
         lang === "ar" ? "rtl" : "ltr";
 
+    try {
+
+        localStorage.setItem(
+            "gpf-language",
+            lang
+        );
+
+    } catch (_) {}
+
     document.title = title + " | GPF";
 
-    document.getElementById("language").value = lang;
+    document.querySelector(".brand").textContent =
+        federationNames[lang];
 
-    document.getElementById("title").textContent = title;
+    document.getElementById("privacy-brand").textContent =
+        federationNames[lang];
 
-    document.getElementById("subtitle").textContent = subtitle;
+    const selector = document.getElementById("language");
 
-    document.getElementById("draft").textContent = draft;
+    selector.value = lang;
+
+    selector.setAttribute(
+        "aria-label",
+        languageLabels[lang]
+    );
+
+    document.getElementById("title").textContent =
+        title;
+
+    document.getElementById("subtitle").textContent =
+        subtitle;
+
+    document.getElementById("draft").textContent =
+        draft;
 
     const backButton = document.getElementById("back");
 
     backButton.textContent = back;
 
     backButton.href =
-        "foreign-pilot-registration.html?lang=" + lang;
+        "foreign-pilot-registration.html?lang=" +
+        encodeURIComponent(lang);
 
     const content = document.getElementById("content");
 
@@ -543,47 +631,81 @@ function render(lang) {
 
     });
 
+    return lang;
+
 }
 
-/* INITIAL LANGUAGE */
+/* ==================================
+   INITIAL LANGUAGE
+================================== */
 
 const selector = document.getElementById("language");
 
-const url = new URL(location.href);
+const url = new URL(window.location.href);
 
 let initialLanguage = url.searchParams.get("lang");
 
-if (!initialLanguage && document.referrer) {
+if (!validLanguage(initialLanguage) && document.referrer) {
 
     try {
 
         const referrer = new URL(document.referrer);
 
-        if (referrer.origin === location.origin) {
+        if (referrer.origin === window.location.origin) {
 
             initialLanguage =
                 referrer.searchParams.get("lang");
 
         }
 
-    } catch {}
+    } catch (_) {}
 
 }
 
-render(initialLanguage || "ka");
+if (!validLanguage(initialLanguage)) {
 
-/* CHANGE LANGUAGE */
+    try {
+
+        initialLanguage =
+            localStorage.getItem("gpf-language");
+
+    } catch (_) {}
+
+}
+
+if (!validLanguage(initialLanguage)) {
+
+    initialLanguage = "ka";
+
+}
+
+const currentLanguage = render(initialLanguage);
+
+url.searchParams.set("lang", currentLanguage);
+
+window.history.replaceState(null, "", url);
+
+/* ==================================
+   CHANGE LANGUAGE
+================================== */
 
 selector.addEventListener("change", function () {
 
-    render(selector.value);
+    const lang = render(selector.value);
 
-    url.searchParams.set("lang", selector.value);
+    const updatedURL = new URL(window.location.href);
 
-    history.replaceState(null, "", url);
+    updatedURL.searchParams.set("lang", lang);
+
+    window.history.replaceState(
+        null,
+        "",
+        updatedURL
+    );
 
 });
 
 </script>
+
 </body>
 </html>
