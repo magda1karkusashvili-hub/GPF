@@ -1,23 +1,13 @@
+
 (() => {
     "use strict";
 
     if (window.GPFLanguagesLoading) return;
     window.GPFLanguagesLoading = true;
 
-    const translationsURL = new URL(
-        "translations.json",
-        document.currentScript?.src || window.location.href
-    );
+    const LANGUAGES = ["ka", "en", "fr", "ar", "zh"];
 
-    const supportedLanguages = [
-        "ka",
-        "en",
-        "fr",
-        "ar",
-        "zh"
-    ];
-
-    const languageNames = {
+    const NAMES = {
         ka: "ქართული",
         en: "English",
         fr: "Français",
@@ -25,7 +15,15 @@
         zh: "中文"
     };
 
-    const languageLabels = {
+    const FLAGS = {
+        ka: "🇬🇪",
+        en: "🇬🇧",
+        fr: "🇫🇷",
+        ar: "🇸🇦",
+        zh: "🇨🇳"
+    };
+
+    const LABELS = {
         ka: "აირჩიეთ ენა",
         en: "Choose a language",
         fr: "Choisir une langue",
@@ -33,732 +31,1233 @@
         zh: "选择语言"
     };
 
+    const TRANSLATIONS_URL = new URL(
+        "translations.json",
+        document.currentScript?.src || location.href
+    );
+
+    TRANSLATIONS_URL.searchParams.set(
+        "v",
+        "20261225-3"
+    );
+
+    const STORAGE_KEY = "gpf-language";
+
+    const normalize = value =>
+        String(value ?? "")
+            .normalize("NFC")
+            .replace(/\s+/g, " ")
+            .trim();
+
+    let currentLanguage = "ka";
+
+    const dictionaries = {};
+    const sourceKeys = new Set();
+    const reverse = new Map();
+    const templates = [];
+
+    const textCache = new WeakMap();
+    const attributeCache = new WeakMap();
+
+    let observer = null;
+
     window.GPFTranslate = value => value;
 
     window.GPFMessage = lines => lines.slice();
 
-    function normalize(value) {
-        return String(value)
-            .replace(/\s+/g, " ")
-            .trim();
-    }
+    /* =====================================
+       PAGE TITLES
+    ===================================== */
 
-    async function initializeLanguages() {
-        let dictionaries;
+    const pageTitles = {
+        "index.html": "Home",
+        "about.html": "About Us",
+        "gallery.html": "Gallery",
+        "document.html": "Documents",
+        "news.html": "News",
+        "needtoknow.html": "Need to know",
+        "need-to-know.html": "Need to know",
+        "contact.html": "Contact",
+        "bookyourflight.html": "Plan Your Adventure",
+        "airspaces.html": "Airspaces",
+        "pilots.html": "Meet Our Pilots",
+        "flying.html": "Flying in Georgia",
+        "active-licenses.html": "Pilot Licences",
+        "foreign-pilot-registration.html":
+            "Foreign Pilot Registration",
+        "foreign-pilot-registration-test.html":
+            "TEST — Foreign Pilot Registration",
+        "privacy.html": "Privacy notice"
+    };
 
-        /* =========================
-           თარგმანების ჩატვირთვა
-        ========================= */
+    /* =====================================
+       ELEMENTS THAT MUST NOT BE TRANSLATED
+    ===================================== */
 
-        try {
-            const response = await fetch(translationsURL);
-               
-        
+    const ignoredElements = [
 
-            if (!response.ok) {
-                throw new Error(
-                    "HTTP " + response.status
-                );
-            }
+        "script",
+        "style",
+        "textarea",
+        "code",
+        "pre",
+        "svg",
+        "iframe",
 
-            dictionaries = await response.json();
+        "[contenteditable]",
+        "[translate='no']",
+        "[data-no-translate]",
 
-            for (const language of supportedLanguages) {
-                const dictionary = dictionaries[language];
+        ".gpf-language-bar",
+        "#gpf-language",
 
-                if (
-                    !dictionary ||
-                    typeof dictionary !== "object" ||
-                    Array.isArray(dictionary)
-                ) {
-                    throw new Error(
-                        "Missing dictionary: " + language
-                    );
-                }
+        ".cf-turnstile",
 
-                const containsInvalidValues =
-                    Object.values(dictionary).some(
-                        value => typeof value !== "string"
-                    );
+        "[data-gpf-label]",
+        "[data-label]",
+        "[data-pilot-text]",
 
-                if (containsInvalidValues) {
-                    throw new Error(
-                        "Invalid translation: " + language
-                    );
-                }
-            }
-        } catch (error) {
-            console.error(
-                "GPF: translations.json ვერ ჩაიტვირთა ან არასწორია.",
-                error
-            );
+        ".pilot-card",
+        ".pilots-count",
+        ".pilots-empty",
 
-            if (
-                !document.getElementById(
-                    "gpf-language-error"
-                )
-            ) {
-                const warning =
-                    document.createElement("p");
+        "#pilot-location",
+        "#pilot-type",
 
-                warning.id = "gpf-language-error";
+        ".airspace-code",
+        ".airspace-coordinates"
 
-                warning.setAttribute(
-                    "role",
-                    "status"
-                );
+    ].join(",");
 
-                warning.textContent =
-                    "თარგმანი ვერ ჩაიტვირთა. გვერდი განაახლეთ ან შეამოწმეთ translations.json.";
+    const translatedAttributes = [
+        "alt",
+        "title",
+        "placeholder",
+        "aria-label"
+    ];
 
-                warning.style.cssText = [
-                    "padding:12px 18px",
-                    "margin:0",
-                    "background:#182d44",
-                    "color:#ffffff",
-                    "font-size:13px",
-                    "line-height:1.7"
-                ].join(";");
+    /* =====================================
+       INITIAL LANGUAGE
+    ===================================== */
 
-                const header =
-                    document.querySelector(
-                        ".site-header"
-                    );
+    function getInitialLanguage() {
 
-                if (header) {
-                    header.after(warning);
-                }
-            }
+        const requested = new URLSearchParams(
+            location.search
+        ).get("lang");
 
-            document
-                .querySelectorAll("#gpf-language")
-                .forEach(select => {
-                    select.disabled = true;
-
-                    select.title =
-                        "translations.json ვერ ჩაიტვირთა";
-                });
-
-            return;
+        if (LANGUAGES.includes(requested)) {
+            return requested;
         }
 
-        /* =========================
-           თარგმანების საძიებო რუკები
-        ========================= */
+        try {
 
-        const sourceKeys = new Set();
-        const reverseTranslations = new Map();
-        const languageLookups = {};
+            const saved = localStorage.getItem(
+                STORAGE_KEY
+            );
 
-        for (const language of supportedLanguages) {
-            languageLookups[language] = new Map();
+            if (LANGUAGES.includes(saved)) {
+                return saved;
+            }
 
-            for (const [key, value] of Object.entries(
-                dictionaries[language]
-            )) {
+        } catch (_) {}
+
+        return "ka";
+    }
+
+    function saveLanguage() {
+
+        try {
+
+            localStorage.setItem(
+                STORAGE_KEY,
+                currentLanguage
+            );
+
+        } catch (_) {}
+
+    }
+
+    /* =====================================
+       LOAD TRANSLATIONS
+    ===================================== */
+
+    async function loadTranslations() {
+
+        const response = await fetch(
+            TRANSLATIONS_URL,
+            {
+                cache: "no-cache"
+            }
+        );
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Translation HTTP error: " +
+                response.status
+            );
+
+        }
+
+        const data = await response.json();
+
+        for (const language of LANGUAGES) {
+
+            if (
+                !data[language] ||
+                typeof data[language] !== "object" ||
+                Array.isArray(data[language])
+            ) {
+
+                throw new Error(
+                    "Missing dictionary: " + language
+                );
+
+            }
+
+            dictionaries[language] = new Map();
+
+            Object.entries(
+                data[language]
+            ).forEach(([key, value]) => {
+
+                if (typeof value !== "string") return;
+
                 const normalizedKey = normalize(key);
 
                 sourceKeys.add(normalizedKey);
 
-                languageLookups[language].set(
+                dictionaries[language].set(
                     normalizedKey,
                     value
                 );
 
+            });
+
+        }
+
+        /*
+         * Existing translations may use either
+         * Georgian or English as the source text.
+         */
+
+        for (const key of sourceKeys) {
+
+            if (/[ა-ჰ]/.test(key)) {
+
+                if (!dictionaries.ka.has(key)) {
+                    dictionaries.ka.set(key, key);
+                }
+
+            } else {
+
+                if (!dictionaries.en.has(key)) {
+                    dictionaries.en.set(key, key);
+                }
+
+            }
+
+        }
+
+        /* Reverse index */
+
+        for (
+            const language of [
+                "en", "fr", "ar", "zh", "ka"
+            ]
+        ) {
+
+            for (
+                const [key, value]
+                of dictionaries[language]
+            ) {
+
                 const normalizedValue =
                     normalize(value);
 
-                if (normalizedValue) {
-                    reverseTranslations.set(
+                if (!normalizedValue) continue;
+
+                if (!reverse.has(normalizedValue)) {
+
+                    reverse.set(
                         normalizedValue,
-                        normalizedKey
+                        new Set()
                     );
+
                 }
-            }
-        }
 
-        /* =========================
-           საწყისი ენა
-        ========================= */
+                reverse.get(
+                    normalizedValue
+                ).add(key);
 
-        let savedLanguage = "";
-
-        try {
-            savedLanguage =
-                localStorage.getItem(
-                    "gpf-language"
-                ) || "";
-        } catch (_) {
-            savedLanguage = "";
-        }
-
-        const requestedLanguage =
-            new URLSearchParams(
-                window.location.search
-            ).get("lang");
-
-        let currentLanguage =
-            supportedLanguages.includes(
-                requestedLanguage
-            )
-                ? requestedLanguage
-                : supportedLanguages.includes(
-                    savedLanguage
-                )
-                    ? savedLanguage
-                    : "ka";
-
-        /* =========================
-           ტექსტის თარგმნა
-        ========================= */
-
-        function getSourceText(value) {
-            const normalized = normalize(value);
-
-            if (sourceKeys.has(normalized)) {
-                return normalized;
             }
 
-            return (
-                reverseTranslations.get(
-                    normalized
-                ) || normalized
-            );
         }
 
-        function translate(value) {
-            const source = getSourceText(value);
+        prepareTemplates();
 
-            return (
-                languageLookups[
-                    currentLanguage
-                ].get(source) ?? value
-            );
-        }
+    }
 
-        window.GPFTranslate = translate;
+    /* =====================================
+       DYNAMIC TRANSLATIONS
+       Counts, photographs, application IDs
+    ===================================== */
 
-        /* =========================
-           WhatsApp-ის ტექსტი
+    function escapeRegex(text) {
 
-           სახელი, ნომერი და თავისუფალი
-           შეტყობინება არ ითარგმნება.
-        ========================= */
+        return text.replace(
+            /[.*+?^${}()|[\]\\]/g,
+            "\\$&"
+        );
 
-        window.GPFMessage = lines => {
-            return lines.map((line, index) => {
-                if (index > 11) return line;
+    }
 
-                const prefixes = [
-                    "Location:",
-                    "Preferred date:",
-                    "Participants:",
-                    "Name:",
-                    "Phone:"
-                ];
+    function prepareTemplates() {
 
-                for (const prefix of prefixes) {
-                    if (
-                        !line.startsWith(prefix)
-                    ) {
-                        continue;
-                    }
+        for (const key of sourceKeys) {
 
-                    const value = line
-                        .slice(prefix.length)
-                        .trim();
+            if (!/\{(?:n|id)\}/.test(key)) {
+                continue;
+            }
 
-                    const translatedValue =
-                        prefix === "Location:"
-                            ? translate(value)
-                            : value;
+            const variants = new Set([key]);
 
-                    return (
-                        translate(prefix) +
-                        " " +
-                        translatedValue
-                    );
-                }
+            for (const language of LANGUAGES) {
 
-                return translate(line);
-            });
-        };
+                const value =
+                    dictionaries[language].get(key);
 
-        /* =========================
-           გვერდის ტექსტების შენახვა
-        ========================= */
+                if (value) variants.add(value);
 
-        const textCache = new WeakMap();
-        const attributeCache = new WeakMap();
+            }
 
-        const ignoredElements = [
-            "script",
-            "style",
-            "textarea",
-            "code",
-            "pre",
-            "[contenteditable]",
-            ".gpf-language-bar",
-            "[translate='no']",
-            "[data-no-translate]"
-        ].join(",");
+            for (const variant of variants) {
 
-        const translatedAttributes = [
-            "alt",
-            "aria-label",
-            "placeholder",
-            "title"
-        ];
-
-        function localizeNode(node) {
-            /* ჩვეულებრივი ტექსტი */
-
-            if (
-                node.nodeType === Node.TEXT_NODE
-            ) {
-                if (
-                    !node.parentElement ||
-                    node.parentElement.closest(
-                        ignoredElements
-                    )
-                ) {
-                    return;
-                }
-
-                const rawText = node.nodeValue;
-
-                if (!normalize(rawText)) return;
-
-                let cached = textCache.get(node);
-
-                if (
-                    !cached ||
-                    rawText !== cached.last
-                ) {
-                    cached = {
-                        source: getSourceText(
-                            rawText
-                        ),
-                        last: rawText,
-                        before:
-                            rawText.match(/^\s*/)[0],
-                        after:
-                            rawText.match(/\s*$/)[0]
-                    };
-                }
-
-                const translated =
-                    cached.before +
-                    translate(cached.source) +
-                    cached.after;
-
-                if (
-                    translated !== rawText
-                ) {
-                    node.nodeValue = translated;
-                }
-
-                cached.last = translated;
-
-                textCache.set(
-                    node,
-                    cached
+                const parts = variant.split(
+                    /(\{(?:n|id)\})/
                 );
 
-                return;
+                const names = [];
+
+                const pattern = parts.map(part => {
+
+                    if (part === "{n}") {
+
+                        names.push(part);
+
+                        return "(\\d+)";
+
+                    }
+
+                    if (part === "{id}") {
+
+                        names.push(part);
+
+                        return "(.+?)";
+
+                    }
+
+                    return escapeRegex(
+                        normalize(part) === part
+                            ? part
+                            : part.replace(/\s+/g, " ")
+                    );
+
+                }).join("");
+
+                templates.push({
+
+                    key,
+
+                    names,
+
+                    regex: new RegExp(
+                        "^" + pattern + "$"
+                    )
+
+                });
+
             }
 
-            /* HTML ელემენტები */
+        }
 
-            if (
-                node.nodeType !==
-                Node.ELEMENT_NODE
-            ) {
-                return;
+    }
+
+    /* =====================================
+       TRANSLATE TEXT
+    ===================================== */
+
+    function translate(value) {
+
+        if (value === null || value === undefined) {
+            return value;
+        }
+
+        const original = String(value);
+        const key = normalize(original);
+
+        if (!key) return original;
+
+        const dictionary =
+            dictionaries[currentLanguage];
+
+        if (!dictionary) return original;
+
+        /* Direct translation */
+
+        if (dictionary.has(key)) {
+
+            return dictionary.get(key);
+
+        }
+
+        /* Previously translated text */
+
+        const candidates = reverse.get(key);
+
+        if (candidates) {
+
+            for (const candidate of candidates) {
+
+                if (dictionary.has(candidate)) {
+
+                    return dictionary.get(candidate);
+
+                }
+
             }
 
-            if (
-                node.closest(
-                    ignoredElements
-                )
-            ) {
-                return;
-            }
+        }
 
-            const cachedAttributes =
-                attributeCache.get(node) || {};
+        /* Dynamic numbers and identifiers */
 
-            for (
-                const attribute
-                of translatedAttributes
-            ) {
-                if (
-                    !node.hasAttribute(attribute)
-                ) {
+        for (const template of templates) {
+
+            const match = key.match(template.regex);
+
+            if (!match) continue;
+
+            let result =
+                dictionary.get(template.key);
+
+            if (!result) continue;
+
+            template.names.forEach((name, index) => {
+
+                result = result.replace(
+                    name,
+                    () => match[index + 1]
+                );
+
+            });
+
+            return result;
+
+        }
+
+        return original;
+
+    }
+
+    window.GPFTranslate = translate;
+
+    /* =====================================
+       WHATSAPP MESSAGE TRANSLATION
+       Keep personal information unchanged
+    ===================================== */
+
+    window.GPFMessage = lines => {
+
+        return lines.map((line, index) => {
+
+            if (index > 11) return line;
+
+            const prefixes = [
+
+                "Location:",
+                "Preferred date:",
+                "Participants:",
+                "Name:",
+                "Phone:"
+
+            ];
+
+            for (const prefix of prefixes) {
+
+                if (!line.startsWith(prefix)) {
                     continue;
                 }
 
-                const rawValue =
-                    node.getAttribute(attribute);
+                const value = line
+                    .slice(prefix.length)
+                    .trim();
 
-                let cached =
-                    cachedAttributes[attribute];
+                return translate(prefix) + " " +
 
-                if (
-                    !cached ||
-                    rawValue !== cached.last
-                ) {
-                    cached = {
-                        source: getSourceText(
-                            rawValue
-                        ),
-                        last: rawValue
-                    };
-                }
-
-                const translated =
-                    translate(cached.source);
-
-                if (
-                    translated !== rawValue
-                ) {
-                    node.setAttribute(
-                        attribute,
-                        translated
+                    (
+                        prefix === "Location:"
+                            ? translate(value)
+                            : value
                     );
-                }
 
-                cached.last = translated;
-
-                cachedAttributes[attribute] =
-                    cached;
             }
 
-            attributeCache.set(
-                node,
-                cachedAttributes
-            );
+            return translate(line);
 
-            Array.from(
-                node.childNodes
-            ).forEach(localizeNode);
+        });
+
+    };
+
+    /* =====================================
+       TRANSLATE HTML TEXT NODES
+    ===================================== */
+
+    function shouldIgnore(element) {
+
+        if (!element) return true;
+
+        if (element.closest(ignoredElements)) {
+            return true;
         }
 
-        /* =========================
-           გვერდების სათაურები
-        ========================= */
+        /*
+         * Operator company names must remain
+         * identical to the registered values.
+         */
 
-        const pageTitles = {
-            "index.html": "Home",
-            "about.html": "About Us",
-            "gallery.html": "Gallery",
-            "document.html": "Documents",
-            "news.html": "News",
-            "needtoknow.html": "Need to know",
-            "need-to-know.html": "Need to know",
-            "contact.html": "Contact",
-            "bookyourflight.html":
-                "Plan Your Adventure",
-            "airspaces.html": "Airspaces",
-            "pilots.html": "Meet Our Pilots"
-        };
+        if (
+            element.tagName === "OPTION" &&
+            element.closest("#operatorSelect") &&
+            element.value &&
+            element.value !== "manual"
+        ) {
 
-        /* =========================
-           დინამიკური ტექსტების დაკვირვება
-        ========================= */
+            return true;
 
-        const observerSettings = {
-            subtree: true,
-            childList: true,
-            characterData: true,
-            attributes: true,
-            attributeFilter:
-                translatedAttributes
-        };
+        }
 
-        const observer =
-            new MutationObserver(records => {
-                observer.disconnect();
+        return false;
 
-                try {
-                    records.forEach(record => {
-                        if (
-                            record.type ===
-                            "childList"
-                        ) {
-                            record.addedNodes
-                                .forEach(
-                                    localizeNode
-                                );
-                        } else {
-                            localizeNode(
-                                record.target
-                            );
-                        }
-                    });
-                } finally {
-                    observer.observe(
-                        document.body,
-                        observerSettings
-                    );
+    }
+
+    function translateTextNode(node) {
+
+        const parent = node.parentElement;
+
+        if (shouldIgnore(parent)) return;
+
+        const raw = node.nodeValue;
+
+        if (!normalize(raw)) return;
+
+        /*
+         * Preserve original option values,
+         * even when the displayed text changes.
+         */
+
+        if (
+            parent.tagName === "OPTION" &&
+            !parent.hasAttribute("value")
+        ) {
+
+            parent.setAttribute(
+                "value",
+                parent.value
+            );
+
+        }
+
+        let cached = textCache.get(node);
+
+        if (!cached || raw !== cached.last) {
+
+            cached = {
+
+                source: normalize(raw),
+
+                original: raw,
+
+                before: raw.match(/^\s*/)[0],
+
+                after: raw.match(/\s*$/)[0],
+
+                last: raw
+
+            };
+
+        }
+
+        const translated = translate(cached.source);
+
+        const output =
+            translated === cached.source
+                ? cached.original
+                : cached.before +
+                  translated +
+                  cached.after;
+
+        if (node.nodeValue !== output) {
+
+            node.nodeValue = output;
+
+        }
+
+        cached.last = output;
+
+        textCache.set(node, cached);
+
+    }
+
+    /* =====================================
+       TRANSLATE ATTRIBUTES
+    ===================================== */
+
+    function translateAttributes(element) {
+
+        const cache =
+            attributeCache.get(element) || {};
+
+        for (const attribute of translatedAttributes) {
+
+            if (!element.hasAttribute(attribute)) {
+                continue;
+            }
+
+            const raw =
+                element.getAttribute(attribute);
+
+            let cached = cache[attribute];
+
+            if (!cached || cached.last !== raw) {
+
+                cached = {
+                    source: raw,
+                    last: raw
+                };
+
+            }
+
+            const translated =
+                translate(cached.source);
+
+            if (translated !== raw) {
+
+                element.setAttribute(
+                    attribute,
+                    translated
+                );
+
+            }
+
+            cached.last = translated;
+
+            cache[attribute] = cached;
+
+        }
+
+        attributeCache.set(element, cache);
+
+    }
+
+    /* =====================================
+       LOCALIZE ALL PAGE ELEMENTS
+    ===================================== */
+
+    function localizeNode(node) {
+
+        if (!node) return;
+
+        if (node.nodeType === Node.TEXT_NODE) {
+
+            translateTextNode(node);
+
+            return;
+
+        }
+
+        if (node.nodeType !== Node.ELEMENT_NODE) {
+            return;
+        }
+
+        if (shouldIgnore(node)) return;
+
+        translateAttributes(node);
+
+        Array.from(node.childNodes)
+            .forEach(localizeNode);
+
+    }
+
+    /* =====================================
+       FOREIGN PILOT REGISTRATION
+    ===================================== */
+
+    function enableRegistrationTranslations() {
+
+        const page = location.pathname
+            .split("/")
+            .pop()
+            .toLowerCase();
+
+        if (
+
+            page === "foreign-pilot-registration.html" ||
+
+            page === "foreign-pilot-registration-test.html"
+
+        ) {
+
+            const main =
+                document.querySelector("main.fp-page");
+
+            if (main) {
+
+                main.removeAttribute(
+                    "data-no-translate"
+                );
+
+            }
+
+        }
+
+    }
+
+    /* =====================================
+       LANGUAGE SELECTOR
+    ===================================== */
+
+    function updateSelectors() {
+
+        document.querySelectorAll(
+            "#gpf-language"
+        ).forEach(select => {
+
+            if (
+                select.dataset.gpfLanguageReady !== "yes"
+            ) {
+
+                select.replaceChildren();
+
+                for (const language of LANGUAGES) {
+
+                    const option =
+                        document.createElement("option");
+
+                    option.value = language;
+
+                    option.textContent =
+                        NAMES[language];
+
+                    select.appendChild(option);
+
                 }
-            });
 
-        /* =========================
-           ენის გამოყენება
-        ========================= */
+                select.dataset.gpfLanguageReady =
+                    "yes";
 
-        function applyLanguage() {
+            }
+
+            select.value = currentLanguage;
+
+            select.disabled = false;
+
+            select.dir = "ltr";
+
+            select.setAttribute(
+
+                "aria-label",
+
+                LABELS[currentLanguage]
+
+            );
+
+        });
+
+        document.querySelectorAll(
+
+            "#language-flag, #gpf-shared-flag"
+
+        ).forEach(flag => {
+
+            const value = FLAGS[currentLanguage];
+
+            if (flag.textContent !== value) {
+
+                flag.textContent = value;
+
+            }
+
+        });
+
+    }
+
+    /* =====================================
+       PAGE TITLE
+    ===================================== */
+
+    function updatePageTitle() {
+
+        const filename =
+
+            location.pathname
+                .split("/")
+                .pop()
+                .toLowerCase()
+
+            || "index.html";
+
+        const pageTitle = pageTitles[filename];
+
+        if (!pageTitle) return;
+
+        document.title =
+
+            translate(pageTitle) +
+
+            " | " +
+
+            translate(
+                "Georgian Paragliding Federation"
+            );
+
+    }
+
+    /* =====================================
+       DYNAMIC CONTENT OBSERVER
+    ===================================== */
+
+    const observerSettings = {
+
+        subtree: true,
+
+        childList: true,
+
+        characterData: true,
+
+        attributes: true,
+
+        attributeFilter: translatedAttributes
+
+    };
+
+    function startObserver() {
+
+        if (!observer || !document.body) return;
+
+        observer.observe(
+
+            document.body,
+
+            observerSettings
+
+        );
+
+    }
+
+    function createObserver() {
+
+        observer = new MutationObserver(records => {
+
             observer.disconnect();
+
+            try {
+
+                let updateLanguageSelector = false;
+
+                for (const record of records) {
+
+                    if (record.type === "childList") {
+
+                        for (const node of record.addedNodes) {
+
+                            localizeNode(node);
+
+                            if (
+                                node.nodeType ===
+                                Node.ELEMENT_NODE
+                            ) {
+
+                                if (
+
+                                    node.matches(
+                                        "#gpf-language"
+                                    ) ||
+
+                                    node.querySelector(
+                                        "#gpf-language"
+                                    )
+
+                                ) {
+
+                                    updateLanguageSelector =
+                                        true;
+
+                                }
+
+                            }
+
+                        }
+
+                    } else {
+
+                        localizeNode(record.target);
+
+                    }
+
+                }
+
+                if (updateLanguageSelector) {
+
+                    updateSelectors();
+
+                }
+
+            } finally {
+
+                startObserver();
+
+            }
+
+        });
+
+    }
+
+    /* =====================================
+       APPLY SELECTED LANGUAGE
+    ===================================== */
+
+    function applyLanguage() {
+
+        if (observer) observer.disconnect();
+
+        enableRegistrationTranslations();
+
+        if (
+
+            document.documentElement.lang !==
+            currentLanguage
+
+        ) {
 
             document.documentElement.lang =
                 currentLanguage;
 
-            document.documentElement.dir =
-                currentLanguage === "ar"
-                    ? "rtl"
-                    : "ltr";
-
-            localizeNode(
-                document.body
-            );
-
-            const currentPage =
-                window.location.pathname
-                    .split("/")
-                    .pop()
-                    .toLowerCase() ||
-                "index.html";
-
-            if (
-                pageTitles[currentPage]
-            ) {
-                document.title =
-                    translate(
-                        pageTitles[currentPage]
-                    ) +
-                    " | " +
-                    translate(
-                        "Georgian Paragliding Federation"
-                    );
-            }
-
-            document
-                .querySelectorAll(
-                    "#gpf-language"
-                )
-                .forEach(select => {
-                    select.value =
-                        currentLanguage;
-
-                    select.disabled = false;
-
-                    select.setAttribute(
-                        "aria-label",
-                        languageLabels[
-                            currentLanguage
-                        ]
-                    );
-                });
-
-            document
-                .querySelectorAll(
-                    "input[type='tel'], " +
-                    ".airspace-code, " +
-                    ".airspace-coordinates"
-                )
-                .forEach(element => {
-                    element.dir = "ltr";
-                });
-
-            try {
-                localStorage.setItem(
-                    "gpf-language",
-                    currentLanguage
-                );
-            } catch (_) {
-                /*
-                 * ენის შეცვლა მუშაობს მაშინაც,
-                 * როდესაც ბრაუზერი შენახვას ზღუდავს.
-                 */
-            }
-
-            observer.observe(
-                document.body,
-                observerSettings
-            );
-
-            document.dispatchEvent(
-                new CustomEvent(
-                    "gpf:languagechange",
-                    {
-                        detail: {
-                            language:
-                                currentLanguage
-                        }
-                    }
-                )
-            );
         }
 
-        /* =========================
-           ენის არჩევის ღილაკი
-        ========================= */
+        document.documentElement.dir =
 
-        document
-            .querySelectorAll(
-                "#gpf-language"
+            currentLanguage === "ar"
+                ? "rtl"
+                : "ltr";
+
+        localizeNode(document.body);
+
+        updateSelectors();
+
+        updatePageTitle();
+
+        document.querySelectorAll(
+
+            "input[type='tel'], " +
+            "input[type='email'], " +
+            ".airspace-code, " +
+            ".airspace-coordinates"
+
+        ).forEach(element => {
+
+            element.dir = "ltr";
+
+        });
+
+        const federationName =
+
+            document.getElementById(
+                "federationName"
+            );
+
+        if (
+
+            federationName?.readOnly &&
+
+            !federationName.name
+
+        ) {
+
+            federationName.value = translate(
+
+                "Georgian Paragliding Federation"
+
+            );
+
+        }
+
+        saveLanguage();
+
+        startObserver();
+
+        document.dispatchEvent(
+
+            new CustomEvent(
+
+                "gpf:languagechange",
+
+                {
+
+                    detail: {
+
+                        language: currentLanguage
+
+                    }
+
+                }
+
             )
-            .forEach(select => {
-                select.dir = "ltr";
 
-                select.replaceChildren();
+        );
 
-                supportedLanguages.forEach(
-                    language => {
-                        const option =
-                            document.createElement(
-                                "option"
-                            );
+    }
 
-                        option.value = language;
+    /* =====================================
+       CHANGE LANGUAGE
+    ===================================== */
 
-                        option.textContent =
-                            languageNames[
-                                language
-                            ];
+    function setLanguage(language) {
 
-                        select.append(option);
-                    }
-                );
+        if (!LANGUAGES.includes(language)) {
+            return;
+        }
 
-                select.addEventListener(
-                    "change",
-                    () => {
-                        if (
-                            !supportedLanguages
-                                .includes(
-                                    select.value
-                                )
-                        ) {
-                            return;
-                        }
+        currentLanguage = language;
 
-                        currentLanguage =
-                            select.value;
+        const url = new URL(location.href);
 
-                        const url = new URL(
-                            window.location.href
-                        );
+        url.searchParams.set(
 
-                        url.searchParams.set(
-                            "lang",
-                            currentLanguage
-                        );
+            "lang",
 
-                        window.history
-                            .replaceState(
-                                null,
-                                "",
-                                url
-                            );
+            currentLanguage
 
-                        applyLanguage();
-                    }
-                );
-            });
+        );
 
-        /* =========================
-           ენის შენარჩუნება
-           სხვა გვერდზე გადასვლისას
-        ========================= */
+        history.replaceState(
 
-        document.addEventListener(
-            "click",
-            event => {
-                if (
-                    !(
-                        event.target
-                        instanceof Element
-                    )
-                ) {
-                    return;
-                }
+            null,
 
-                const anchor =
-                    event.target.closest(
-                        "a[href]"
-                    );
+            "",
 
-                if (
-                    !anchor ||
-                    anchor.hasAttribute(
-                        "download"
-                    )
-                ) {
-                    return;
-                }
+            url
 
-                const href =
-                    anchor.getAttribute(
-                        "href"
-                    );
-
-                if (
-                    !href ||
-                    href.startsWith("#")
-                ) {
-                    return;
-                }
-
-                const url = new URL(
-                    href,
-                    window.location.href
-                );
-
-                if (
-                    url.origin !==
-                    window.location.origin
-                ) {
-                    return;
-                }
-
-                const isHTMLPage =
-                    /\.html$/i.test(
-                        url.pathname
-                    ) ||
-                    url.pathname.endsWith("/");
-
-                if (!isHTMLPage) return;
-
-                url.searchParams.set(
-                    "lang",
-                    currentLanguage
-                );
-
-                anchor.href = url.href;
-            },
-            true
         );
 
         applyLanguage();
+
     }
 
-    /* =========================
-       გვერდის მზადყოფნა
-    ========================= */
+    window.GPFSetLanguage = setLanguage;
 
-    if (
-        document.readyState === "loading"
-    ) {
-        document.addEventListener(
-            "DOMContentLoaded",
-            initializeLanguages,
-            {
-                once: true
+    window.GPFGetLanguage = () => currentLanguage;
+
+    document.addEventListener(
+
+        "change",
+
+        event => {
+
+            if (
+
+                event.target?.id !==
+                "gpf-language"
+
+            ) {
+
+                return;
+
             }
+
+            setLanguage(event.target.value);
+
+        }
+
+    );
+
+    /* =====================================
+       PRESERVE LANGUAGE BETWEEN PAGES
+    ===================================== */
+
+    document.addEventListener(
+
+        "click",
+
+        event => {
+
+            if (!(event.target instanceof Element)) {
+                return;
+            }
+
+            const link =
+
+                event.target.closest("a[href]");
+
+            if (!link || link.hasAttribute("download")) {
+                return;
+            }
+
+            const href =
+                link.getAttribute("href");
+
+            if (
+
+                !href ||
+
+                href.startsWith("#") ||
+
+                href.startsWith("mailto:") ||
+
+                href.startsWith("tel:") ||
+
+                href.startsWith("javascript:")
+
+            ) {
+
+                return;
+
+            }
+
+            let url;
+
+            try {
+
+                url = new URL(
+
+                    href,
+
+                    location.href
+
+                );
+
+            } catch (_) {
+
+                return;
+
+            }
+
+            if (url.origin !== location.origin) {
+                return;
+            }
+
+            if (
+
+                !/\.html$/i.test(url.pathname) &&
+
+                !url.pathname.endsWith("/")
+
+            ) {
+
+                return;
+
+            }
+
+            url.searchParams.set(
+
+                "lang",
+
+                currentLanguage
+
+            );
+
+            link.href = url.href;
+
+        },
+
+        true
+
+    );
+
+    /* =====================================
+       TRANSLATION ERROR
+    ===================================== */
+
+    function showTranslationError(error) {
+
+        console.error(
+
+            "GPF translation error:",
+
+            error
+
         );
-    } else {
-        initializeLanguages();
+
+        document.querySelectorAll(
+
+            "#gpf-language"
+
+        ).forEach(select => {
+
+            select.disabled = true;
+
+            select.title =
+
+                "translations.json ვერ ჩაიტვირთა";
+
+        });
+
     }
+
+    /* =====================================
+       INITIALIZE
+    ===================================== */
+
+    async function initialize() {
+
+        try {
+
+            await loadTranslations();
+
+            currentLanguage =
+
+                getInitialLanguage();
+
+            createObserver();
+
+            applyLanguage();
+
+            window.GPFLanguagesReady = true;
+
+            document.dispatchEvent(
+
+                new CustomEvent(
+
+                    "gpf:languagesready"
+
+                )
+
+            );
+
+        } catch (error) {
+
+            showTranslationError(error);
+
+        }
+
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+
+            "DOMContentLoaded",
+
+            initialize,
+
+            { once: true }
+
+        );
+
+    } else {
+
+        initialize();
+
+    }
+
 })();
