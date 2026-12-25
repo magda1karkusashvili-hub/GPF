@@ -1,1295 +1,708 @@
 <!DOCTYPE html>
 <html lang="ka" dir="ltr">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>სიახლეები | საქართველოს პარაგლაიდინგის ფედერაცია</title>
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="საქართველოს პარაგლაიდინგის ფედერაცია — სიახლეები, სწავლება, უსაფრთხოება და საერთაშორისო რესურსები.">
+<meta name="theme-color" content="#123351">
 
-    <title>სიახლეები | საქართველოს პარაგლაიდინგის ფედერაცია</title>
+<link rel="canonical" href="https://paraglidingfederation.ge/news.html">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/gpf-world.css">
 
-    <meta name="description"
-          content="საქართველოს პარაგლაიდინგის ფედერაცია — სიახლეები, სწავლება, უსაფრთხოება და საერთაშორისო რესურსები.">
+<script src="/gpf-layout.js?v=20261225-3" defer></script>
+<script src="/gpf-world.js" defer></script>
+<script src="/languages.js?v=20261225-3" defer></script>
+<script src="/script.js?v=20261225-3" defer></script>
 
-    <meta name="theme-color" content="#123351">
+<style>
+html {
+    scroll-behavior: smooth;
+}
 
-    <link rel="canonical"
-          href="https://paraglidingfederation.ge/news.html">
+body {
+    color: #f1f7fc;
+}
 
-    <link rel="icon"
-          type="image/png"
-          href="/favicon.png">
+body.gpf-world-enabled main,
+#main .section {
+    background: transparent !important;
+}
 
-    <link rel="apple-touch-icon"
-          href="/apple-touch-icon.png">
+#main .container {
+    width: min(1400px, 92%);
+    max-width: 1400px;
+    margin-inline: auto;
+}
 
-    <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="/gpf-world.css">
+.gpf-news-section {
+    min-height: 75vh;
+    padding: 80px 0 90px;
+}
 
-    <script src="/gpf-layout.js" defer></script>
-    <script src="/gpf-world.js" defer></script>
-    <script src="/languages.js" defer></script>
-    <script src="/script.js" defer></script>
+.news-heading {
+    max-width: 900px;
+    margin-bottom: 35px;
+}
 
-    <style>
+.news-heading h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(34px, 5vw, 62px);
+    line-height: 1.35;
+    text-shadow: 0 4px 22px rgba(0,0,0,.35);
+}
 
-        /* =========================
-           GPF — NEWS PAGE
-        ========================= */
+#news-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
 
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            color: #f1f7fc;
-        }
-
-        body.gpf-world-enabled main {
-            background: transparent !important;
-        }
-
-        #main .section {
-            background: transparent !important;
-        }
-
-        #main .container {
-
-            width: min(1400px, 92%);
-            max-width: 1400px;
-
-            margin-inline: auto;
-
-        }
-
-        /* =========================
-           NEWS SECTION
-        ========================= */
-
-        .gpf-news-section {
-
-            min-height: 75vh;
-
-            padding: 80px 0 90px;
-
-        }
-
-        .news-heading {
-
-            max-width: 900px;
-
-            margin-bottom: 35px;
-
-        }
-
-        .news-heading h1 {
-
-            margin: 0;
-
-            color: #ffffff;
-
-            font-size: clamp(34px, 5vw, 62px);
-
-            line-height: 1.35;
-
-            text-shadow:
-                0 4px 22px rgba(0, 0, 0, .35);
-
-        }
-
-        /* =========================
-           CATEGORY FILTERS
-        ========================= */
-
-        #news-filters {
-
-            display: flex;
-            flex-wrap: wrap;
-
-            gap: 12px;
-
-            margin-bottom: 35px;
-
-        }
-
-        #news-filters .news-filter {
-
-            display: inline-flex;
-
-            align-items: center;
-            justify-content: center;
-
-            min-height: 46px;
-
-            padding: 11px 22px;
-
-            border:
-
-                1px solid rgba(191, 226, 249, .35);
-
-            border-radius: 10px;
-
-            background:
-
-                rgba(12, 28, 45, .86);
-
-            color: #e3edf6;
-
-            font: inherit;
-
-            font-size: 14px;
-
-            font-weight: 700;
-
-            cursor: pointer;
-
-            transition:
-
-                background .25s ease,
-
+#news-filters .news-filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 11px 22px;
+    border: 1px solid rgba(191,226,249,.35);
+    border-radius: 10px;
+    background: rgba(12,28,45,.86);
+    color: #e3edf6;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .25s ease,
                 color .25s ease,
-
                 border-color .25s ease,
-
                 transform .25s ease;
+}
 
-        }
+#news-filters .news-filter:hover {
+    background: #294c69;
+    color: #ffffff;
+    border-color: #c3e5fc;
+    transform: translateY(-2px);
+}
 
-        #news-filters .news-filter:hover {
+#news-filters .news-filter.is-active {
+    background: #c3e5fc;
+    color: #10253c;
+    border-color: #c3e5fc;
+}
 
-            background: #294c69;
+#news-filters .news-filter:focus-visible {
+    outline: 2px solid #c3e5fc;
+    outline-offset: 4px;
+}
 
-            color: #ffffff;
+#news-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 25px;
+    align-items: stretch;
+}
 
-            border-color: #c3e5fc;
+#news-grid [data-news-category][hidden] {
+    display: none !important;
+}
 
-            transform: translateY(-2px);
-
-        }
-
-        #news-filters .news-filter.is-active {
-
-            background: #c3e5fc;
-
-            color: #10253c;
-
-            border-color: #c3e5fc;
-
-        }
-
-        #news-filters .news-filter:focus-visible {
-
-            outline: 2px solid #c3e5fc;
-
-            outline-offset: 4px;
-
-        }
-
-        /* =========================
-           NEWS GRID
-        ========================= */
-
-        #news-grid {
-
-            display: grid;
-
-            grid-template-columns:
-
-                repeat(3, minmax(0, 1fr));
-
-            gap: 25px;
-
-            align-items: stretch;
-
-        }
-
-        #news-grid [data-news-category][hidden] {
-
-            display: none !important;
-
-        }
-
-        /* =========================
-           NEWS CARD
-        ========================= */
-
-        #news-grid .location-card {
-
-            display: flex;
-
-            flex-direction: column;
-
-            min-width: 0;
-
-            overflow: hidden;
-
-            border:
-
-                1px solid rgba(191, 226, 249, .25);
-
-            border-radius: 22px;
-
-            background: linear-gradient(
-
-                145deg,
-
-                rgba(24, 49, 73, .90),
-
-                rgba(12, 28, 45, .87)
-
-            );
-
-            color: #ffffff;
-
-            box-shadow:
-
-                0 16px 40px rgba(0, 0, 0, .20);
-
-            transition:
-
-                transform .3s ease,
-
+#news-grid .location-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(191,226,249,.25);
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg,
+        rgba(24,49,73,.90),
+        rgba(12,28,45,.87)
+    );
+    color: #ffffff;
+    box-shadow: 0 16px 40px rgba(0,0,0,.20);
+    transition: transform .3s ease,
                 border-color .3s ease,
-
                 box-shadow .3s ease;
-
-        }
-
-        #news-grid .location-card:hover {
-
-            transform: translateY(-6px);
-
-            border-color:
-
-                rgba(191, 226, 249, .70);
-
-            box-shadow:
-
-                0 22px 45px rgba(0, 0, 0, .30);
-
-        }
-
-        /* =========================
-           NEWS IMAGES
-        ========================= */
-
-        #news-grid .location-image {
-
-            overflow: hidden;
-
-            position: relative;
-
-            width: 100%;
-
-            aspect-ratio: 16 / 10;
-
-            background: #20394e;
-
-        }
-
-        #news-grid .location-image img {
-
-            display: block;
-
-            width: 100%;
-
-            height: 100%;
-
-            object-fit: cover;
-
-            transition:
-
-                transform .65s ease;
-
-        }
-
-        #news-grid .location-card:hover img {
-
-            transform: scale(1.06);
-
-        }
-
-        /* =========================
-           NEWS CONTENT
-        ========================= */
-
-        #news-grid .location-content {
-
-            display: flex;
-
-            flex-direction: column;
-
-            align-items: flex-start;
-
-            flex: 1;
-
-            padding: 28px;
-
-            background: transparent;
-
-        }
-
-        #news-grid .location-content .eyebrow {
-
-            margin: 0 0 14px;
-
-            color: #b4daf5;
-
-            font-size: 12px;
-
-            font-weight: 700;
-
-            letter-spacing: .03em;
-
-        }
-
-        #news-grid .location-content h3 {
-
-            margin: 0 0 16px;
-
-            color: #ffffff;
-
-            font-size: 23px;
-
-            line-height: 1.55;
-
-        }
-
-        #news-grid .location-content p:not(.eyebrow) {
-
-            margin: 0 0 25px;
-
-            color: #dce8f3;
-
-            font-size: 14px;
-
-            line-height: 1.9;
-
-        }
-
-        /* =========================
-           NEWS BUTTONS
-        ========================= */
-
-        #news-grid .text-link {
-
-            display: inline-flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            min-height: 44px;
-
-            padding: 11px 18px;
-
-            margin-top: auto;
-
-            border: 1px solid #c3e5fc;
-
-            border-radius: 9px;
-
-            background: #c3e5fc;
-
-            color: #10253c;
-
-            font-size: 13px;
-
-            font-weight: 700;
-
-            text-decoration: none;
-
-            transition: .25s ease;
-
-        }
-
-        #news-grid .text-link:hover {
-
-            background: #ffffff;
-
-            color: #10253c;
-
-            border-color: #ffffff;
-
-            transform: translateY(-2px);
-
-        }
-
-        /* =========================
-           WEATHER AND NOTAM
-        ========================= */
-
-        #news-grid .resource-links {
-
-            display: flex;
-
-            flex-wrap: wrap;
-
-            gap: 10px;
-
-            margin-top: auto;
-
-        }
-
-        #news-grid .resource-links a {
-
-            display: inline-flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            min-height: 44px;
-
-            padding: 11px 18px;
-
-            border: 1px solid #c3e5fc;
-
-            border-radius: 9px;
-
-            background: rgba(195, 229, 252, .06);
-
-            color: #c3e5fc;
-
-            font-size: 13px;
-
-            font-weight: 700;
-
-            text-decoration: none;
-
-            transition: .25s ease;
-
-        }
-
-        #news-grid .resource-links a:hover {
-
-            background: #c3e5fc;
-
-            color: #10253c;
-
-            transform: translateY(-2px);
-
-        }
-
-        /* =========================
-           FOOTER
-        ========================= */
-
-        body.gpf-world-enabled .site-footer {
-
-            background:
-
-                rgba(12, 27, 46, .90) !important;
-
-        }
-
-        /* ACCESSIBILITY */
-
-        #news-grid a:focus-visible {
-
-            outline: 2px solid #ffffff;
-
-            outline-offset: 4px;
-
-        }
-
-        /* =========================
-           TABLET
-        ========================= */
-
-        @media (max-width: 1050px) {
-
-            .gpf-news-section {
-
-                padding: 60px 0;
-
-            }
-
-            #news-grid {
-
-                grid-template-columns:
-
-                    repeat(2, minmax(0, 1fr));
-
-                gap: 20px;
-
-            }
-
-            #news-grid .location-content {
-
-                padding: 24px;
-
-            }
-
-        }
-
-        /* =========================
-           MOBILE
-        ========================= */
-
-        @media (max-width: 640px) {
-
-            .gpf-news-section {
-
-                padding: 35px 0 45px;
-
-            }
-
-            .news-heading {
-
-                margin-bottom: 25px;
-
-            }
-
-            .news-heading h1 {
-
-                font-size: 32px;
-
-            }
-
-            #news-filters {
-
-                gap: 8px;
-
-                margin-bottom: 25px;
-
-            }
-
-            #news-filters .news-filter {
-
-                min-height: 40px;
-
-                padding: 9px 13px;
-
-                font-size: 12px;
-
-            }
-
-            #news-grid {
-
-                grid-template-columns: 1fr;
-
-                gap: 18px;
-
-            }
-
-            #news-grid .location-card {
-
-                border-radius: 18px;
-
-            }
-
-            #news-grid .location-content {
-
-                padding: 22px;
-
-            }
-
-            #news-grid .location-content h3 {
-
-                font-size: 21px;
-
-            }
-
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            html {
-
-                scroll-behavior: auto;
-
-            }
-
-            #news-grid .location-card,
-
-            #news-grid .location-image img,
-
-            #news-filters .news-filter,
-
-            #news-grid a {
-
-                transition: none !important;
-
-                transform: none !important;
-
-            }
-
-        }
-
-    </style>
-
-    <!-- SEO -->
-
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "საქართველოს პარაგლაიდინგის ფედერაცია",
-        "alternateName": "Georgian Paragliding Federation",
-        "url": "https://paraglidingfederation.ge/",
-        "logo": "https://paraglidingfederation.ge/images/logo.jpg",
-        "sameAs": [
-            "https://www.facebook.com/GeorgianParaglidingFederation/",
-            "https://www.instagram.com/georgian_paragliding_fed/"
-        ]
+}
+
+#news-grid .location-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(191,226,249,.70);
+    box-shadow: 0 22px 45px rgba(0,0,0,.30);
+}
+
+#news-grid .location-image {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: #20394e;
+}
+
+#news-grid .location-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .65s ease;
+}
+
+#news-grid .location-card:hover img {
+    transform: scale(1.06);
+}
+
+#news-grid .location-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    padding: 28px;
+    background: transparent;
+}
+
+#news-grid .location-content .eyebrow {
+    margin: 0 0 14px;
+    color: #b4daf5;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .03em;
+}
+
+#news-grid .location-content h3 {
+    margin: 0 0 16px;
+    color: #ffffff;
+    font-size: 23px;
+    line-height: 1.55;
+}
+
+#news-grid .location-content p:not(.eyebrow) {
+    margin: 0 0 25px;
+    color: #dce8f3;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+#news-grid .text-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 18px;
+    margin-top: auto;
+    border: 1px solid #c3e5fc;
+    border-radius: 9px;
+    background: #c3e5fc;
+    color: #10253c;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+#news-grid .text-link:hover {
+    background: #ffffff;
+    color: #10253c;
+    border-color: #ffffff;
+    transform: translateY(-2px);
+}
+
+#news-grid .resource-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+}
+
+#news-grid .resource-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 18px;
+    border: 1px solid #c3e5fc;
+    border-radius: 9px;
+    background: rgba(195,229,252,.06);
+    color: #c3e5fc;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+#news-grid .resource-links a:hover {
+    background: #c3e5fc;
+    color: #10253c;
+    transform: translateY(-2px);
+}
+
+body.gpf-world-enabled .site-footer {
+    background: rgba(12,27,46,.90) !important;
+}
+
+#news-grid a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+@media (max-width:1050px) {
+
+    .gpf-news-section {
+        padding: 60px 0;
     }
-    </script>
 
+    #news-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 20px;
+    }
+
+    #news-grid .location-content {
+        padding: 24px;
+    }
+}
+
+@media (max-width:640px) {
+
+    .gpf-news-section {
+        padding: 35px 0 45px;
+    }
+
+    .news-heading {
+        margin-bottom: 25px;
+    }
+
+    .news-heading h1 {
+        font-size: 32px;
+    }
+
+    #news-filters {
+        gap: 8px;
+        margin-bottom: 25px;
+    }
+
+    #news-filters .news-filter {
+        min-height: 40px;
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    #news-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    #news-grid .location-card {
+        border-radius: 18px;
+    }
+
+    #news-grid .location-content {
+        padding: 22px;
+    }
+
+    #news-grid .location-content h3 {
+        font-size: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    #news-grid .location-card,
+    #news-grid .location-image img,
+    #news-filters .news-filter,
+    #news-grid a {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+</style>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "საქართველოს პარაგლაიდინგის ფედერაცია",
+    "alternateName": "Georgian Paragliding Federation",
+    "url": "https://paraglidingfederation.ge/",
+    "logo": "https://paraglidingfederation.ge/images/logo.jpg",
+    "sameAs": [
+        "https://www.facebook.com/GeorgianParaglidingFederation/",
+        "https://www.instagram.com/georgian_paragliding_fed/"
+    ]
+}
+</script>
 </head>
 
 <body>
 
-    <a class="skip-link" href="#main">
+<a class="skip-link" href="#main">
+    შიგთავსზე გადასვლა
+</a>
 
-        შიგთავსზე გადასვლა
+<header class="site-header">
 
+<div class="header-tools">
+
+    <div class="gpf-language-bar">
+        <select id="gpf-language" aria-label="აირჩიეთ ენა" dir="ltr">
+            <option value="ka">ქართული</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="ar">العربية</option>
+            <option value="zh">中文</option>
+        </select>
+    </div>
+
+    <div class="header-social">
+        <a href="https://www.facebook.com/GeorgianParaglidingFederation/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Facebook">
+            Facebook
+        </a>
+
+        <a href="https://www.instagram.com/georgian_paragliding_fed/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Instagram">
+            Instagram
+        </a>
+    </div>
+
+</div>
+
+<div class="container header-content">
+
+    <a class="brand" href="index.html">
+        <img class="brand-symbol"
+             src="/images/logo.jpg"
+             alt="საქართველოს პარაგლაიდინგის ფედერაცია"
+             width="48"
+             height="48">
+
+        <span class="brand-name">
+            საქართველოს პარაგლაიდინგის ფედერაცია
+        </span>
     </a>
 
-    <!-- =========================
-         საერთო მენიუ
-    ========================= -->
+    <button class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="main-menu">
+        მენიუ ☰
+    </button>
 
-    <header class="site-header">
+    <nav class="main-menu" id="main-menu" aria-label="მთავარი მენიუ">
 
-        <div class="header-tools">
+        <a href="index.html">მთავარი</a>
+        <a href="about.html">ჩვენ შესახებ</a>
+        <a href="gallery.html">გალერეა</a>
+        <a href="document.html">დოკუმენტები</a>
+        <a href="news.html" aria-current="page">სიახლეები</a>
+        <a href="Needtoknow.html">საჭირო ინფორმაცია</a>
+        <a href="airspaces.html">საჰაერო სივრცეები</a>
+        <a href="active-licenses.html">პილოტების ლიცენზიები</a>
+        <a href="pilots.html" id="pilots-nav-link">გაიცანი ჩვენი პილოტები</a>
+        <a href="contact.html">კონტაქტი</a>
 
-            <div class="gpf-language-bar">
+        <a href="BookYourFlight.html" id="adventure-nav-link">
+            დაგეგმე შენი თავგადასავალი ↗
+        </a>
 
-                <select id="gpf-language"
-                        aria-label="აირჩიეთ ენა"
-                        dir="ltr">
+    </nav>
 
-                    <option value="ka">ქართული</option>
-                    <option value="en">English</option>
-                    <option value="fr">Français</option>
-                    <option value="ar">العربية</option>
-                    <option value="zh">中文</option>
+</div>
 
-                </select>
+</header>
 
+<main id="main">
+
+<section class="section gpf-news-section">
+
+<div class="container">
+
+    <div class="section-heading news-heading">
+        <h1>სიახლეები და რესურსები</h1>
+    </div>
+
+    <div class="news-filters"
+         id="news-filters"
+         role="group"
+         aria-label="სიახლეების გაფილტვრა">
+
+        <button class="news-filter is-active"
+                type="button"
+                data-news-filter="all"
+                aria-pressed="true"
+                aria-controls="news-grid">
+            ყველა
+        </button>
+
+        <button class="news-filter"
+                type="button"
+                data-news-filter="events"
+                aria-pressed="false"
+                aria-controls="news-grid">
+            ღონისძიებები
+        </button>
+
+        <button class="news-filter"
+                type="button"
+                data-news-filter="training"
+                aria-pressed="false"
+                aria-controls="news-grid">
+            სწავლება
+        </button>
+
+        <button class="news-filter"
+                type="button"
+                data-news-filter="safety"
+                aria-pressed="false"
+                aria-controls="news-grid">
+            უსაფრთხოება
+        </button>
+
+    </div>
+
+    <div class="locations-grid" id="news-grid">
+
+        <article class="location-card" data-news-category="events">
+
+            <div class="location-image">
+                <img src="/images/para22.jpg"
+                     alt="პარაგლაიდინგის ფოტო"
+                     loading="eager"
+                     decoding="async"
+                     fetchpriority="high">
             </div>
 
-            <div class="header-social">
+            <div class="location-content">
 
-                <a href="https://www.facebook.com/GeorgianParaglidingFederation/"
+                <p class="eyebrow">საერთაშორისო რესურსები</p>
+
+                <h3>FAI-ის ინფორმაცია</h3>
+
+                <p>გაეცანით საერთაშორისო საავიაციო ფედერაციის ინფორმაციას.</p>
+
+                <a class="text-link"
+                   href="https://www.fai.org/node/208114"
                    target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Facebook">
-
-                    Facebook
-
-                </a>
-
-                <a href="https://www.instagram.com/georgian_paragliding_fed/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Instagram">
-
-                    Instagram
-
+                   rel="noopener noreferrer">
+                    FAI-ის ვებგვერდი ↗
                 </a>
 
             </div>
 
-        </div>
+        </article>
 
-        <div class="container header-content">
+        <article class="location-card" data-news-category="training">
 
-            <a class="brand" href="index.html">
+            <div class="location-image">
+                <img src="/images/para15.jpg"
+                     alt="პარაგლაიდინგის ფოტო"
+                     loading="lazy"
+                     decoding="async">
+            </div>
 
-                <img class="brand-symbol"
-                     src="/images/logo.jpg"
-                     alt="საქართველოს პარაგლაიდინგის ფედერაცია"
-                     width="48"
-                     height="48">
+            <div class="location-content">
 
-                <span class="brand-name">
+                <p class="eyebrow">სწავლა და განვითარება</p>
 
-                    საქართველოს პარაგლაიდინგის ფედერაცია
+                <h3>პილოტების სწავლება</h3>
 
-                </span>
+                <p>სწავლის მიმდინარე შესაძლებლობების, თარიღებისა და მოთხოვნების შესახებ დაუკავშირდით ჩვენს გუნდს.</p>
 
-            </a>
-
-            <button class="menu-toggle"
-                    id="menu-toggle"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="main-menu">
-
-                მენიუ ☰
-
-            </button>
-
-            <nav class="main-menu"
-                 id="main-menu"
-                 aria-label="მთავარი მენიუ">
-
-                <a href="index.html">
-
-                    მთავარი
-
+                <a class="text-link" href="contact.html">
+                    სწავლების შესახებ ↗
                 </a>
 
-                <a href="about.html">
+            </div>
 
-                    ჩვენ შესახებ
+        </article>
 
-                </a>
+        <article class="location-card" data-news-category="safety">
 
-                <a href="gallery.html">
+            <div class="location-image">
+                <img src="/images/para19.jpg"
+                     alt="პარაგლაიდინგის ფოტო"
+                     loading="lazy"
+                     decoding="async">
+            </div>
 
-                    გალერეა
+            <div class="location-content">
 
-                </a>
+                <p class="eyebrow">ფრენისთვის მომზადება</p>
 
-                <a href="document.html">
+                <h3>ამინდი და NOTAM</h3>
 
-                    დოკუმენტები
+                <p>მიმდინარე ინფორმაცია საფრენ გუნდთან ერთად გადაამოწმეთ.</p>
 
-                </a>
+                <div class="resource-links">
 
-                <a href="news.html" aria-current="page">
+                    <a href="https://ais.airnav.ge/en/notam"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        NOTAM ↗
+                    </a>
 
-                    სიახლეები
-
-                </a>
-
-                <a href="Needtoknow.html">
-
-                    საჭირო ინფორმაცია
-
-                </a>
-
-                <a href="airspaces.html">
-
-                    საჰაერო სივრცეები
-
-                </a>
-
-                <a href="active-licenses.html">
-
-                    პილოტების ლიცენზიები
-
-                </a>
-
-                <a href="pilots.html" id="pilots-nav-link">
-
-                    გაიცანი ჩვენი პილოტები
-
-                </a>
-
-                <a href="contact.html">
-
-                    კონტაქტი
-
-                </a>
-
-                <a href="BookYourFlight.html"
-                   id="adventure-nav-link">
-
-                    დაგეგმე შენი თავგადასავალი ↗
-
-                </a>
-
-            </nav>
-
-        </div>
-
-    </header>
-
-    <!-- =========================
-         MAIN CONTENT
-    ========================= -->
-
-    <main id="main">
-
-        <section class="section gpf-news-section">
-
-            <div class="container">
-
-                <div class="section-heading news-heading">
-
-                    <h1>სიახლეები და რესურსები</h1>
-
-                </div>
-
-                <!-- =========================
-                     NEWS FILTERS
-                ========================= -->
-
-                <div class="news-filters"
-                     id="news-filters"
-                     role="group"
-                     aria-label="სიახლეების გაფილტვრა">
-
-                    <button class="news-filter is-active"
-                            type="button"
-                            data-news-filter="all"
-                            aria-pressed="true"
-                            aria-controls="news-grid">
-
-                        ყველა
-
-                    </button>
-
-                    <button class="news-filter"
-                            type="button"
-                            data-news-filter="events"
-                            aria-pressed="false"
-                            aria-controls="news-grid">
-
-                        ღონისძიებები
-
-                    </button>
-
-                    <button class="news-filter"
-                            type="button"
-                            data-news-filter="training"
-                            aria-pressed="false"
-                            aria-controls="news-grid">
-
-                        სწავლება
-
-                    </button>
-
-                    <button class="news-filter"
-                            type="button"
-                            data-news-filter="safety"
-                            aria-pressed="false"
-                            aria-controls="news-grid">
-
-                        უსაფრთხოება
-
-                    </button>
-
-                </div>
-
-                <!-- =========================
-                     NEWS GRID
-                ========================= -->
-
-                <div class="locations-grid"
-                     id="news-grid">
-
-                    <!-- =========================
-                         FAI — EVENTS
-                    ========================= -->
-
-                    <article class="location-card"
-                             data-news-category="events">
-
-                        <div class="location-image">
-
-                            <img src="/images/para22.jpg"
-                                 alt="პარაგლაიდინგის ფოტო"
-                                 loading="eager"
-                                 decoding="async"
-                                 fetchpriority="high">
-
-                        </div>
-
-                        <div class="location-content">
-
-                            <p class="eyebrow">
-
-                                საერთაშორისო რესურსები
-
-                            </p>
-
-                            <h3>
-
-                                FAI-ის ინფორმაცია
-
-                            </h3>
-
-                            <p>
-
-                                გაეცანით საერთაშორისო საავიაციო ფედერაციის ინფორმაციას.
-
-                            </p>
-
-                            <a class="text-link"
-                               href="https://www.fai.org/node/208114"
-                               target="_blank"
-                               rel="noopener noreferrer">
-
-                                FAI-ის ვებგვერდი ↗
-
-                            </a>
-
-                        </div>
-
-                    </article>
-
-                    <!-- =========================
-                         PILOT TRAINING
-                    ========================= -->
-
-                    <article class="location-card"
-                             data-news-category="training">
-
-                        <div class="location-image">
-
-                            <img src="/images/para15.jpg"
-                                 alt="პარაგლაიდინგის ფოტო"
-                                 loading="lazy"
-                                 decoding="async">
-
-                        </div>
-
-                        <div class="location-content">
-
-                            <p class="eyebrow">
-
-                                სწავლა და განვითარება
-
-                            </p>
-
-                            <h3>
-
-                                პილოტების სწავლება
-
-                            </h3>
-
-                            <p>
-
-                                სწავლის მიმდინარე შესაძლებლობების, თარიღებისა და მოთხოვნების შესახებ დაუკავშირდით ჩვენს გუნდს.
-
-                            </p>
-
-                            <a class="text-link"
-                               href="contact.html">
-
-                                სწავლების შესახებ ↗
-
-                            </a>
-
-                        </div>
-
-                    </article>
-
-                    <!-- =========================
-                         SAFETY AND WEATHER
-                    ========================= -->
-
-                    <article class="location-card"
-                             data-news-category="safety">
-
-                        <div class="location-image">
-
-                            <img src="/images/para19.jpg"
-                                 alt="პარაგლაიდინგის ფოტო"
-                                 loading="lazy"
-                                 decoding="async">
-
-                        </div>
-
-                        <div class="location-content">
-
-                            <p class="eyebrow">
-
-                                ფრენისთვის მომზადება
-
-                            </p>
-
-                            <h3>
-
-                                ამინდი და NOTAM
-
-                            </h3>
-
-                            <p>
-
-                                მიმდინარე ინფორმაცია საფრენ გუნდთან ერთად გადაამოწმეთ.
-
-                            </p>
-
-                            <div class="resource-links">
-
-                                <a href="https://ais.airnav.ge/en/notam"
-                                   target="_blank"
-                                   rel="noopener noreferrer">
-
-                                    NOTAM ↗
-
-                                </a>
-
-                                <a href="https://www.meteoblue.com/en/weather/week/tbilisi_georgia_611717"
-                                   target="_blank"
-                                   rel="noopener noreferrer">
-
-                                    ამინდი ↗
-
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </article>
+                    <a href="https://www.meteoblue.com/en/weather/week/tbilisi_georgia_611717"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        ამინდი ↗
+                    </a>
 
                 </div>
 
             </div>
 
-        </section>
+        </article>
 
-    </main>
+    </div>
 
-    <!-- =========================
-         FOOTER
-    ========================= -->
+</div>
 
-    <footer class="site-footer">
+</section>
 
-        <div class="container">
+</main>
 
-            <strong>
+<footer class="site-footer">
 
-                საქართველოს პარაგლაიდინგის ფედერაცია
+<div class="container">
 
-            </strong>
+    <strong>საქართველოს პარაგლაიდინგის ფედერაცია</strong>
 
-            <div class="footer-bottom">
+    <div class="footer-bottom">
 
-                <p>
+        <p>
+            © <span id="year">2026</span>
+            <span>ყველა უფლება დაცულია.</span>
+        </p>
 
-                    © <span id="year">2026</span>
+        <a href="contact.html">დაგვიკავშირდით ↗</a>
 
-                    <span>ყველა უფლება დაცულია.</span>
+    </div>
 
-                </p>
+</div>
 
-                <a href="contact.html">
+</footer>
 
-                    დაგვიკავშირდით ↗
+<script>
+(() => {
+    "use strict";
 
-                </a>
+    const filters = document.getElementById("news-filters");
+    const grid = document.getElementById("news-grid");
 
-            </div>
+    const categories = [
+        "all",
+        "events",
+        "training",
+        "safety"
+    ];
 
-        </div>
+    if (filters && grid) {
 
-    </footer>
+        const buttons = Array.from(
+            filters.querySelectorAll("[data-news-filter]")
+        );
 
-    <!-- =========================
-         NEWS FILTER FUNCTION
-    ========================= -->
+        const cards = Array.from(
+            grid.querySelectorAll("[data-news-category]")
+        );
 
-    <script>
+        function applyFilter(category) {
 
-    (() => {
+            const selected = categories.includes(category)
+                ? category
+                : "all";
 
-        "use strict";
+            buttons.forEach(button => {
 
-        const filters =
-            document.getElementById("news-filters");
+                const active =
+                    button.dataset.newsFilter === selected;
 
-        const grid =
-            document.getElementById("news-grid");
+                button.classList.toggle("is-active", active);
 
-        const categories = [
-
-            "all",
-
-            "events",
-
-            "training",
-
-            "safety"
-
-        ];
-
-        if (filters && grid) {
-
-            const buttons = Array.from(
-
-                filters.querySelectorAll(
-
-                    "[data-news-filter]"
-
-                )
-
-            );
-
-            const cards = Array.from(
-
-                grid.querySelectorAll(
-
-                    "[data-news-category]"
-
-                )
-
-            );
-
-            function applyFilter(category) {
-
-                const selected =
-
-                    categories.includes(category)
-
-                    ? category
-
-                    : "all";
-
-                buttons.forEach(button => {
-
-                    const active =
-
-                        button.dataset.newsFilter === selected;
-
-                    button.classList.toggle(
-
-                        "is-active",
-
-                        active
-
-                    );
-
-                    button.setAttribute(
-
-                        "aria-pressed",
-
-                        String(active)
-
-                    );
-
-                });
-
-                cards.forEach(card => {
-
-                    const visible =
-
-                        selected === "all" ||
-
-                        card.dataset.newsCategory === selected;
-
-                    card.hidden = !visible;
-
-                    card.style.removeProperty("display");
-
-                });
-
-                return selected;
-
-            }
-
-            /* FILTER CLICK */
-
-            filters.addEventListener(
-
-                "click",
-
-                event => {
-
-                    if (!(event.target instanceof Element)) {
-
-                        return;
-
-                    }
-
-                    const button = event.target.closest(
-
-                        "[data-news-filter]"
-
-                    );
-
-                    if (
-
-                        !button ||
-
-                        !filters.contains(button)
-
-                    ) {
-
-                        return;
-
-                    }
-
-                    event.preventDefault();
-
-                    event.stopPropagation();
-
-                    const selected = applyFilter(
-
-                        button.dataset.newsFilter
-
-                    );
-
-                    const url = new URL(
-
-                        window.location.href
-
-                    );
-
-                    url.hash =
-
-                        selected === "all"
-
-                        ? ""
-
-                        : selected;
-
-                    window.history.replaceState(
-
-                        null,
-
-                        "",
-
-                        url
-
-                    );
-
-                },
-
-                true
-
-            );
-
-            /* RESTORE FILTER FROM URL */
-
-            function applyFilterFromAddress() {
-
-                applyFilter(
-
-                    window.location.hash.slice(1)
-
+                button.setAttribute(
+                    "aria-pressed",
+                    String(active)
                 );
+            });
 
+            cards.forEach(card => {
+
+                const visible =
+                    selected === "all" ||
+                    card.dataset.newsCategory === selected;
+
+                card.hidden = !visible;
+
+                card.style.removeProperty("display");
+
+            });
+
+            return selected;
+        }
+
+        filters.addEventListener("click", event => {
+
+            if (!(event.target instanceof Element)) {
+                return;
             }
 
-            window.addEventListener(
-
-                "hashchange",
-
-                applyFilterFromAddress
-
+            const button = event.target.closest(
+                "[data-news-filter]"
             );
 
-            applyFilterFromAddress();
+            if (!button || !filters.contains(button)) {
+                return;
+            }
 
+            event.preventDefault();
+            event.stopPropagation();
+
+            const selected = applyFilter(
+                button.dataset.newsFilter
+            );
+
+            const url = new URL(window.location.href);
+
+            url.hash = selected === "all" ? "" : selected;
+
+            window.history.replaceState(null, "", url);
+
+        }, true);
+
+        function applyFilterFromAddress() {
+            applyFilter(window.location.hash.slice(1));
         }
 
-        /* CURRENT YEAR */
+        window.addEventListener(
+            "hashchange",
+            applyFilterFromAddress
+        );
 
-        const year =
+        applyFilterFromAddress();
+    }
 
-            document.getElementById("year");
+    const year = document.getElementById("year");
 
-        if (year) {
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
 
-            year.textContent =
-
-                new Date().getFullYear();
-
-        }
-
-    })();
-
-    </script>
+})();
+</script>
 
 </body>
-
 </html>
